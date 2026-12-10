@@ -1,5 +1,9 @@
 # 机制版本记录
 
+## v1.1（2026-12-11）
+
+把原先写在 01 实例工作流里的做法拆成独立模板：`prereg`、`gate_exam`、`eval_agent`、`ablation`、`comparison`、`figures`、`paper`、`review`。每个模板标明对应的阶段和关卡，并附 01 实例的用法作参照。
+
 ## v1（2026-12-10）
 
 由 01 实例（SCL-Edit）提炼：

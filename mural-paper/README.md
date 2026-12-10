@@ -14,7 +14,15 @@
 | `02_gates.md` | G0–G9 关卡清单，逐项打勾 |
 | `03_resources_archive.md` | 资源三问：算力从哪来、归档到哪、备份在哪 |
 | `FORMAT.md` | **实验文档格式**：固定九节，把交接手册、过程记录、偏离、结果出处合为一份 |
-| `templates/EXPERIMENT.md` | 实验文档空白模板 |
+| `templates/EXPERIMENT.md` | 实验文档空白模板（每次实验必用） |
+| `templates/prereg.md` | 预注册（S5 / G4） |
+| `templates/gate_exam.md` | 指标、检测器、评测者的考试（S4 / G3） |
+| `templates/eval_agent.md` | 盲评（S8 / G6） |
+| `templates/ablation.md` | 消融：条件设计、必须条件、表、图 |
+| `templates/comparison.md` | 对比：基线筛选、运行规则、表、图 |
+| `templates/figures.md` | 论文图：清单、架构图、定量图、大图 |
+| `templates/paper.md` | 论文骨架、写作顺序与规则、课程论文转换 |
+| `templates/review.md` | 模拟审稿：阵容、流程、汇总、回复 |
 | `CHANGELOG.md` | 机制的版本记录 |
 
 ## 实例层
