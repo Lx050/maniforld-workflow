@@ -1,0 +1,12 @@
+[
+{"arxiv": "2607.05381", "leak": false, "why": "Asks how the parameterizations relate but never names or hints at the time-reversal of the noising process as the common object."},
+{"arxiv": "2607.06560", "leak": true, "why": "Juxtaposes per-task specialist heads with general multimodal foundation models and asks how to give the latter broad precise visual capability, making 'one unified multimodal model does all tasks' the obvious answer."},
+{"arxiv": "2607.16286", "leak": false, "why": "Describes depth predictors' inconsistency with measured geometry but does not name implicit neural fields or test-time fitting."},
+{"arxiv": "2608.13621", "leak": true, "why": "Asks what latent object probabilistic temporal JEPAs estimate, what multi-step consistency holds, and how they relate to classical sequence models, which points straight at the HMM identity."},
+{"arxiv": "2608.27406", "leak": true, "why": "Names learned action-conditioned video predictors as the candidate, pins their only flaw on lack of cross-embodiment transfer, and asks for a general reusable physical model for simulation, which spells out the identity."},
+{"arxiv": "2609.01386", "leak": false, "why": "Says tokenization is treated as preprocessing (the X side) but never mentions output supervision or the training task."},
+{"arxiv": "2610.24239", "leak": true, "why": "Asks how encoder-free models process each modality internally and how they compare to encoder-based designs, pointing directly at the answer that early layers act as implicit encoders."},
+{"arxiv": "2610.26601", "leak": false, "why": "States MLMs are seen as unfit for generation but never mentions denoising or diffusion."},
+{"arxiv": "2611.17031", "leak": false, "why": "Discusses only EEG models and never mentions vision models or rendering signals as images."},
+{"arxiv": "2611.37528", "leak": false, "why": "Describes MARL self-play limits without mentioning LLMs, coding agents or policies as code."}
+]

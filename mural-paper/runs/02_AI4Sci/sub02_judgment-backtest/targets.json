@@ -1,0 +1,82 @@
+[
+  {
+    "arxiv": "2607.05381",
+    "date": "2026-07-06",
+    "title": "What Does a Discrete Diffusion Model Learn? One Reverse Process in Three Coordinates",
+    "url": "https://arxiv.org/abs/2607.05381",
+    "judgment": "Denoisers, bridge plug-ins and concrete scores in discrete diffusion are not different learning targets but the same object, the exact time-reversal of the noising process, written in three coordinate systems.",
+    "area_prompt": "Discrete diffusion models for text and other categorical data are trained with a growing zoo of parameterizations and losses, each with its own derivation and sampler. It is unclear how these formulations relate to each other, which one should be preferred, and why some sampling choices sharply degrade quality."
+  },
+  {
+    "arxiv": "2607.06560",
+    "date": "2026-07-07",
+    "title": "Vision as Unified Multimodal Generation",
+    "url": "https://arxiv.org/abs/2607.06560",
+    "judgment": "Computer vision tasks such as detection, OCR, segmentation, depth and camera-pose estimation are all just instances of instruction-conditioned multimodal generation, so a single unified multimodal model can perform them without task-specific architectures.",
+    "area_prompt": "Computer vision still relies on many specialized architectures and output heads, one per task family (boxes, masks, dense maps, geometry, text). Meanwhile general-purpose multimodal foundation models are strong at language-centric understanding but lag behind specialists on precise perception, and how to give them broad, precise visual capability remains open."
+  },
+  {
+    "arxiv": "2607.16286",
+    "date": "2026-07-11",
+    "title": "Depth Estimators Are Implicit Neural Fields for 3D Scene Geometry Inpainting and Reconstruction",
+    "url": "https://arxiv.org/abs/2607.16286",
+    "judgment": "A pretrained monocular depth estimator can be treated as a scene-level implicit neural field, so completing missing 3D geometry is the same as test-time fitting of that field.",
+    "area_prompt": "Real-world 3D scans and reconstructions of scenes are often incomplete, and filling the holes consistently with the observed geometry is hard. Learned monocular depth predictors are a common source of priors, but their per-view outputs often contradict measured geometry, disagree across views, and degrade on out-of-domain data."
+  },
+  {
+    "arxiv": "2608.13621",
+    "date": "2026-08-13",
+    "title": "Your Probabilistic JEPA Is Secretly a Hidden Markov Model: A State-Space Interpretation of Joint-Embedding Predictive Learning",
+    "url": "https://arxiv.org/abs/2608.13621",
+    "judgment": "Probabilistic, time-indexed joint-embedding predictive architectures (JEPA) are structurally hidden Markov models: the context encoder is an amortized filter, the predictor is the latent transition, and the decoding direction is the emission.",
+    "area_prompt": "Joint-embedding predictive architectures learn representations by predicting latent embeddings of targets from context rather than reconstructing inputs, and probabilistic and temporal variants are emerging. Their theoretical status is unclear: what latent object they estimate, what consistency their multi-step predictions should satisfy, and how they relate to classical sequence models."
+  },
+  {
+    "arxiv": "2608.27406",
+    "date": "2026-08-27",
+    "title": "CLAP: Cross-Embodiment Video World Models are Zero-Shot Physical Simulators",
+    "url": "https://arxiv.org/abs/2608.27406",
+    "judgment": "An action-conditioned video world model trained across human and robot embodiments is itself a zero-shot physical simulator for new robot tasks.",
+    "area_prompt": "Evaluating and training robot policies requires simulators, but hand-built physics simulators are costly and show a sim-to-real gap, while learned action-conditioned video predictors are typically trained per robot and do not transfer across embodiments with mismatched action spaces. How to obtain a general, reusable model of physical interaction for many robots remains open."
+  },
+  {
+    "arxiv": "2609.01386",
+    "date": "2026-09-01",
+    "title": "When Tokenization is Secretly Output Supervision",
+    "url": "https://arxiv.org/abs/2609.01386",
+    "judgment": "In autoregressive models, tokenization is not just input preprocessing but secretly defines the output supervision signal, so differences across tokenizers are really differences in the training task.",
+    "area_prompt": "Language models differ widely in how they tokenize text and especially numbers, and performance on numeric and arithmetic reasoning varies across model families in ways that are hard to explain. Tokenization is usually treated as a fixed preprocessing detail, and evaluations rarely control for it."
+  },
+  {
+    "arxiv": "2610.24239",
+    "date": "2026-10-20",
+    "title": "Encoder-Free Multimodal LLMs Learn Implicit Encoders",
+    "url": "https://arxiv.org/abs/2610.24239",
+    "judgment": "Encoder-free multimodal LLMs are not really encoder-free: their early transformer layers become implicit, modality-specific encoders that behave like standard audio and vision encoders.",
+    "area_prompt": "Some recent multimodal LLMs drop dedicated audio and image encoders and feed raw pixels, waveforms or spectral features directly into a single transformer. It is not understood how such models internally process each modality, where cross-modal fusion happens, or how they compare to conventional encoder-based designs."
+  },
+  {
+    "arxiv": "2610.26601",
+    "date": "2026-10-20",
+    "title": "BERT Is Already a Denoiser: Cheaply Unlocking Iterative Generation in Masked Language Models",
+    "url": "https://arxiv.org/abs/2610.26601",
+    "judgment": "A standard masked language model like BERT is already a discrete denoiser, so iterative text generation can be obtained from it without any diffusion-specific training.",
+    "area_prompt": "Bidirectional masked language models are widely used for representation learning but are considered unsuitable for open-ended text generation, which is dominated by autoregressive decoders. Non-autoregressive generation of text is usually pursued by training dedicated generative models with their own objectives, at substantial cost."
+  },
+  {
+    "arxiv": "2611.17031",
+    "date": "2026-11-12",
+    "title": "Your Vision Foundation Model Is Secretly an EEG Foundation Model",
+    "url": "https://arxiv.org/abs/2611.17031",
+    "judgment": "A frozen vision foundation model is effectively an EEG foundation model: rendering EEG signals as images and only learning the display settings beats dedicated EEG foundation models.",
+    "area_prompt": "EEG foundation models pretrained on large brain-signal corpora were expected to provide general-purpose representations for clinical, sleep, affective and BCI decoding, but frozen EEG models transfer poorly across datasets and do not reliably improve with scale. Building robust, data-efficient, general EEG representations remains an open problem."
+  },
+  {
+    "arxiv": "2611.37528",
+    "date": "2026-11-30",
+    "title": "Coding Agents Are Zero-Shot Coordinators",
+    "url": "https://arxiv.org/abs/2611.37528",
+    "judgment": "Zero-shot coordination can be solved by coding agents: an LLM writing and self-play-refining policies as code is a state-of-the-art zero-shot coordinator.",
+    "area_prompt": "Zero-shot coordination asks independently trained agents to cooperate with unseen partners, including humans, in games such as Overcooked and Hanabi. Multi-agent RL methods based on self-play and population diversity tend to learn arbitrary conventions and still struggle on harder cooperative benchmarks."
+  }
+]
