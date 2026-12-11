@@ -1,0 +1,11 @@
+[
+{"id": 293, "novel": 0, "p_novel": 0.25, "reason": "Tabular test-time adaptation via confident pseudo-labels, label-shift correction, self-training and entropy minimization combines standard TTA motifs already explored for tabular data."},
+{"id": 31, "novel": 0, "p_novel": 0.3, "reason": "Decoupling perception (VLM description) from reasoning (text LLM) with retrieved in-context examples is an established training-free paradigm; the interaction analysis adds limited novelty."},
+{"id": 216, "novel": 1, "p_novel": 0.55, "reason": "Key-conditioned deflection of the denoising trajectory, which unifies ownership verification, attack detection and semantic tamper localization, goes meaningfully beyond noise-initialization watermarks."},
+{"id": 63, "novel": 1, "p_novel": 0.55, "reason": "Defining a density as a learnable continuous mixture over parametric components, with efficient sampling-based evaluation and no architectural constraints, is a fresh and general density-modeling framework."},
+{"id": 39, "novel": 0, "p_novel": 0.35, "reason": "Recasting existing search methods as max-reward RL and adding a critique model and a reward-to-go reranker is mainly a composition of known inference-time search components."},
+{"id": 24, "novel": 1, "p_novel": 0.55, "reason": "A table-grounded process reward model with tool-based step verification and curated step-level table data takes PRMs into an underexplored tabular reasoning setting in a non-trivial way."},
+{"id": 233, "novel": 0, "p_novel": 0.2, "reason": "Heterogeneous graphs with typed speaker, temporal and cross-modal edges for multimodal emotion recognition closely follow existing graph-based MER work."},
+{"id": 96, "novel": 0, "p_novel": 0.45, "reason": "Training a GNN to align scene-graph embeddings with frozen image-encoder embeddings is a straightforward application of cross-modal distillation and alignment."},
+{"id": 190, "novel": 0, "p_novel": 0.25, "reason": "Using text-visual semantic anchors with frozen pretrained encoders for continual category discovery is an incremental mix of common CLIP-based continual learning techniques."}
+]
