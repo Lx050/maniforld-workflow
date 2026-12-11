@@ -1,0 +1,77 @@
+[
+  {
+    "judgment": "Fusing per-view monocular depth into a consistent completed scene is robust regression in a low-dimensional per-view calibration space, not a geometry problem: each monocular map is the true depth up to a smooth monotone warp, so completion is estimating that warp from the observed pixels.",
+    "interface": "For each view, fit a monotone spline f_i (a few dozen knots, optionally varying slowly over the image) mapping predicted disparity to metric depth, using pixels with measured depth under a Huber/Tukey loss; apply f_i^-1 to recover the raw prediction. Hole depth is f_i(pred) in the masked region; the fused surface is TSDF fusion of the calibrated maps.",
+    "check": "On ScanNet++ / Replica with synthetic and real holes, compare hole-region AbsRel, Chamfer and cross-view reprojection error against learned depth-completion nets (e.g. PromptDA, Marigold-DC, CompletionFormer) and per-view global scale-shift alignment; the judgment holds if the monotone-warp model matches or beats them, especially out of domain."
+  },
+  {
+    "judgment": "Hole filling in a scanned scene is conditional sampling from a diffusion prior with the observed geometry as a hard data-consistency constraint, i.e. the same machinery as diffusion posterior sampling for inverse problems (MRI, deblurring).",
+    "interface": "Represent the scene as per-view depth (or a triplane/voxel SDF latent); the observed depth with its mask is the measurement y = M x; at each denoising step project onto {x : M x = y} (or use a DPS gradient step), with a multi-view reprojection operator added as an extra linear constraint. The output is the full depth/SDF; reversible because M x reproduces y exactly.",
+    "check": "Compare against Marigold-DC, DepthLab and scene-completion networks (SG-NN, NKSR completion) on held-out masked regions of ScanNet++ and Matterport3D: hole Chamfer, normal consistency, and exact agreement on observed pixels. Also show it degrades more gracefully than fine-tuned completion nets on out-of-domain scans (outdoor LiDAR, KITTI-360)."
+  },
+  {
+    "judgment": "Disagreement among monocular depth predictions across views is a cohomological obstruction: the per-view-pair scale/shift ratios form a 1-cochain on the view graph, and a consistent fusion exists exactly when it is a coboundary, so the residual cycle inconsistency measures and localises where the predictor is wrong.",
+    "interface": "Nodes = views, edges = co-visible pairs, edge value = log of the relative affine/scale correction estimated on the overlap. Solve the graph Laplacian (least squares on the cycle space) for per-view potentials; the harmonic residual on each edge is the inconsistency. Reversible: potentials plus residual reconstruct the edge values exactly.",
+    "check": "Use the residual to down-weight or flag views and regions, then fuse; compare reconstruction accuracy against plain multi-view alignment (BA with depth priors, e.g. MonoSDF-style losses) and against learned uncertainty heads. Also check that residual magnitude predicts per-view depth error (AUROC) better than the predictor's own confidence."
+  },
+  {
+    "judgment": "Detecting where a monocular depth prior contradicts measured geometry is change detection between two sensors, i.e. the same statistical machinery as remote-sensing change detection between co-registered images.",
+    "interface": "After calibration, treat measured depth and the monocular prediction as two co-registered images; compute a per-pixel change statistic (e.g. a likelihood ratio under a noise model, or a learned Siamese change map). Change regions mark where the prior is unreliable and should not be used to fill neighbouring holes; the change map plus both inputs recover everything.",
+    "check": "On scenes with ground-truth depth, measure precision/recall of detecting monocular-prior errors larger than tau, against predictor uncertainty (ensembles, MC dropout, Marigold's ensemble variance); then show that gating hole filling with the change map lowers hole-region error relative to ungated prior-guided completion."
+  },
+  {
+    "judgment": "Completing a scanned surface is solving a Poisson / screened-Poisson boundary-value problem whose source term comes from the monocular prior's normals rather than its depths, since monocular normals and relative gradients are much more reliable than absolute depth.",
+    "interface": "Use observed depth as Dirichlet data on the hole boundary and monocular normals (or depth gradients) converted to a target gradient field inside the hole; solve the screened Poisson equation on the image grid or on a surface parameterisation. Reversible: the solution's gradient equals the target field up to the boundary constraints, and the residual quantifies the conflict.",
+    "check": "Compare against depth-based prior completion (affine-aligned depth infill, Marigold-DC) and screened Poisson reconstruction without priors on synthetic holes in ScanNet++/Replica; the judgment holds if gradient-domain filling gives lower boundary seams and lower Chamfer, especially when the prior's absolute scale drifts."
+  },
+  {
+    "judgment": "Fusing inconsistent monocular depths across views is a crowdsourcing / truth-discovery problem in which each view is an annotator with unknown, spatially varying reliability, so Dawid-Skene-style EM recovers both the scene and per-view reliability.",
+    "interface": "Discretise space into voxels; each view's calibrated depth casts a vote (free / occupied / unknown along each ray). Latent variable = true occupancy; per-view confusion parameters (optionally per depth range or semantic class) are estimated by EM, with measured depth as gold labels. Output occupancy posterior plus reliability map; votes are reproducible from the inputs.",
+    "check": "Against TSDF fusion with uniform weights, confidence-weighted fusion and learned fusion (e.g. RoutedFusion, NeuralRecon) on held-out geometry: F-score in hole regions and robustness when a fraction of views is corrupted by out-of-domain degradation (blur, low light)."
+  },
+  {
+    "judgment": "Choosing which monocular-prior pixels to trust for hole filling is an optimal-transport problem: the predicted depth histogram must be transported onto the measured depth distribution of the visible region, and the transport plan, not a parametric fit, is the calibration.",
+    "interface": "Per semantic segment or local window, compute the 1D OT map (monotone rearrangement) between predicted depths on observed pixels and measured depths; extend the map to hole pixels through the same segment. The monotone map is invertible, so the original prediction is recoverable.",
+    "check": "Compare hole AbsRel and delta<1.05 against global affine alignment, local affine alignment (sliding windows) and learned completion nets; ablate segment granularity. It holds if OT calibration closes most of the gap to learned completion in domain and beats it out of domain."
+  },
+  {
+    "judgment": "Multi-view consistent hole filling is a video-generation task: a sequence of views of the incomplete scene is a video with masked regions, so a pretrained video diffusion model's temporal consistency provides the cross-view consistency monocular predictors lack.",
+    "interface": "Render RGB-D frames of the partial scene along a camera trajectory through the holes; mask unobserved pixels; inpaint with a video diffusion model conditioned on camera poses (and depth channels where available), then lift the completed frames back to 3D by fusion. The observed pixels are clamped, so the input is recoverable from the output.",
+    "check": "Compare against per-view image inpainting plus monocular depth (e.g. Marigold on inpainted frames) and 3D-native completion on ScanNet++ holes: cross-view reprojection consistency, hole Chamfer and LPIPS of novel views. It holds if the video prior yields markedly lower cross-view disagreement at equal or better accuracy."
+  },
+  {
+    "judgment": "Domain degradation of monocular depth on out-of-domain scans is test-time adaptation with the scan's own measured depth as free supervision, making completion a continual self-training problem rather than a prior-design problem.",
+    "interface": "Freeze most of the predictor and fine-tune low-rank adapters (LoRA) on the observed pixels of the scene (scale-invariant loss plus multi-view photometric/geometric consistency), then predict in holes. The adapter is a small delta that can be removed to recover the original model.",
+    "check": "On out-of-domain data (outdoor LiDAR, underwater, endoscopy, heritage sites) compare hole error against the frozen predictor with alignment, fine-tuned depth-completion networks, and Marigold-DC; track error as a function of observed fraction. It holds if per-scene adaptation beats specialised completion nets once the observed fraction passes a modest threshold."
+  },
+  {
+    "judgment": "Filling holes consistently with observed geometry is Gaussian-process (kriging) regression in which the monocular prior serves only as the mean function, so the GP's posterior variance gives calibrated hole uncertainty that grows away from measurements.",
+    "interface": "Model residual r = true depth - calibrated prior as a GP over 3D or image coordinates with a non-stationary kernel (e.g. depending on prior edges/normals); condition on observed residuals (zero at measured pixels up to sensor noise); predict mean and variance in holes. Inputs are exactly reproduced at observed points.",
+    "check": "Compare hole accuracy and uncertainty calibration (NLL, ECE of predicted error intervals) against learned completion nets with uncertainty heads and ensemble-variance diffusion methods; it holds if GP-kriging matches accuracy and is much better calibrated, especially for large holes."
+  },
+  {
+    "judgment": "Resolving contradictions between a monocular prior and the measured scan is a belief-revision / constraint-satisfaction problem: the scan provides hard constraints (free space along observed rays, surface at hits) and the prior provides soft preferences, so completion is a weighted MaxSAT / CSP over voxels.",
+    "interface": "Voxels carry occupancy variables; each observed ray emits hard clauses (empty before the hit, occupied at the hit); prior depths emit weighted soft clauses; smoothness and planarity give extra soft clauses. Solve with a MaxSAT/ILP or graph-cut solver; the set of violated soft clauses is an explicit, checkable report of where the prior was overridden.",
+    "check": "Against TSDF fusion of prior plus scan and learned scene completion (SG-NN, SCFusion) on ScanNet holes: F-score, and a free-space-violation count (prior surfaces placed in observed empty space), which this method should drive to zero while specialised methods do not."
+  },
+  {
+    "judgment": "Holes in a 3D reconstruction are a missing-data matrix/tensor completion problem: the stack of aligned multi-view depth maps (or a scene patch dictionary) is approximately low-rank because indoor scenes are dominated by few planes and repeated objects.",
+    "interface": "Unfold depth into a matrix of local patches (or views x pixels after reprojection to a reference frame); observed entries come from the scan, monocular predictions enter as side information (inductive matrix completion). Complete with nuclear-norm minimisation or a low-rank factorisation; observed entries are preserved exactly.",
+    "check": "On ScanNet/Matterport rooms with large holes on walls, floors and repeated furniture, compare against learned completion and diffusion inpainting: hole Chamfer, planarity error, and performance when the monocular prior is deliberately corrupted, where low-rank structure should keep the reconstruction stable."
+  },
+  {
+    "judgment": "Cross-view depth inconsistency is a sensor-registration and calibration problem identical to multi-sensor extrinsic calibration: each view's monocular depth acts as a separate miscalibrated sensor with its own intrinsics-like distortion, and joint bundle adjustment over these distortion parameters makes them consistent.",
+    "interface": "Parametrise each view's depth distortion (scale, shift, low-order radial/polynomial field) as sensor parameters; add them to a bundle-adjustment problem with poses, measured points and multi-view reprojection residuals; solve with Gauss-Newton/LM. Parameters are explicit and invertible, so raw predictions are recoverable.",
+    "check": "Against per-view independent alignment and learned multi-view depth (MVS nets, DUSt3R/MASt3R-style feed-forward reconstruction) on ScanNet++ and ETH3D: cross-view depth consistency and hole accuracy after fusion. It holds if joint calibration-in-BA beats independent alignment and approaches MVS nets in coverage."
+  },
+  {
+    "judgment": "Inferring hidden geometry behind holes is amodal completion from cognitive vision: the same object-level shape priors used to complete occluded 2D objects, lifted to 3D instances, fill scene holes more consistently than pixel-level depth priors.",
+    "interface": "Segment the partial scan into object instances; for each, retrieve or generate a full shape (CAD retrieval, a 3D shape diffusion model) conditioned on the visible partial points, align with ICP to the observed surface, and keep only the parts falling in holes. The observed surface is untouched, and each filled region is traceable to a specific instance shape.",
+    "check": "On ScanNet with Scan2CAD annotations and synthetic occlusions, compare hole Chamfer and instance-level completeness against pixel-level monocular-prior completion and scene-level completion networks; it holds if object-level amodal completion wins on furniture-dominated holes (and the report should state where it loses, e.g. walls and clutter)."
+  },
+  {
+    "judgment": "Choosing where to fill versus where to leave holes is a selective prediction / conformal prediction problem, so a valid completion method outputs a coverage-guaranteed depth interval and abstains in regions where the prior cannot be certified.",
+    "interface": "Calibrate a nonconformity score (|prior - measured| normalised by a local difficulty estimate) on held-out observed pixels of the same scene (split conformal or spatially weighted conformal); in holes output [d_lo, d_hi] at level 1-alpha and fill only where the interval width is below a threshold. The intervals and abstention mask are checkable against any later ground truth.",
+    "check": "Measure empirical coverage and interval width in held-out holes on in-domain and out-of-domain scans against ensemble/diffusion-variance uncertainty from specialised completion methods; also measure accuracy versus fill-rate curves. It holds if conformal intervals reach nominal coverage out of domain while specialised uncertainties undercover."
+  }
+]

@@ -1,0 +1,77 @@
+[
+  {
+    "judgment": "The continuous-time masked-diffusion ELBO is really a weighted mixture of any-order autoregressive (permutation-language-model) log-likelihoods, so every masked-diffusion parameterization is an any-order AR model with a particular weighting over the number of revealed tokens.",
+    "interface": "Map diffusion time t to k = number of masked positions via alpha_t; map the denoiser output at masked positions to the AO-ARM conditionals p(x_sigma(k) | x_sigma(<k)) averaged over random orders; invert by reading the AO-ARM order-averaged loss at k back as the integrand at t(k).",
+    "check": "Train MDLM/SEDD-absorb and a time-free AO-ARM (same transformer, same data, matched per-k weighting) and show equal test NLL bounds and identical samples under a matched unmasking order; then show any gap to the best masked diffusion LM vanishes once weighting is matched."
+  },
+  {
+    "judgment": "The sharp quality collapse (and spurious low-perplexity/low-entropy outputs) of masked diffusion samplers at large step counts is really a numerical-precision artifact: float32/bfloat16 Gumbel-max categorical sampling acts as an implicit temperature reduction.",
+    "interface": "Express each categorical draw as argmax(logits + Gumbel(u)) with u from a finite-precision uniform; compute the effective temperature as a function of the truncated tail of -log(-log u); reversibly re-sample the same seeds in float64 to recover the untruncated distribution.",
+    "check": "Generate with identical seeds in float32 vs float64 across 64-4096 steps; measure generative perplexity and unigram entropy against the best tuned sampler; confirm float64 removes the entropy drop and that an explicit temperature matching the predicted effective value reproduces the float32 behaviour."
+  },
+  {
+    "judgment": "Choosing the forward rate matrix of a discrete diffusion is really choosing a graph Laplacian: the forward process is the heat equation on a graph over the vocabulary (masking = star graph with an absorbing hub, uniform = complete graph).",
+    "interface": "Encode Q = -L for a weighted graph L on V tokens (plus optional absorbing node); the marginal is exp(-tL) applied to one-hot data, diagonalized via the Laplacian eigenbasis; reverse with the learned ratio p_t(y)/p_t(x) on graph edges.",
+    "check": "Build Laplacians from a kNN graph of pretrained token embeddings and from spectral clusterings; train with identical denoiser and compare ELBO/perplexity and sample quality to masked (MDLM) and uniform (SEDD-uniform/DUO) baselines on OpenWebText and LM1B."
+  },
+  {
+    "judgment": "Score-entropy / concrete-score training for discrete diffusion is really density-ratio estimation with a Bregman divergence, so SEDD, ratio matching and noise-contrastive estimation are one family differing only by the convex generator.",
+    "interface": "Write the target as the ratio r(y|x,t)=p_t(y)/p_t(x) over neighbours y; each loss is D_phi(r || r_theta) for a convex phi (score entropy: phi(r)=r log r - r; ratio matching: squared; NCE: logistic); recover the denoiser via r_theta = sum over x0 of q(y|x0)/q(x|x0) p_theta(x0|x).",
+    "check": "Sweep phi in a single codebase with the same network; show SEDD is recovered exactly, and that a phi chosen to match the data's ratio dynamic range matches or beats SEDD and MDLM on perplexity bound and gen-PPL."
+  },
+  {
+    "judgment": "Gaussian diffusion on one-hot (or simplex) embeddings followed by argmax is really uniform-state discrete diffusion, so continuous-diffusion tools (consistency distillation, probability-flow ODEs) transfer to discrete diffusion through the argmax map.",
+    "interface": "Push forward the Gaussian latent z_t = a_t e_x + s_t eps through argmax to obtain a uniform-noise discrete marginal with effective alpha(t) = P(argmax z_t = x); invert by sampling z_t conditioned on argmax (truncated Gaussian) to lift discrete states back to continuous ones.",
+    "check": "Derive the induced discrete schedule, train a uniform discrete diffusion with it, and compare to the Gaussian model's argmax marginals (should match); then consistency-distil via the continuous lift and compare few-step gen-PPL against the best discrete distillation (e.g. SDTT/DUO)."
+  },
+  {
+    "judgment": "Parallel (multi-token per step) decoding error in discrete diffusion is really mean-field approximation error, exactly the total correlation among simultaneously unmasked tokens under the true conditional.",
+    "interface": "For a step that reveals set S, the per-step KL between the true joint p(x_S|x_obs) and the product of marginals equals TC(x_S|x_obs); estimate TC with an AR teacher scoring the revealed set in any order; sum over steps gives the total sampling gap.",
+    "check": "Across step budgets and unmasking schedules, regress the measured sample-quality gap (NLL under a strong AR model vs ground-truth sampling) on estimated cumulative TC; then compare a TC-aware schedule (reveal sets with low estimated TC) to confidence-based and random schedules."
+  },
+  {
+    "judgment": "Remasking / predictor-corrector sampling for masked diffusion (e.g. ReMDM) is really pseudo-Gibbs MCMC on the denoiser's conditionals, with the remasking rate playing the role of the MCMC step size.",
+    "interface": "Treat each remask-then-predict move on position i as a Gibbs update x_i ~ p_theta(x_i | x_-i) at noise level t; the corrector schedule maps to a sequence of Gibbs sweeps; invariance can be tested by checking detailed balance with the AO-ARM joint.",
+    "check": "Replace ReMDM's corrector with explicit Gibbs/Metropolis-within-Gibbs using the same network and matched NFE; compare MAUVE and gen-PPL; confirm that a Metropolis acceptance using AO-ARM joint scores further improves quality and converges to the model's own joint."
+  },
+  {
+    "judgment": "Few-step discrete diffusion sampling is really sequential Monte Carlo: ancestral denoising steps are proposals, and the factorization error can be corrected by importance weights and resampling with twisted targets.",
+    "interface": "Particles are partial sequences at noise level t; the proposal is the factorized denoiser, the incremental weight is the ratio of the AO-ARM (or denoiser-chain) joint to the product proposal for revealed tokens; resampling preserves the exact target as particles go to infinity.",
+    "check": "At a fixed compute budget (NFE x particles), compare SMC sampling to the best deterministic/confidence-ordered sampler and to more-step ancestral sampling on gen-PPL, MAUVE and constrained-generation reward."
+  },
+  {
+    "judgment": "Choosing the unmasking order at inference is really a sequential decision (planning/RL) problem whose optimal policy maximizes the joint likelihood of the completed sequence, so confidence/margin heuristics are greedy one-step policies.",
+    "interface": "State: partially unmasked sequence; action: which positions to reveal; reward: final log-likelihood under a reference model (or task reward); the frozen denoiser provides the transition; a learned planner head outputs a distribution over positions.",
+    "check": "Train a lightweight planner with policy-gradient on top of a frozen LLaDA/MDLM and compare to top-k confidence, margin, entropy and random orders on GSM8K, code and gen-PPL at equal NFE."
+  },
+  {
+    "judgment": "The noise schedule of masked diffusion is really just an importance-sampling proposal over the number of masked tokens: it leaves the ELBO invariant and only changes the variance of the gradient estimator.",
+    "interface": "Reparameterize the time integral by k(t) and rewrite the loss as an expectation over k with density pi(k) and weight 1/pi(k); any schedule is a choice of pi; recover the original schedule by inverting the cumulative pi.",
+    "check": "Train with cosine, linear and a variance-minimizing adaptive pi (fit to per-k loss variance) and show identical converged ELBO but faster convergence/lower gradient variance for the adaptive one versus the best published schedule."
+  },
+  {
+    "judgment": "Masked discrete diffusion over text is really decoding over an erasure channel, and uniform-noise diffusion is decoding over a q-ary symmetric channel, so denoising quality per step is governed by channel capacity and the reverse process is iterative (belief-propagation-style) decoding.",
+    "interface": "Map alpha_t to erasure probability (or symmetric error rate); the denoiser is a soft decoder outputting posteriors; schedule each step to reduce residual entropy by a constant fraction of the language's per-token entropy rate, as in rate-matched decoding.",
+    "check": "Compare a capacity/entropy-rate-matched step schedule against cosine/linear schedules for masked and uniform models at equal NFE; also predict from channel theory the crossover step budget where uniform beats masked and verify empirically."
+  },
+  {
+    "judgment": "Classifier-free and classifier guidance for discrete diffusion is really exponential tilting of the CTMC rate matrix, i.e. a product of experts of rate matrices, which yields a closed-form correct guided generator rather than a logit heuristic.",
+    "interface": "Guided rates R_guided(x->y) = R_uncond(x->y) * (r_cond(y|x)/r_uncond(y|x))^w, with ratios from conditional and unconditional denoisers; invert by dividing rates to recover each expert.",
+    "check": "Implement rate-tilting guidance and compare to logit-mixing CFG and to the best discrete guidance method on class/attribute-conditional text and molecule generation (accuracy vs diversity frontier at equal NFE)."
+  },
+  {
+    "judgment": "The generation trajectory of a discrete diffusion model is really an annealing (cooling) of a Potts model, with a critical time at which the sample commits to a mode (speciation), and step-budget failures are quenches through that transition.",
+    "interface": "Define an energy E(x)=-log p_theta(x_0=x | x_t) per t and an order parameter (e.g. overlap between independent continuations from the same x_t); locate t* where susceptibility peaks; allocate steps densely near t*.",
+    "check": "Measure overlap curves across t for trained MDLM/LLaDA, identify t*, then compare a critical-time-focused step allocation against uniform and cosine-spaced steps on gen-PPL/diversity at small NFE."
+  },
+  {
+    "judgment": "The zoo of discrete diffusion parameterizations (x0-prediction, concrete score, rate/velocity, flow-matching posterior) are really one object: a Kolmogorov-forward probability path, and they differ only by which linear functional of the denoising posterior p(x0|x_t) the network outputs.",
+    "interface": "Each parameterization is a fixed linear map A_param applied to p_theta(x0|x_t) (e.g. scores = q(y|x0)/q(x|x0) weighted sums; velocities = d/dt q(.|x0) weighted sums); convert between them with A_target A_source^+ and test round-trip identity.",
+    "check": "Train one x0-predictor, convert it analytically to SEDD scores and discrete-flow-matching velocities, and show the converted models match independently trained SEDD and DFM models in ELBO and samples; confirm no parameterization beats the converted x0-predictor at equal compute."
+  },
+  {
+    "judgment": "Few-step distillation of discrete diffusion is really learning the joint (copula) of tokens revealed together, i.e. the teacher-student gap is exactly the information the factorized student cannot express, so distillation is equivalent to fitting a low-rank/latent-variable dependency model per step.",
+    "interface": "Augment the student's per-step factorized output with a small latent z (or low-rank coupling) so p(x_S|x_t)=E_z prod_i p(x_i|x_t,z); distil from the multi-step teacher by matching joint samples; set z=constant to recover the standard factorized student.",
+    "check": "Compare a latent-coupled student against SDTT/Di4C/consistency-style discrete distillation at 4-16 steps on gen-PPL, MAUVE and entropy, and show the gain correlates with the per-step total correlation of the teacher."
+  }
+]

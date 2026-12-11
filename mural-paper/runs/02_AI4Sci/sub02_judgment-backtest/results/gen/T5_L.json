@@ -1,0 +1,77 @@
+[
+  {
+    "judgment": "Cross-dataset EEG transfer is parallel transport on the Riemannian manifold of symmetric positive-definite spatial covariance matrices.",
+    "interface": "Each window becomes its channel covariance C; each dataset/subject is re-centred by C -> M^{-1/2} C M^{-1/2} with M its Riemannian mean, then mapped to the tangent space via log-map; the inverse (exp-map, un-whitening) recovers the original covariances exactly.",
+    "check": "Leave-one-dataset-out across motor imagery, sleep and emotion corpora: tangent-space logistic regression after Riemannian re-centring vs frozen and fine-tuned EEG foundation models (LaBraM, CBraMod, BENDR) at matched label budgets; the judgment holds if the Riemannian pipeline equals or beats the FMs and FM embeddings are linearly predictable from the tangent vectors."
+  },
+  {
+    "judgment": "Montage heterogeneity is a function-space problem: an EEG recording is a sampled continuous potential field on the scalp sphere, and a general representation is a neural operator over that field.",
+    "interface": "Electrode 3D positions plus voltages are projected onto spherical-harmonic coefficients up to order L (regularised spline fit); the model works on the coefficients; evaluating the harmonic expansion at any electrode set reconstructs channels, so the encoding can be checked by held-out-electrode interpolation error.",
+    "check": "Pretrain on mixed 19/32/64/128-channel corpora; test zero-shot on an unseen montage against channel-embedding FMs and per-montage specialist models; also report held-out-electrode reconstruction vs spherical-spline interpolation."
+  },
+  {
+    "judgment": "EEG representation learning is blind source separation under a known physical forward model, so the right latent space is cortical source space, not sensor space.",
+    "interface": "Sensor data X = L S + N with template leadfield L; encode via eLORETA/beamformer to parcel time courses S (e.g. 68 Desikan parcels); decoding maps back with L, and the forward-projected sensor residual verifies reversibility.",
+    "check": "Train the same backbone on sensor vs source-parcel inputs across datasets with different montages and amplifiers; compare cross-dataset accuracy and scaling curves vs sensor-space FMs; the judgment predicts source-space models scale monotonically with data where sensor-space ones plateau."
+  },
+  {
+    "judgment": "Sleep staging is automatic speech recognition, and pretrained audio models (wav2vec2/Whisper encoders) can perform it once EEG is shifted into the acoustic band.",
+    "interface": "Heterodyne/time-compress 0.3-40 Hz EEG into 50-4000 Hz by playing 30-s epochs at a fixed speed-up factor (e.g. x100) and resampling to 16 kHz; channels map to audio channels; the inverse slow-down returns the original signal exactly; stage labels become a token sequence decoded with CTC/seq2seq.",
+    "check": "Frozen audio encoder + linear/CTC head vs U-Sleep, SleepTransformer and EEG FMs on SHHS, MASS, Sleep-EDF with cross-cohort testing; measure macro-F1 and kappa at 1%, 10%, 100% labels."
+  },
+  {
+    "judgment": "Inter-subject variability in EEG is speaker variability, and subject-invariant decoding is speaker normalisation as solved by x-vector/PLDA-style factorisation.",
+    "interface": "Extract a subject embedding (x-vector) from unlabelled resting EEG; factor window representations as content + subject via PLDA or voice-conversion-style disentangling; re-injecting the subject vector reconstructs the original features (checkable).",
+    "check": "Subject-identification accuracy of FM embeddings (high = confounded) and task decoding after x-vector conditioning vs Euclidean alignment and EEG FMs on leave-subject-out BCI and emotion benchmarks (BCI-IV-2a, SEED)."
+  },
+  {
+    "judgment": "Self-supervised EEG pretraining is language modelling over a discrete vocabulary of EEG microstates.",
+    "interface": "Cluster GFP-peak topographies into K microstate templates (K ~ 4-20), back-fit each sample to a symbol and duration, giving a token sequence; templates + durations reconstruct an approximate topographic time series whose explained variance is reported.",
+    "check": "Train an n-gram and a small transformer LM on microstate sequences from TUH; use LM perplexity features/embeddings for abnormality, sleep and emotion decoding vs neural-tokeniser FMs (LaBraM VQ codes); also test whether LM loss scales with data where raw-signal MAE loss does not."
+  },
+  {
+    "judgment": "What frozen EEG foundation models actually encode is the parameterised power spectrum: aperiodic 1/f offset/exponent plus a few periodic peaks.",
+    "interface": "Fit FOOOF/specparam per channel and window to get (offset, exponent, peak centre/power/width); the parametric model regenerates the spectrum, so fit error is directly checkable.",
+    "check": "Linear-regress FM embeddings onto specparam parameters (R^2) and compare downstream linear probes from specparam features vs FM embeddings across 10 tasks; the judgment holds if specparam matches FMs within noise and removing the aperiodic component from inputs collapses FM performance."
+  },
+  {
+    "judgment": "A general EEG representation is a Koopman operator: a lifted linear dynamical system whose eigenmodes are the task-relevant features.",
+    "interface": "Build Hankel (delay-embedded) matrices of multichannel EEG, fit DMD/deep-Koopman to get eigenvalues (frequency, damping) and spatial modes; the linear propagator reproduces the signal forward, checkable via prediction error.",
+    "check": "Koopman eigenvalue/mode features with linear heads vs EEG FMs and specialised models (EEGNet, U-Sleep) on seizure, sleep and BCI tasks, plus cross-dataset transfer; also test whether mode spectra are more dataset-invariant (lower MMD between datasets) than FM embeddings."
+  },
+  {
+    "judgment": "Robust cross-dataset EEG decoding is invariant risk minimisation where each recording site/dataset is an environment and acquisition differences are interventions.",
+    "interface": "Pool datasets with an environment label; train with IRM/V-REx/group-DRO penalties on top of any encoder; the predictor is unchanged in form, so ERM vs IRM can be compared directly on identical inputs.",
+    "check": "Leave-one-site-out on multi-site clinical EEG (TUH sub-corpora, NMT, multi-centre sleep cohorts): IRM-trained small encoder vs large ERM-pretrained FMs; the judgment predicts worst-environment accuracy improvements exceed those from scaling pretraining data."
+  },
+  {
+    "judgment": "EEG oscillatory activity is an event stream, and transient-burst decoding can be done by neuromorphic event-camera networks.",
+    "interface": "Detect bursts per channel and band (amplitude-envelope threshold), emitting events (t, channel, band, polarity/amplitude, duration); a burst-synthesis model (windowed sinusoids) regenerates the band-limited signal for reconstruction checks.",
+    "check": "Spiking/event-based backbones (as used for DVS data) on burst streams vs EEG FMs and EEGNet on motor imagery, spindle detection and seizure onset; compare accuracy, label efficiency and energy/latency."
+  },
+  {
+    "judgment": "The data efficiency of transferring EEG representations to a new dataset is predicted by an optimal-transport distance between labelled datasets.",
+    "interface": "Represent each dataset as a distribution over (feature, label) pairs; compute OTDD with label-to-label Wasserstein costs; the OT coupling also gives a transport map to push target samples into source space (invertible via the barycentric map).",
+    "check": "Across all source-target pairs among 15+ EEG datasets, correlate OTDD with fine-tuning gain from each source; then use OT-mapped target data with a source-trained specialist vs fine-tuned FMs; judgment holds if OTDD ranks sources better than FM pretraining scale."
+  },
+  {
+    "judgment": "Clinical EEG abnormality detection is normative modelling: pathology is deviation from age- and sex-conditioned centile curves of a healthy population.",
+    "interface": "Fit GAMLSS/hierarchical Bayesian growth charts for each spectral/connectivity feature vs age, sex, site; encode each recording as a vector of centile z-scores; inverting the centile model recovers raw features.",
+    "check": "Z-score vector + simple classifier vs EEG FMs on TUAB abnormal/normal, dementia and epilepsy cohorts, with cross-site testing; also evaluate calibration and site-robustness."
+  },
+  {
+    "judgment": "A general clinical EEG representation is a text-grounded embedding learned by CLIP-style alignment with the free-text EEG report.",
+    "interface": "Pair each recording (or segment) with its neurophysiologist report; contrastive loss aligns EEG and text encoders; retrieval in both directions (EEG->report, report->EEG) makes the mapping checkable.",
+    "check": "Zero-shot classification by text prompts and few-shot probes vs SSL-only EEG FMs on TUH abnormality, seizure type, slowing and sleep tasks; judgment predicts text-aligned models scale with paired data where SSL FMs saturate."
+  },
+  {
+    "judgment": "Masked EEG pretraining and bad-channel robustness are low-rank tensor completion.",
+    "interface": "Arrange EEG as a channel x time x frequency (or channel x time x trial) tensor; masked/bad entries are missing; nuclear-norm/CP completion fills them; the observed entries are kept exactly, so reconstruction is checkable on held-out masks.",
+    "check": "Compare reconstruction of masked patches and downstream performance under 10-50% channel dropout: tensor completion + linear head vs masked-autoencoder FMs (LaBraM, CBraMod); judgment holds if MAE gains are matched by the low-rank completion."
+  },
+  {
+    "judgment": "Dataset shift in EEG is a linear time-invariant channel distortion, as in telephone/microphone mismatch, and is removed by cepstral mean and variance normalisation.",
+    "interface": "Per-recording or per-dataset log-spectrum (cepstrum) mean/variance subtraction on each channel, equivalent to deconvolving an unknown amplifier/electrode transfer function; storing the subtracted mean makes the operation invertible.",
+    "check": "Apply CMVN-style normalisation as the only adaptation before frozen FMs and before simple spectral classifiers, on cross-dataset sleep, emotion and BCI benchmarks; judgment holds if this closes most of the cross-dataset gap that fine-tuning or domain-adversarial methods close."
+  }
+]
