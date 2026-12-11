@@ -1,0 +1,27 @@
+const { chromium } = require("playwright");
+(async () => {
+  const b = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
+  const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
+  const errs = [];
+  p.on("pageerror", (e) => errs.push(e.message));
+  p.on("console", (m) => m.type() === "error" && errs.push(m.text().slice(0, 200)));
+  const O = process.env.OUT;
+  const shot = (n) => p.screenshot({ path: `${O}/${n}.png`, timeout: 180000 });
+  const radio = (n) => p.getByRole("radio", { name: n, exact: true }).click();
+  await p.goto("http://127.0.0.1:5173/?q=low#/"); await p.evaluate(() => localStorage.clear());
+  await p.goto("http://127.0.0.1:5173/?q=low#/"); await p.waitForTimeout(10000); await shot("01-home");
+  await p.getByText("开始实验").click(); await p.waitForTimeout(12000); await shot("02-lab-holstein-alpine");
+  await radio("浓密长毛"); await p.waitForTimeout(2500); await radio("巨角"); await p.waitForTimeout(2500); await radio("发达肩峰"); await p.waitForTimeout(12000); await shot("03-lab-modified");
+  await p.getByText("启动实验").click(); await p.waitForTimeout(1800); await shot("04-experiment-running");
+  await p.waitForTimeout(8000); await shot("05-result");
+  await p.getByText("看看地球怎么设计").click(); await p.waitForTimeout(4600); await shot("06-reveal-materialise");
+  await p.waitForTimeout(9000); await shot("07-reveal");
+  await p.getByText("再做一次实验").click(); await p.waitForTimeout(3000);
+  await p.getByText("更换动物").click(); await p.getByRole("option").filter({ hasText: "安科勒-瓦图西牛" }).click(); await p.waitForTimeout(6000);
+  await p.getByRole("radio").filter({ hasText: "炎热沙漠" }).click(); await p.waitForTimeout(12000); await shot("08-lab-watusi-desert");
+  await p.goto("http://127.0.0.1:5173/?q=low#/atlas"); await p.waitForTimeout(10000); await shot("09-atlas");
+  await p.goto("http://127.0.0.1:5173/?q=low#/atlas/yak"); await p.waitForTimeout(9000); await shot("10-atlas-yak");
+  await p.goto("http://127.0.0.1:5173/?q=low#/about"); await p.waitForTimeout(3000); await shot("11-about");
+  console.log(errs.join("\n") || "no errors");
+  await b.close();
+})();

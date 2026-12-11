@@ -1,0 +1,107 @@
+{
+  "defaults": {
+    "version": "G1",
+    "faceCount": 80000,
+    "style": "photorealistic",
+    "outputFormat": [
+      "glb"
+    ]
+  },
+  "jobs": [
+    {
+      "id": "holstein_base",
+      "type": "animal",
+      "mode": "text-to-3d",
+      "out": "assets-src/lux3d/holstein_base.glb",
+      "prompt": "A full-body Holstein Friesian dairy cow, naturally polled with no horns, standing naturally on four legs, realistic bovine anatomy, black and white coat pattern, short smooth coat, recognizable dairy cattle proportions, neutral standing pose, complete visible silhouette, clean studio background, high quality stylized realism, suitable for a 3D educational game asset, no accessories, no additional animals, no scenery, no text."
+    },
+    {
+      "id": "yak_base",
+      "type": "animal",
+      "mode": "text-to-3d",
+      "out": "assets-src/lux3d/yak_base.glb",
+      "prompt": "A full-body domestic Tibetan yak, standing naturally on four legs, long dense shaggy coat, recognizable yak anatomy, large muscular body, natural horns and head proportions, complete body silhouette, clean studio background, high quality stylized realism, suitable for a 3D educational game asset, no scenery, no text."
+    },
+    {
+      "id": "watusi_base",
+      "type": "animal",
+      "mode": "text-to-3d",
+      "out": "assets-src/lux3d/watusi_base.glb",
+      "prompt": "A full-body Ankole-Watusi cattle specimen, standing naturally on four legs, extremely large characteristic horns, realistic cattle anatomy, balanced horn positioning, natural body proportions, short smooth reddish-brown coat, complete visible silhouette including both horns, clean studio background, high quality stylized realism, suitable for a 3D educational game asset, no scenery, no text."
+    },
+    {
+      "id": "highland_base",
+      "type": "animal",
+      "mode": "text-to-3d",
+      "out": "assets-src/lux3d/highland_base.glb",
+      "prompt": "A full-body Scottish Highland cattle, standing naturally on four legs, long dense shaggy ginger-red double coat, long fringe of hair covering the eyes, large wide upswept horns, sturdy thick body, realistic cattle anatomy, neutral standing pose, complete visible silhouette, clean studio background, high quality stylized realism, suitable for a 3D educational game asset, no scenery, no text."
+    },
+    {
+      "id": "brahman_base",
+      "type": "animal",
+      "mode": "text-to-3d",
+      "out": "assets-src/lux3d/brahman_base.glb",
+      "prompt": "A full-body Brahman zebu cattle, standing naturally on four legs, light silver-grey smooth short coat, large prominent hump over the shoulders, loose hanging dewlap skin under the neck, long drooping ears, short upward curved horns, realistic zebu cattle anatomy, neutral standing pose, complete visible silhouette, clean studio background, high quality stylized realism, suitable for a 3D educational game asset, no scenery, no text."
+    },
+    {
+      "type": "prop",
+      "mode": "text-to-3d",
+      "params": {
+        "faceCount": 30000
+      },
+      "id": "prop_lab_platform",
+      "out": "assets-src/lux3d/prop_lab_platform.glb",
+      "prompt": "A circular sci-fi laboratory display pedestal for showing an animal specimen, low wide round platform, brushed white and dark graphite metal, thin glowing cyan light rings, small instrument panels on the rim, clean studio background, high quality stylized realism, game asset, no text, no animals."
+    },
+    {
+      "type": "prop",
+      "mode": "text-to-3d",
+      "params": {
+        "faceCount": 30000
+      },
+      "id": "prop_snow_rocks",
+      "out": "assets-src/lux3d/prop_snow_rocks.glb",
+      "prompt": "A cluster of grey granite mountain boulders partially covered with snow and ice, alpine terrain prop, natural shapes, clean studio background, high quality stylized realism, game asset, no text."
+    },
+    {
+      "type": "prop",
+      "mode": "text-to-3d",
+      "params": {
+        "faceCount": 30000
+      },
+      "id": "prop_alpine_shrub",
+      "out": "assets-src/lux3d/prop_alpine_shrub.glb",
+      "prompt": "A small hardy alpine dwarf pine shrub growing from a rock with patches of snow, high altitude vegetation, stylized realism, clean studio background, game asset, no text."
+    },
+    {
+      "type": "prop",
+      "mode": "text-to-3d",
+      "params": {
+        "faceCount": 30000
+      },
+      "id": "prop_desert_rocks",
+      "out": "assets-src/lux3d/prop_desert_rocks.glb",
+      "prompt": "A cluster of weathered red sandstone desert rocks with wind-eroded layered texture, arid terrain prop, natural shapes, clean studio background, high quality stylized realism, game asset, no text."
+    },
+    {
+      "type": "prop",
+      "mode": "text-to-3d",
+      "params": {
+        "faceCount": 30000
+      },
+      "id": "prop_desert_shrub",
+      "out": "assets-src/lux3d/prop_desert_shrub.glb",
+      "prompt": "A dry thorny desert acacia shrub with sparse small leaves growing from sand, arid vegetation, stylized realism, clean studio background, game asset, no text."
+    },
+    {
+      "type": "prop",
+      "mode": "text-to-3d",
+      "params": {
+        "faceCount": 30000
+      },
+      "id": "prop_cow01_drone",
+      "out": "assets-src/lux3d/prop_cow01_drone.glb",
+      "prompt": "A small cute floating spherical lab assistant robot drone, white glossy shell with orange accents, one round glowing cyan camera eye, tiny side thrusters, two small cow-horn shaped antennas on top, friendly design, clean studio background, high quality stylized realism, game asset, no text."
+    }
+  ]
+}
