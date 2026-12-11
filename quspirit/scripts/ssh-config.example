@@ -1,0 +1,9 @@
+# 放进 ~/.ssh/config（会话容器里，chmod 600）。经 Tailscale 连 VPS manifold。
+# 私钥 ~/.ssh/quspirit_deploy 是在容器里用 ssh-keygen 生成的，公钥由用户在 manifold 上追加到 ~/.ssh/authorized_keys。
+Host manifold
+  HostName 100.71.229.2
+  User root
+  IdentityFile ~/.ssh/quspirit_deploy
+  ProxyCommand tailscale nc %h %p
+  StrictHostKeyChecking accept-new
+  ServerAliveInterval 30
