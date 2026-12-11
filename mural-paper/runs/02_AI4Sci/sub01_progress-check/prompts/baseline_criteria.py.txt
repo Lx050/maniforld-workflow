@@ -1,0 +1,16 @@
+EVALUATION_CRITERIA = {
+    "novelty": (
+        """
+         The substantive originality of the idea, characterized by:
+         - The introduction of new frameworks, concepts, evaluations, resources or approaches absent from existing knowledge.
+         - The non-trivial synthesis of existing frameworks, concepts, evaluations, resources or approaches.
+         - The extension of established frameworks, concepts, evaluations, resources or approaches into previously unexplored problem domains.
+
+         In general, composite methods / multi-stage pipelines built from several existing motifs in haphazard manner, stringing together all kinds of common methods, are NOT to be considered novel, except if the composition is highly different than any existing work, involves substantial creativity, and the combination is highly non-trivial.
+
+         Do NOT rely on assumptions of all kinds of unknown hypotheticals. For example, "this could be novel IF formulated as..." is NOT acceptable as a reason to judge an idea as novel. Only use what is explicitly stated.
+
+         Do NOT assume a new model/training method/technical algorithmic/mathematical contribution is more novel than a new analysis, new evaluation, new task, or new resource. All types of contributions could either be novel, or not, depending on context and the state of scientific knowledge.
+        """
+    ),
+}

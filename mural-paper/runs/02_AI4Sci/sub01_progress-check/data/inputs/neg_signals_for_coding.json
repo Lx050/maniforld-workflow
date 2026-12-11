@@ -1,0 +1,1391 @@
+[
+{
+"id": 0,
+"signals": [
+"Limited novelty, very similar to ensembling methods.",
+"The biggest weakness of this paper is its lack of novelty. Reasoning over multiple samples (or meta-reasoning) is an old concept (e.g., see  [1], [2]) and here the only difference seems to be the summarizer module."
+]
+},
+{
+"id": 3,
+"signals": [
+"The paper lacks originality. Prior studies have already explored multi-agent cooperation under asymmetric information with a wide range of interaction mechanisms, and this work does not present any clear conceptual or methodological innovation.",
+"the asymmetric-information setup is not novel, and the analyses are too shallow to constitute meaningful scientific progress.",
+"The necessity/novelty of this particular testbed is not clearly explained.",
+"the proposed paper does not fit well within the scope of ICLR as it primarily focuses on evaluating the capabilities of existing LLMs through prompting strategies rather than introducing novel methodologies, architectures, or learning algorithms."
+]
+},
+{
+"id": 4,
+"signals": [
+"Overall, I'm not entirely sure that this paper introduced any novel insights beyond those identified in the literature they cited that have deeply investigated specific aspects of GRPO.",
+"many of the proposed insights about stability, variance and the trade-offs between on- and off-policy training have been well understood for decades.",
+"The insights from Takeaway 2 are well established in the community, particularly those surrounding the effect of negative gradients.",
+"I question the novelty of this paper. i.e., I don't think this paper has enough new insights, nor does this paper offers novel solutions (clipping is not novel) to the above findings that achieve SOTA results.",
+"While the paper's analysis of the problem is insightful, the solution it proposes—using token-level normalization—is not new."
+]
+},
+{
+"id": 7,
+"signals": [
+"it seems that it was already known that classifiers benefit from training on more diverse data and ambiguous examples.",
+"The novelty of the work is limited. Incorporating probabilities into prompts and using self-verification seem like incremental contribution."
+]
+},
+{
+"id": 9,
+"signals": [
+"Limited novelty in mechanism. The main algorithmic move is to initialize the trainable prompt or prefix from demonstration embeddings, then optimize as in standard prompt or prefix tuning. This is a strong and practical idea, but conceptually close to prior methods and may be seen as an improved initialization strategy rather than a new optimization principle.",
+"much of the empirical benefit appears to come from a stronger initialization of existing prompt or prefix tuning, rather than a fundamentally new optimization mechanism.",
+"Limited novelty.",
+"The method conceptually extends test-time training by performing parameter-efficient adaptation with in-context examples, but mainly replaces LoRA with other PEFT methods such as prompt-tuning or prefix-tuning. As such, the contribution feels incremental rather than conceptually new.",
+"I appreciate the simplicity of the proposed idea, but it seems somewhat too incremental to merit a full-paper submission."
+]
+},
+{
+"id": 11,
+"signals": [
+"DuoAttention has already introduced the notion of differentiating between retrieval heads and streaming heads, applying sparsity selectively at the head level. In this sense, the current work appears to be an incremental extension rather than a fundamentally new paradigm.",
+"Methodologically, HSA and DuoAttention[1] are quite similar, but the paper offers little analysis of their differences and no direct experimental comparison.",
+"The novelty of this paper is limited. The core components of HSA (sliding window attention and head-wise sparsity) have been extensively explored in prior works[1-3].",
+"The core components of HSA, sliding window attention and head-wise sparsity, have been extensively explored in prior works such as Mistral[1], StreamingLLM[2], MInference[3], XAttention[4], and FlexPrefill[5], making the contribution of this paper incremental."
+]
+},
+{
+"id": 13,
+"signals": [
+"The paper lacks significant innovation; the main contributions are engineering-focused. The data preparation, CPT (Contrastive Pre-training), and SFT (Supervised Fine-Tuning) processes do not present new insights.",
+"The proposed multi-stage pretraining and fine-tuning approach (i.e., the training recipe) is not really novel.",
+"the sequence packing approach (to avoid wasting compute on padding tokens) and the the reduction in the number of image tokens, but neither approach are technically novel.",
+"The proposed five-dimensional quality assessment framework lacks novelty and insight. Multiple prior works have already proposed multi-dimensional frameworks for evaluating data quality (e.g., data-centric AI literature, medical dataset curation papers). The authors fail to clearly articulate what is fundamentally new or superior about their specific five dimensions compared to existing frameworks. This contribution appears incremental rather than innovative.",
+"Using adaptive average-pooling to reduce token count is well-established and not novel.",
+"The methodological novelty is limited. The proposed pipeline primarily recombines established techniques such as continual pretraining, staged SFT, etc. The overall contribution feels like a well-engineered extension of existing systems (e.g., LLaVA-Med, MedGemma, Lingshu, Open-Qwen2VL) rather than a conceptually new framework."
+]
+},
+{
+"id": 14,
+"signals": [
+"the core idea—injecting structural geometric priors or depth cues into VLMs through inductive biases—is not entirely novel.",
+"The core components—multi-layer feature extraction, using off-the-shelf depth estimators, and relative positional biases—are extensions of existing and well-known techniques, not fundamental breakthroughs.",
+"The idea of decoupling semantic and geometric features has been well explored in VG-LLM (NeurIPS 2025), Inst3D-LLM (CVPR 2025), and Spatial-MLLM (arXiv 2025)."
+]
+},
+{
+"id": 17,
+"signals": [
+"The contribution is primarily procedural integration of existing components (YOLOE + CLIP + GPT-4V + SAM2), with no novel learning formulation or analytical insight. The workflow could be implemented as an engineering prototype rather than a research contribution.",
+"much of the pipeline is a straightforward composition of existing components (YOLOE, SAM2, CLIP, GPT-4V) with a small amount of new learning or modeling innovations.",
+"The proposed method appears like a sequence of engineering steps rather than a principled algorithm. It is largely a straightforward pipeline stitching together off-the-shelf components (YOLO, CLIP, SAM, GPT-4V) with limited technical novelty.",
+"This is an incremental adaptation of existing multimodal reasoning pipelines.",
+"The \"relabeling\" step is not technically novel, as it amounts to prompting an LLM to reconcile labels across multiple 2D views.",
+"There is no new learning objective, model architecture, or mathematical formulation beyond basic feature averaging and LLM prompting.",
+"This is an established approach in active exploration literature.",
+"The novelty lies mainly in combining these existing heuristics within a single loop, rather than proposing a new active sampling algorithm.",
+"I do not see any new representational or fusion mechanism."
+]
+},
+{
+"id": 19,
+"signals": [
+"the proposed framework is an incremental improvement built upon VQ-VAE and MoE variants.",
+"The technique of edge-wise semantic fusion described in equation 2 is actually a well-known technique in graph representation learning community that utilizes the edge-to-node duality, or line graph in the undirected graph case. Such adaptation are present even in pioneer works of GNN developments [1] and has later turned into broader protocols [2, 3]. Therefore I do not think this idea is new.",
+"I think the direction studied in this paper is not very promising"
+]
+},
+{
+"id": 21,
+"signals": [
+"the dataset creation methodology and the investigation of its underlying reasoning processes required to solve the problems is not novel",
+"conceptual novelty is limited relative to existing multi-hop analyses and depth theory",
+"The analysis of pretrained models' failure on synthetic two-hop reasoning tasks seems to replicate findings that are already known.",
+"Compared to these, the current contribution feels incremental."
+]
+},
+{
+"id": 23,
+"signals": [
+"Lack of novelty: The proposal is extremely close to NEAT (Zhong et al., 2025). Both methods replace LoRA's linear update with a nonlinear mapping. The paper fails to justify why this form is preferable or meaningfully distinct.",
+"The core technical contribution, introducing a nonlinear activation between the two LoRA matrices, is not new.",
+"This omission gives a misleading impression of originality and fails to situate the contribution in its proper research context.",
+"Once the nonlinearity is recognized as prior art, the only remaining addition is the elementwise modulation vector (v), which adds minimal expressiveness and negligible theoretical depth.",
+"This does not constitute a fundamentally new idea or mechanism.",
+"its main technical idea is essentially identical to previously published work (AuroRA), minus proper attribution.",
+"The remaining addition, a simple modulation vector, is minor and not conceptually sufficient to justify a new standalone paper."
+]
+},
+{
+"id": 25,
+"signals": [
+"Conceptual novelty is incremental and closely related to existing enlarge-and-prune / LTH-style views.",
+"The core idea of integrating architecture search into pretraining is not novel. Prior works, such as DARTS (Liu et al., 2018) and ShearedLlama (Xia et al., 2023), have already explored neural architecture search (NAS) during training for efficiency.",
+"fails to adequately demonstrate novelty against prior art"
+]
+},
+{
+"id": 28,
+"signals": [
+"It is questionable whether the formulation \"the memory cycle effect\" can be considered a contribution of the work. Agents with memory have been widely studied in reinforcement learning [1, 2, 3], and this formulation seems limited to the case of an explicit memory bank, whereas memory can also be stored in the hidden states or tokens of the model [4, 5].",
+"In terms of the novelty, feeling more like a solid systems integration than a conceptual leap.",
+"Unlike what's stated in the paper, there have been many works that consider the \"memory cycle effect\" by inducing, verifying, retrieving, and using memory entries [1,2]. Beyond covering non-paramatric update approaches as what's being proposed in this work [3], some works also explore parametric updates [4]. There are many memory-related works besides what's referenced in this comment. That being said, it is unclear what is the unique method this work proposes."
+]
+},
+{
+"id": 31,
+"signals": [
+"The core idea of decoupling visual perception from linguistic reasoning by using text descriptions as an intermediate representation is not novel.",
+"Without explicit comparison to these or similar baselines or discussion of what VrPex contributes beyond prior modular vision-language systems, the novelty claim is undermined.",
+"But the same idea has been verified in many papers, which combines a VLM and an LLM to boost reasoning, like in R1-Onevision, they use this method to collect high quality reasoning data and finally transfer this capability into VLM. The author re-invent this through a very clever way but did not dive into it, just resulting in the combining strategy, making the paper contribution poor.",
+"The method lacks novelty, as it is similar to prior works that uses LVLM as captioner and LLM as the reasoner$[$Chen et al., 2023$]$.",
+"The proposed ICL method is not novel, similar methods are widely applied in LLMs [a]"
+]
+},
+{
+"id": 33,
+"signals": [
+"The usefulness of synthetic data has been proved in many previous studies, and it is not supervise to observe the benefits of using the synthetic data to train the generator.",
+"The paper's novelty is primarily empirical. Synthetic data generation, RAG fine-tuning, and LLM-as-a-judge evaluations are all established techniques. The new contribution lies in the analysis, and the conceptual and methodological novelty is limited.",
+"while the authors claim novelty in analyzing performance under varying retriever quality, earlier works such as Balaguer et al. (2024) and Siriwardhana et al. (2023) already explored end-to-end retriever–generator tradeoffs. The added insight here is incremental.",
+"Using synthetic data for model fine-tuning is already a common practice in industry, and the paper does not propose any new mechanism for synthetic data generation, fine-tuning optimization, or performance improvement. It merely repeats existing workflows without advancing the field."
+]
+},
+{
+"id": 34,
+"signals": [
+"similar ideas have been explored in prior work (e.g., *Incentivizing LLMs to Self-Verify Their Answers*)",
+"The mathematical formulation in Equation 3 5is a direct application of the GRPO objective from Equation 1 to this new prompt $q'$, rather than a modification of the optimization dynamics itself. The contribution is more accurately described as an in-context learning (ICL) or data augmentation strategy embedded within the RL training loop, rather than a novel RL algorithm.",
+"Several existing works utilize critics for self-improvement, such as Critique-GRPO [1]. The paper lacks methodological and performance comparisons with these works."
+]
+},
+{
+"id": 37,
+"signals": [
+"I believe this paper does not present a fundamentally novel contribution compared with previous methods (e.g., SnapKV). The addition of techniques such as max pooling and multiple kernel sizes lacks sufficient innovation.",
+"The Method Is Overly Simple: There are no substantial improvements in the approach—it largely relies on methods proposed in earlier work.",
+"ILRe seems like an extension of SnapKV with more delicate kernel and attention mask choices, which limits the novelty of the proposed method."
+]
+},
+{
+"id": 39,
+"signals": [
+"The proposed method is not novel. It seems to combine the search algorithm and RL.",
+"The proposed max-reward RL formulation mainly reinterprets existing search heuristics under a unified lens. While clean and modular, it does not introduce a fundamentally new learning algorithm or search operator beyond the combination of best-so-far reward and critique-based observation.",
+"The framework mainly adapts existing iteration-based methods and execution-feedback-based prompt strategies; the max-reward RL formulation appears conceptual rather than introducing new algorithms."
+]
+},
+{
+"id": 40,
+"signals": [
+"The central observation is textbook. Softmax cross-entropy is convex in the logits. It yields vanishing logits gradients near optimum. Rebranding this as a new principle adds little value.",
+"The objective minimizes $ \\mathrm{KL}(\\pi' \\,\\|\\, \\pi_\\theta) $ to a target distribution. This is standard in trust-region or mirror-descent policy search. The paper frames this as novel. It does not engage that literature. The method's uniqueness rests only on how $\\pi'$ is engineered.",
+"As a KL regularization term, it is not surprising to see that LCO can stablize training by reducing gradient variance/norm of REINFORCE, thus improves the performance of REINFORCE.",
+"The proposed approach seems to be a concatenation of a heuristic soft policy iteration with imitation learning, where both have been well-studied in the RL literature. The contribution on top of the literature is somewhat thin, and the scope is limited to mathematical reasoning tasks."
+]
+},
+{
+"id": 43,
+"signals": [
+"This paper, while earnest and well meaning, did not produce anything that hasn't already been presented or outlined in the multitude of papers leveraging RL for Sepsis, and healthcare more broadly.",
+"There was no real novelty introduced beyond a very basic speculative framework to where agentic AI was discussed.",
+"While the survey is thorough, it largely restates prior works and their limitations. The proposed paradigm in Section 4 does not introduce new techniques or theoretical insights that would meet ICLR's originality criteria."
+]
+},
+{
+"id": 45,
+"signals": [
+"The authors claim that this is the first introduction of a Prospective Thinking (PT) mechanism into a model-free RL method. However, LDCQ [1] has already incorporated the PT mechanism into a model-free RL framework through the sampling of target embeddings.",
+"The novelty of this paper is limited to the online model-free RL setting. However, in broader RL paradigms, Prospective Thinking (PT) or mechanisms serving an equivalent role have been widely explored, such as in Diffuser[1], Decision Diffuser[2], ContraDiff[3], and LDCQ[4] mentioned in Weakness 1.",
+"although the authors claim their main contribution lies in introducing the idea of Prospective Thinking into reinforcement learning (RL), similar ideas have already been explored in several recent works over the past years—most of which refer to Prospective Thinking simply as Planning. That makes the paper limited in novelty.",
+"The core novelty seems to lie in proposing a new planning objective (changing the return formulation from \\sum \\gamma^i (\\sum_{j<i} r_j + Q_i}, to \\sum \\gamma^i Q_i."
+]
+},
+{
+"id": 58,
+"signals": [
+"In Algorithm 1, the main training and testing procedures of ABMLL closely mirror Algorithm 1 and Algorithm 2 in [1], with the only modification being the reparameterization via LoRA. Since [1] also targets generalization performance in meta-learning, and the paper does not clearly articulate the conceptual or methodological advances beyond [1], the novelty of the proposed approach appears extremely limited.",
+"**Lack of Technical Novelty.** The paper essentially merges two fairly well-known ideas: (a) PEFT via LoRA and (b) meta-learning (or Bayesian meta-learning) to obtain better generalization. One could argue that while the Bayesian angle gives a spin, the core innovation is limited. The amortised Bayesian meta-learning applied to LoRA is interesting, but meta-learning for PEFT has already been explored [1]. If the improvement comes mainly from combining existing techniques (LoRA + amortised Bayesian meta-learning), is this more an engineering/combination paper rather than a fundamentally new algorithmic contribution?",
+"The paper essentially combines Bayesian method and LoRA in a straightforward manner. Combining Bayesian methods with LoRA is a common approach in recent work; based on this, the paper lacks furthermore novelty."
+]
+},
+{
+"id": 60,
+"signals": [
+"The technical novelty is limited. The proposed framework mainly combines causal representation learning (i.e., front-door adjustment, causal encoder) with standard adversarial alignment similar to CIDA.",
+"The theoretical results are mostly straightforward restatements of known transportability properties and do not offer new insights.",
+"The method is a trivial extension of existing CIDA + DANN frameworks. The causal encoder and discriminator setup are directly borrowed from adversarial DA literature, and the \"causal\" aspect is only notational.",
+"Theorems simply restate known transportability claims (Pearl, 2009) without proof of novel conditions or improvements.",
+"The paper repeatedly uses \"first method\" or \"theoretical guarantee\" without substantiating either.",
+"The theory shows limited innovation, as it mainly builds on existing theorems in the causal graph proposed in the paper."
+]
+},
+{
+"id": 63,
+"signals": [
+"Novelty vs MDN not delineated.",
+"The novelty is limited as the approach is essentially a mixture model where the mixing density is induced by a flexible neural network (e.g., MLP with a few layers). The marginalization is also not new as it is just Monte Carlo."
+]
+},
+{
+"id": 64,
+"signals": [
+"The idea of using entropy of predicted softmax output is indeed a very old one",
+"The core idea of the paper is not entirely novel. Several prior works have already proposed measures that can be used as loss regularization terms to improve uncertainty estimation [1, 2].",
+"the methods proposed in this paper are a pure heuristic"
+]
+},
+{
+"id": 72,
+"signals": [
+"The preliminary study in Section 2.1, which examines LLM performance against irrelevant and counterfactual context, is presented as a novel exploration. This is a well-studied area in the literature (Longpre et al., 2021; Xie et al., 2024), and the paper fails to discuss how this study differs from or builds upon prior work. This risks overclaiming the novelty of these initial findings.",
+"The paper substantially overclaims novelty. It positions itself as the first mechanistic analysis of knowledge conflict, overlooking several prior works in this direction [1–3].",
+"Moreover, Sections 2.1 and 2.2 largely reproduce findings already established in [4–6], offering limited new insight.",
+"The proposed method itself builds directly on these prior discoveries rather than introducing a genuinely novel perspective.",
+"existing studies [1] have already conducted thorough investigations of knowledge probing for internal-external conflicts and reported similar mechanistic insights.",
+"it overstates the novelty of the \"three key insights\" by presenting them as original discoveries.",
+"if the core insights have been previously reported, the contribution may reduce to engineering improvements rather than fundamental discoveries."
+]
+},
+{
+"id": 74,
+"signals": [
+"The paper's contribution lies in the novel combination and empirical validation of existing techniques rather than the introduction of a new method.",
+"Q-Formers, memory banks, MoE, and temporal captioning/grounding tasks are all established concepts.",
+"the work could be perceived as a large-scale engineering effort or an extensive ablation study rather than a paper presenting a fundamental new algorithm or architecture.",
+"The core contribution is the combination of existing components rather than the invention of new ones. Q-Former, Memory Banks, MoE, and the temporal training objectives (VC, MC, MG, DC) are all established techniques. The contribution is primarily the empirical finding that this specific combination works well.",
+"The novelty of the proposed recipe is limited. Similar approaches such as Apollo (Zohar et al., Apollo: An Exploration of Video Understanding in Large Multimodal Models, CVPR 2025) also propose training recipes for improving temporal understanding in LVLMs and investigate many of the same components (vision-language connector, fine-tuning data)",
+"Lack of Novelty: This paper combines existing modules: Q-former, temporal multi-tasking training, memory banks, and MoE, but introduces no new architecture or learning objective. While the \"recipe\" framing is practical, it's an engineering integration (not really novel) rather than a conceptual breakthrough."
+]
+},
+{
+"id": 75,
+"signals": [
+"The claimed \"multi-turn isolation mechanism\" is essentially a straightforward and obvious engineering adaptation of existing frameworks such as `kvpress` to multi-turn settings.",
+"The paper does not introduce a new compression function or theoretical principle; instead, it modifies the scheduling of existing operations. Hence, the core novelty is minimal.",
+"The proposed modification of the SOTA approach (in each step compress only the  parts that have not been compressed) is straightforward.",
+"The core mechanism, isolating KV compression by excluding already-compressed states, is a relatively minor modification of prior methods such as ExpectedAttention. Essentially, it changes the compression scheduling from \"compress the entire history each turn\" to \"compress only the new uncompressed portion,\" which may be seen as an incremental rather than a conceptual advance."
+]
+},
+{
+"id": 77,
+"signals": [
+"The methodological novelty is limited — the approach mainly combines existing diffusion architectures and LoRA fine-tuning, without introducing new mechanisms or learning objectives.",
+"The mask-free paradigm has not been architecturally novel since WUTON and PFAFN, yet valuable work within this framework remains commendable. This paper, however, appears to be a straightforward adaptation of virtual try-on to the powerful FlUX.1-Kontext backbone; the strong quantitative metrics and visually appealing qualitative results largely stem from FlUX.1-Kontext's inherent generative strength, as evidenced by the authors' mere LoRA fine-tuning. Consequently, I regard the paper's contribution as limited.",
+"Index Generator is convenient and practical from an engineering perspective, but algorithmically it is not a novel contribution; rather, it is a minor tweak that lets the existing DiT framework ingest multiple conditional images at once.",
+"The innovation in EVTAR is primarily engineering and application-oriented. The modification to the PE has been explored in other models like OmniControl. Similarly, the concatenation of multiple reference images to guide generation resembles approaches in OmniControl2 and EasyControl. Furthermore, the entire framework is built upon LoRA fine-tuning of FLUX. Overall, the model's methodology shows a high degree of similarity to common diffusion-based editing methods and lacks deep structural or training strategy novelty specific to the virtual try-on domain."
+]
+},
+{
+"id": 79,
+"signals": [
+"The mechanism—dilating FN regions and augmenting labels—resembles label modulation/cost-sensitive training; ESL aligns with recall-weighted objectives. Without a clearer theoretical account or principled links to established losses, the contribution feels incremental for ICLR.",
+"The overall novelty is low. Authors only proposed a Miss-aware Mask Modulation which included a simple structure."
+]
+},
+{
+"id": 81,
+"signals": [
+"The claimed decomposition (lip sync, emotion, pose) is presented as a \"contribution,\" but it is more of a design choice or model architecture feature than a novel methodological advance.",
+"The LivePortrait implementation already supports independent control of lip, eye, and head movements. The proposed method appears to offer only marginal improvements over LivePortrait.",
+"Limited novelty: Audio-driven methods based on parameter representations have been extensively studied; representative prior works include SadTalker[8] and VASA-1[9].",
+"This overall approach is highly similar to prior works such as VASA-1, JoyVASA[11], Playmate[12], and Takin-ADA[13], all of which are based on an image animation method (e.g., MegaPortraits[14] for VASA-1, LivePortrait for JoyVASA and Playmate, FaceVid2Vid[15] for Takin-ADA) and employ a DiT network to incorporate various conditioning signals into the features extracted by the animation model.",
+"Furthermore, the way this work incorporates emotion conditioning—via a one-hot emotion vector injected through fully connected layers or attention mechanisms—is very similar to that of Playmate and DICE-Talk.",
+"Overall, the proposed method does not significantly differ from prior approaches, and its contribution to the community appears limited."
+]
+},
+{
+"id": 83,
+"signals": [
+"The paper's originality / generalizable takeaways are too weak.",
+"I also don't see any particular new insights about these methods, e.g. new analysis of failure modes, scaling laws, etc.",
+"I'm struggling to see any novelty in the work. Dictionary-based / phrase-level prompting is not new in the LLM translation literature",
+"Methodological novelty is limited: The core technical ingredients—dictionary/terminology injection, and fine-tuning—are each well-explored. The contribution largely combines and migrates these elements to extreme low-resource settings. Such migration to harder/smaller data conditions does not, by itself, constitute ICLR-level methodological innovation."
+]
+},
+{
+"id": 85,
+"signals": [
+"The major limitation is the novelty. The encoding scheme, model architectures are all well-defined, making it a good application paper but less ideal for a ICLR paper.",
+"Limited Conceptual Novelty: As detailed in the \"Contribution\" section, the paper's primary weakness is its lack of fundamental research novelty. The work is a clever and effective combination of existing components (RWKV-7 architecture , REMI+ encoding , Bar-Fill objective , and state tuning ). This makes the paper feel more like a strong technical report or an application paper rather than a new research contribution for a conference on learning representations.",
+"The core innovation is limited: the model primarily involves training an RWKV-7 backbone on GigaMIDI with existing REMI+ encoding and Bar-Fill infilling objectives (adapted from Pasquier et al., 2025), followed by fine-tuning on POP909.",
+"This lacks significant new scientific insights, as the infilling techniques and attribute controls are derived from prior works (e.g., von Rütte et al., 2023; Huang & Yang, 2020), and state tuning, while efficient, is an extension of established RNN initialization concepts (e.g., Gers et al., 2002) without deep theoretical novelty for ML."
+]
+},
+{
+"id": 87,
+"signals": [
+"While the contribution is largely empirical and incremental, it offers actionable insights into how prompting and decoding strategies impact paraphrasing performance.",
+"The paper presents no new model or algorithmic innovation. Its contribution lies primarily in benchmarking existing models with prompt and decoding variants.",
+"Overall the study feels incremental - building on an already existing paper [1].",
+"I believe the paper does not bring anything new of value to the conferences of this rank."
+]
+},
+{
+"id": 90,
+"signals": [
+"The proposed ASR-guided semantic distillation into RVQ represents an incremental contribution rather than a major innovation.",
+"This paper instead employs ASR-derived supervision, which is a different, but not fundamentally new.",
+"Furthermore, the idea of using ASR-based supervision to make one stream or token layer more \"content-like\" is not novel, either.",
+"The two-stage decoding approach is also incremental.",
+"The major weakness is that the contribution of this paper appears incremental rather than novel.",
+"its novelty in architectural design is limited, as the dual-Transformer separation between semantic understanding and acoustic generation has already been explored in prior works.",
+"The overall novelty is limited. The main technical contributions—semantic distillation into the first codebook and the separation of semantic and acoustic transformers—are direct extensions of existing frameworks such as Mimi, SpeechTokenizer, and standard two-stage text-to-semantic-to-acoustic TTS pipelines.",
+"S3Codec primarily replaces the SSL model used for distillation with an ASR encoder (Whisper), which does not constitute a significant conceptual advance.",
+"ASR-based distillation has been extensively studied in neural audio codecs (NACs). Although the proposed split RVQ introduces some novelty, results presented in Table 1 do not demonstrate clear advantages over recent NACs."
+]
+},
+{
+"id": 91,
+"signals": [
+"Sparse convolutions with Minkowski Engine and Bridge diffusion are standard established techniques. The main contribution is primarily engineering/combination rather than fundamental innovation.",
+"The integration of geometric priors into the diffusion process to guide generation is a relatively established technique, as seen in works like DiffSplat and Hunyuan3D. Furthermore, leveraging an SMPL prior as a structural constraint has been demonstrated in several existing methods (e.g., SiFU, SiTH), which calls the novelty of this specific contribution into question."
+]
+},
+{
+"id": 94,
+"signals": [
+"The core idea (prefix learning) is known here, I feel the novelty here is mainly 3D + anomaly-logit fusion into a multi-token prefix with a frozen LLM. This is a useful contribution indeed, but largely incremental relative to linear-projector baselines",
+"Despite solid engineering execution, the conceptual novelty is limited. Prefix-tuning and lightweight alignment for frozen LLMs are already well-established in both natural-image and medical domains.",
+"The proposed \"anomaly-aware\" extension is a concatenation of abnormality logits to the prefix embedding, which offers little methodological innovation or theoretical insight.",
+"The paper does not clearly articulate why this integration constitutes a new learning mechanism rather than a routine design choice.",
+"Limited novelty presented in this paper. The core idea of projecting image features into a frozen LLM using prefix tokens is not new. It follows the \"Prefix Tuning\" paradigm first established by Mokady et al. (2021) [1] where visual tokens are projected into the text decoder via a learned projection network. More recently, Wang et al. (2023) [2] adapted this idea to radiology, using a learned prefix from visual features for report generation with frozen LLMs. The paper simply adds on anomaly logits, a marginal extension, not a conceptual innovation."
+]
+},
+{
+"id": 96,
+"signals": [
+"The paper simply proposes to train a graph neural network to align with the embeddings generated  by a foundation model - I am not from this particular subfield of ML - but I struggle to see the novelty of this work.",
+"Methodologically, TESA is essentially CLIP-style contrastive alignment applied to graphs. The contribution is more in applying an existing paradigm than introducing a new modeling principle."
+]
+},
+{
+"id": 98,
+"signals": [
+"The proposed scheme seems to be too simple.",
+"The \"method\" they propose is ridiculously simple: Just apply the watermark... again! And, if you want to remove it, subtract the watermark multiple times! I'm not sure this should be a published idea, much less at a major ML conference like ICLR.",
+"This method is technically limited to recovering images by extracting watermark residuals, demonstrating weak innovation."
+]
+},
+{
+"id": 99,
+"signals": [
+"There is not much in terms of novelty in the paper. The overall process of converting time series into images to leverage visual representations is acknowledged as an existing approach in the field. The other changes seem pretty straightforward.",
+"The idea of using ViTs for time series modeling has already been widely explored. The proposed method of converting series into images via heatmaps, applying ViTs for classification, and freezing ViT parameters has been investigated before. The paper mainly reuses this framework with different pretrained backbones, lacking substantial methodological novelty."
+]
+},
+{
+"id": 102,
+"signals": [
+"The proposed method is a heuristic combination of known concepts (Barzilai–Borwein steps and Hessian-free approximations). The claimed \"order\" generalization is not theoretically justified or novel in the optimization literature.",
+"There is no new principl -- it's the degree-3 expansion of $(I-\\tfrac{A}{r})^3$.",
+"\"Third-order / higher-order\"  -- not applicable, the method uses repeated GD with same step size",
+"The claimed novelty of combining gradients of different orders appears largely superficial. The proposed GOC algorithm is mathematically very close to existing Barzilai–Borwein and Conjugate Gradient methods, essentially representing a minor reformulation rather than a new concept.",
+"No new theoretical framework or general convergence analysis is provided to distinguish it from these established approaches."
+]
+},
+{
+"id": 104,
+"signals": [
+"Despite its clear motivation, the paper's novelty is minimal.",
+"The proposed dynamic scheduling and memory reuse mechanism closely mirrors ZO2 [1], which already uses CPU–GPU overlap and asynchronous stream scheduling.",
+"The inter-layer hybrid FO–ZO optimization essentially replicates the idea explored in [2], offering only minor procedural differences (resample-triggered FO).",
+"The method primarily modifies MeZO with low-rank perturbations and FO/ZO inter-layer mixing, without introducing new theoretical principles.",
+"**Limited novelty**: The low-rank idea has already been explored in HiZOO-L[1], LOZO[2], TeZO[3] which also exploit low-rank properties in zeroth-order optimization."
+]
+},
+{
+"id": 106,
+"signals": [
+"The core components directly draw from TAM [1] and MVMoE [2], with the main contribution being the proposal of merging integration, which shows limited innovation.",
+"The core decomposition strategy appears to be adapted from TAM (2023), the MoE architecture from MVMoE (2024), and the merging procedure relies on standard geometric heuristics. The paper should clearly articulate what is genuinely novel beyond the combination of these existing techniques, and provide stronger motivation for the design choices.",
+"The paper's innovation is somewhat lacking. While it utilizes existing decomposition models and multi-task solvers like MVMoE, it fails to introduce significant novel elements or methodologies to genuinely advance the field."
+]
+},
+{
+"id": 107,
+"signals": [
+"Limited Methodological Novelty: The central claim of a novel representation for exploiting block structure is questionable.",
+"Despite extensive experiments, the overall contribution feels limited.",
+"Integrating block information directly into the graph may be redundant. In the adopted Learn-to-branch framework, GNN message passing aggregates global context to each node and could already infer block structure; moreover, alternatives like graph pooling (e.g., [1]) offer a principled way to capture such coarse structure."
+]
+},
+{
+"id": 110,
+"signals": [
+"The claim of \"we present a new estimation problem called Inverse Regularization.\" is not upheld in the light of i) missing a significant chunk of literature on inverse optimization (detailed below) and ii) a differential analysis w.r.t. the cited literature (given that the modeling approach is claimed to be novel, a thorough comparison of modeling approaches is needed to uphold the claim.",
+"The optimization methods are pretty standard, so in my opinion the main interest in the paper is in the idea of trying to recover priors from observing how a model behaves.",
+"It feels like authors came with an artificial problem, and thus had to resolve to examples that are way to far from the setting they study.",
+"addresses a problem that has already been extensively studied since at least 30 years (the inverse estimation of regularization parameters).",
+"Moreover most of what is presented as a contribution could be directly taken from a standard machine learning textbook.",
+"Overall, the paper lacks rigor, novelty, and clarity. The paper fails to present any clear or original contribution to the field."
+]
+},
+{
+"id": 112,
+"signals": [
+"Theorem 3.1 (excluding the $\\lambda_0 > 0$ ) is already well known.",
+"In this case, however, the analysis is mostly well-known and follows from pre-existing literature.",
+"No new insight is present.",
+"No new insight into architecture, structure or feature learning is available due to this analysis.",
+"Finally, previous works already proved linear convergence with overparameterization that is linear in the sample size, see e.g. Marion et al., 2024, for a proof (which follows the approach outlined above for a class of residual neural networks).",
+"Most tools and arguments are standard in GF analysis of neural nets."
+]
+},
+{
+"id": 114,
+"signals": [
+"Novelty seems weak - the proposed method seems incremental",
+"Gross Overstatement of Novelty: The paper frames its \"Scaling Mechanism\" (η) as a key contribution. This is a gross overstatement. Adjusting the clipping range for quantization is a rudimentary form of hyperparameter tuning, not a novel method. Presenting this as a core contribution is misleading and highlights a lack of substance in the work's actual novelty."
+]
+},
+{
+"id": 116,
+"signals": [
+"This paper and the method used is very similar to Hu et al., 2023, TIFA: Accurate and Interpretable Text-to-Image Faithfulness Evaluation with Question Answering, but it has not cited it. The major difference is the text rendering score, and replacing TIFA prompts and VQA models with newer ones",
+"This work substantially overlaps with Draw ALL Your Imagine (LongBench-T2I), sharing nearly the same goal and methodology (complex instruction-following benchmark using multi-dimensional VLM-based evaluation). The paper does not cite or compare against that work, leaving the contribution and novelty boundaries unclear.",
+"Limited novelty / \"just longer prompts.\" While the paper argues for prompt-length sensitivity, much of the \"newness\" centers on curating longer paraphrases and re-combining known concept pools via meta-prompts. The core ideas—compositional prompt generation and VLM-based, attribute-wise questioning—have close precedents; the incremental addition of long variants can feel like an augmentation rather than a fundamentally new evaluation methodology.",
+"Novelty of evaluation dimensions: The authors claim that \"text rendering and style control, are introduced\" as attributes previously overlooked by benchmarks. However, Gecko already includes \"text rendering\" and \"style\" as major skill categories.",
+"Novelty of evaluation method: The proposed evaluation method of extracting concepts to generate specific \"yes/no questions\" for a VLM is methodologically very similar to Gecko's approach of generating QA pairs to ensure coverage of key prompt elements."
+]
+},
+{
+"id": 117,
+"signals": [
+"nor does the hasing procedure (Fig. 1) provide relevant novel aspects in regard to representation learning",
+"There is very limited novelty to the proposed perceptual hashing algorithm, in fact based on the description they seem nearly identical to the ones used in public libraries (https://github.com/JohannesBuchner/imagehash)",
+"Lack of methodological novelty.",
+"The proposed pipeline is essentially a reimplementation of the standard perceptual hashing (pHash) algorithm without introducing new algorithmic contributions or theoretical insights."
+]
+},
+{
+"id": 120,
+"signals": [
+"The work mainly reproduces known trends about quantization–accuracy–efficiency trade-offs without introducing new frameworks, or theoretical insights.",
+"These experiences already exist, and as a form of knowledge-based summary, it is feasible, but there are no particularly original or novel findings.",
+"Lack of methodological novelty: No new quantization algorithm, system architecture, or theoretical contribution is proposed; the framework is essentially a re‑organization of well‑known metrics (accuracy, throughput, resource usage) and standard benchmarks.",
+"The paper reads as a well‑documented engineering report/benchmark rather than a research contribution with clear novelty or new understanding; this weakens its competitiveness at a method‑focused venue."
+]
+},
+{
+"id": 122,
+"signals": [
+"However, given the abundance of existing benchmarks addressing these areas and covering more comprehensive logical types and graph problems, the contribution of this work seems limited.",
+"Lack of Novelty: The benchmark tasks seems to be simply re-formulations of classic, well-understood computer science problems.",
+"The paper does not adequately differentiate its contribution from existing benchmarks for multi-hop reasoning and planning.",
+"The idea of mechanically generating logical reasoning benchmarks has been explored extensively in the literature.",
+"It is unclear to me if task (1) and (2) differ fundamentally from existing multi-hop QA benchmarks."
+]
+},
+{
+"id": 123,
+"signals": [
+"The core innovation is limited, as the work primarily repurposes an existing dataset and relies heavily on existing models like SAM2 for mask generation, while the resulting dataset's annotation quality and reliability remain unvalidated against human annotations.",
+"Limited novelty: The core algorithm, Patch Intensity Convergence (PIC), is a simple heuristic based on iterative patch expansion and mean intensity convergence. It lacks theoretical justification or methodological innovation and is conceptually similar to classic region-growing and thresholding techniques.",
+"Dataset originality is low: UAVDB is mainly derived from an existing dataset (Li et al., 2020) with automatically generated annotations rather than new data collection.",
+"Dependence on external models: The use of SAM2 for mask generation offloads much of the contribution to a pretrained foundation model, reducing the authors' own technical novelty.",
+"there is no novel idea being proposed"
+]
+},
+{
+"id": 125,
+"signals": [
+"The paper has limited novelty, the core contribution is a standardized benchmark unifying public echo datasets.",
+"CardioBench mainly updates coverage to recent FMs rather than creating a fundamentally new evaluation paradigm.",
+"CardioBench corroborates but does not materially move these insights forward.",
+"the work largely reaffirms their conclusions without introducing new methodology or previously unknown insights.",
+"The benchmark's \"added value\" is insufficiently distinguished from prior work such as ETAB."
+]
+},
+{
+"id": 127,
+"signals": [
+"there is no real academic novelty",
+"This work is essentially a bug report and fix for a specific benchmark implementation rather than a novel research contribution.",
+"The core finding that data should be properly shuffled is a well-established ML best practice, not a research finding.",
+"Narrow novelty. The fix is a well‑known practice in general domain in learning thoery. Without a more systematic characterization (e.g., formal mixing analysis or a generic recipe for streaming datasets with spatial autocorrelation), the contribution feels more like a benchmark note than a full conference paper."
+]
+},
+{
+"id": 129,
+"signals": [
+"Lack of novelty, motivation and contribution are not clearly distinguished from prior work.",
+"The paper does not clearly separate its contributions from closely related benchmarks.",
+"the running example feels standard—so the \"first systematic\" claim reads stronger than what is shown.",
+"The primary weakness of this work is its significant overlap with existing literature [1]. The core motivation—that data analysis is interactive and involves handling ambiguous or \"under-specified\" queries—is not new and has already been a central focus in [1].",
+"The use of a multi-agent workflow to generate benchmark data is also found in [1].",
+"However, [1] also features a code generation track and produces question-answer pairs based on code execution.",
+"However, the concept of a simulated user agent for evaluation already exists in [1].",
+"it is unclear how this is fundamentally different from the agent-based simulation in [1], which also uses generated code in its process.",
+"This paper is quite incremental compared to existing work [1].",
+"Code-grounded method is not new, in [1], they also have code generation and QA track, and their authors also produce QA based on executed results of codes.",
+"From my part, I don't see any other contributions compared to [1].",
+"From the introduction, I do not see any new problems compared to existing works [1][2]."
+]
+},
+{
+"id": 132,
+"signals": [
+"No technical novelty or any research experiments produced in this paper.",
+"The paper's primary contribution is the aggregation and standardization of 10 existing public datasets . It is not entirely clear what the novel \"deliverable\" is beyond a list of these datasets.",
+"The dataset aggregation appears to rely almost entirely on previously published public data, with limited novelty in curation methodology."
+]
+},
+{
+"id": 133,
+"signals": [
+"The finding is somewhat obvious. The sensitivity of prompts is a widely studied and well-known problem for LLMs.",
+"the paper's contribution feels more like an incremental (though extreme) example of this known issue, rather than a new, fundamental insight."
+]
+},
+{
+"id": 135,
+"signals": [
+"Constructing a \"hard\" version is not novel (e.g., https://arxiv.org/abs/2406.11939).",
+"The work is incremental and the impact is narrow.",
+"Lack of novelty: this paper is at most an incremental change over existing WebArena, and I am unsure whether data-cleaning of an existing benchmark merits its own paper.",
+"The primary contribution is the new dataset, which is an incremental improvement on an existing benchmark."
+]
+},
+{
+"id": 137,
+"signals": [
+"The technical contribution of the GSE design is limited, as it only fine-tunes CLIP using the constructed dataset.",
+"The novelty in the multimodal fusion architecture of the General Sticker Encoder needs clearer articulation. What is new? There is no specific difference between the findings of the current study and implications of prior research."
+]
+},
+{
+"id": 140,
+"signals": [
+"only 6 environments, none of which are particularly innovative",
+"The overall contribution is therefore not well differentiated from prior work.",
+"The paper does not make a compelling case for how these environments fill known gaps in benchmark coverage or offer unique real-world relevance."
+]
+},
+{
+"id": 141,
+"signals": [
+"The dataset construction follows exactly the same fundamental pipeline as OptiScene, which is based on the Holodeck and merely scales it up. There is no substantive difference.",
+"The work only releases a dataset; the downstream methods and prompts are almost identical to prior art, with no innovation.",
+"the scope of the novel technical contribution beyond data aggregation and automatic labeling is limited."
+]
+},
+{
+"id": 144,
+"signals": [
+"While the paper positions itself as advancing beyond ChartMimic, the core contribution appears incremental.",
+"ChartMimic already established the chart-to-code evaluation paradigm, and the fundamental task formulation remains largely unchanged.",
+"The paper shares near-identical phrasing, figures, and experimental design with ChartMimic (ICLR 2025).",
+"The claimed new benchmark design mostly reuses ChartMimic's data sources and evaluation protocols, offering minimal methodological advancement."
+]
+},
+{
+"id": 145,
+"signals": [
+"While not wholly original, the idea has merit in showing capabilities of LLMs on domain-specific tasks that are not used to traditionally benchmark performance (ex. logic/mathematical reasoning).",
+"Main finding (\"LLMs > SpanBERT on one dataset\") is limited in novelty. Also this was already shown in https://aclanthology.org/2024.lrec-main.145.pdf",
+"The paper lacks methodological innovation. It does not propose new models, training strategies, or prompting frameworks; it mainly reports comparative results.",
+"The claimed challenges in biomedical coreference (domain-specific terminology, long-range dependency, ambiguity) are described but not explicitly addressed with any novel solution."
+]
+},
+{
+"id": 148,
+"signals": [
+"The primary contribution of this work seems to be more domain specific, rather than revealing anything novel from a learning perspective.",
+"Despite the dataset's considerable ecological and practical value, its contribution to machine learning and computer vision research remains limited. The work primarily centers on dataset construction and benchmarking rather than presenting new learning methods, optimization techniques, or analytical frameworks.",
+"While the dataset's ecological value is undeniable, its contribution to computer vision or machine learning is less substantial. The paper focuses on resource creation and benchmarking rather than proposing new modeling techniques or addressing fundamental algorithmic questions.",
+"Furthermore, the findings from the benchmark experiments lack conceptual novelty within the broader field of machine learning.",
+"My main concern is the insufficient novelty for ICLR main track. The paper is fundamentally a dataset/benchmark release with conventional baselines (ResNet/EfficientNet/ViTs, CLIP variants) and straightforward loss tweaks; there is no new learning method, no new DG/robustness technique, and limited analysis beyond reporting macro-recall drops.",
+"The manuscript does not convincingly differentiate ReefNet beyond re-mapping CoralNet labels and adding one Red Sea site.",
+"ReefNet mainly aggregates existing CoralNet sources and applies genus-level standardization using WoRMS taxonomy. The inclusion of a Red Sea subset broadens coverage but does not represent a conceptual or methodological advance compared with prior marine datasets such as BenthicNet or CoralNet.",
+"Although standardized taxonomy and expert re-verification is valuable for ecological data management, these are engineering-level enhancements rather than conceptual advances."
+]
+},
+{
+"id": 150,
+"signals": [
+"Limited novelty. Masked-item (or token) prediction has been extensively studied, e.g., BERT4Rec.",
+"Masking tokens instead of items is a natural extension as generative recommender systems operate at the token level.",
+"The approach is largely an application and combination of existing concepts (masked modeling + curriculum learning) in a new context; conceptual innovation is incremental.",
+"Masked item reconstruction in sequential recommendation is not new and appears in BERT4Rec and S3 Rec [1][2].",
+"Denoising reconstruction with encoder decoder training is common in BART and MASS [3][4].",
+"Generative recommendation with semantic identifiers was already introduced and scaled by TIGER and HSTU [5][6].",
+"The paper mainly repackages these parts for a decoder only generator with an entropy rule and a curriculum schedule."
+]
+},
+{
+"id": 151,
+"signals": [
+"The paper's contributions are modest and of limited practical interest:",
+"The memorization effect and the closed‑form optimal scores in finite‑sample settings are well established in many score‑based diffusion literature.",
+"the incremental conceptual gain over prior SGM memorization results is limited without new theoretical consequences or scaled experiments on modern, larger models.",
+"The connection between the drift (velocity field) and score function has already been well established in prior studies ([5]–[7], even though not cited), and some of the presented results appear to directly reproduce existing ones.",
+"In particular, Proposition 2 is an almost verbatim restatement of Corollary 2.1 in [8], without distinction regarding novelty.",
+"it lacks precise referencing, relies on overly strong assumptions, and reproduces known results without sufficient methodological rigor or clear novelty."
+]
+},
+{
+"id": 153,
+"signals": [
+"The boundaries of innovation are unclear. GRWM's two constraints (time-gradual variation + uniformity) are derived from existing work: the \"dispersion/uniformity\" ideas of SimCLR/BYOL/VICReg/Barlow Twins.",
+"The core components ($\\mathcal{L}_{slow}$ and $\\mathcal{L}_{uniform}$) are established principles from temporal slowness and contrastive learning, respectively10101010. The novelty is in their application to world model VAEs.",
+"its conceptual novelty is limited",
+"the contribution appears incremental rather than groundbreaking",
+"Limited novelty: GRWM combines a sequence-based VAE encoder with temporal contrastive regularization (i.e. contrastive learning through time, which should be cited accordingly). Both components are well-established. Beyond packaging these elements for deterministic world modeling, there is nothing new.",
+"Incorporating temporal context is a simple operation that has been extensively studied in other papers and fields.",
+"Adding a regularization term to the loss to constrain the latent space is also not a novel approach.",
+"I don't think this pipeline is innovative at all."
+]
+},
+{
+"id": 155,
+"signals": [
+"The core idea of using preference pairs for diffusion model optimization in SBDD is not fully novel, as it overlaps with the earlier work DecompDPO (Cheng et al., 2024, arXiv:2407.13981).",
+"Lack of novelty. The proposed method is a direct application of existing preference-alignment techniques. Self-improvement with DPO is a straightforward idea already explored in works such as  Molform[1], DecompDPO[2], and AliDiff[3]. The technical novelty beyond applying DPO is minimal.",
+"There is no significant technical or methodological novelty in the paper.",
+"hence, this alone is not new anymore",
+"The core idea, **DPO on self-generated samples for SBDD**, was already introduced in *DecompDPO [3]*, making the methodological novelty incremental.",
+"While the focus on small-molecule ligands differs from prior work (e.g., AbDPO's antibodies), the fundamental framework remains largely unchanged."
+]
+},
+{
+"id": 158,
+"signals": [
+"the overall contribution of this work appears incremental relative to existing approaches.",
+"I don't understand the difference between the proposed method and STF as mentioned in Appendix B.",
+"Limited Novelty: The paper's contributions appear derivative. Stable Velocity Matching is analogous to using a stable target [1] , and Stable Velocity Sampling strongly resembles DDIM or other straight-line samplers. Since diffusion models are a special case of flow matching, the method seems to be a straightforward adaptation and combination of established diffusion techniques, lacking fundamental novelty."
+]
+},
+{
+"id": 160,
+"signals": [
+"This submission does not offer a new conceptual leap beyond what is already present in that paper.",
+"Lack of novel research contribution.",
+"The paper primarily summarizes and comments on existing works. It does not introduce a new theoretical framework, formal model, or empirical study.",
+"This paper is purely perspective-based and does not introduce any new techniques or present significant new experiments."
+]
+},
+{
+"id": 162,
+"signals": [
+"Insufficient innovation points: The style transfer technique and Laplace pyramid in the paper are existing technologies, but they are only application level innovations.",
+"The major concern is that the technical contribution is limited. In general, the proposed method is a direct application of the diffusion model to the MRI-PET translation task.",
+"The Laplacian pyramid approach has been a classic method in the generative model.",
+"The use of diffusion models, Laplacian losses, and style-transfer pre-training has precedents in recent literature; their combination, while practical, is incremental.",
+"While these technologies are commonly used in existing pre-training and image translation works, the overall novelty is limited.",
+"The authors seem to claim that the main contribution is proposing a new task of MRI-to-PET, and this can be confusing and misleading. There are plenty of work in this domain such as reviewed in [3]."
+]
+},
+{
+"id": 164,
+"signals": [
+"The \"Natural Inference Framework\" is **only a re-expression** of known samplers in linear form, offering no new theory, algorithm, or empirical advantage.",
+"Many \"supporting\" arguments are not original and not surprising.",
+"It appears more like an interpretation of existing inference methods. It is not clear what new  insights are drawn, or whether there are new inference methods that can be proposed and improve upon the existing ones.",
+"The authors make a very strong and false claim in the introduction that they \"present the first rigorous analysis of the diffusion model objective in high-dimensional sparse scenario\". This problem is a known one and an active area of research.",
+"a large portion of the proofs (e.g. appendix A) are known results and the authors do not explicitly say that, potentially misleading readers that these are new results",
+"the entire discussion in section 2 about the similarities between diffusion and flow matching is well known",
+"All these results are well known are derived multiple times in various works. The authors don't mention this anywhere, and might mislead someone into thinking that these are novel results",
+"There is no contribution"
+]
+},
+{
+"id": 166,
+"signals": [
+"Novelty is very limited. This work is highly similar to CDBM [1], but the comparison is brief. The paper does not clearly articulate what is different or novel relative to CDBM, especially CDBM already proposed training consistency from scratch.",
+"The key concern is novelty. It is difficult to distinguish this work from prior work on CDBM [1].",
+"This raises significant concerns regarding the originality of the contribution.",
+"The multi-step sampling strategy appears to follow straightforwardly from applying a consistency model to the DDBM ODE, and therefore does not seem to represent an additional conceptual contribution.",
+"The claim in L160 that \"this is the first consistency-model framework for image-to-image translation\" is incorrect and misleading. Prior works such as CDBM [1] and IBCD [2] already apply CM-based formulations to I2I settings, albeit under slightly different constraints and formulations.",
+"Main weakness is the novelty claim made by the authors. They write: \"*To the best of our knowledge, this is the first attempt to generalize the consistency framework to achieve I2I translation*\" (line 160). But similar work has already been done in CDBM [3], which also applies consistency models to image to image tasks. The main difference seems to be that this paper trains models from scratch, while CDBM fine tunes pretrained DDBM [1]. If this is the only difference, the novelty claim may not be fully correct."
+]
+},
+{
+"id": 168,
+"signals": [
+"The framework is a highly incremental modification of TRELLIS.",
+"The unification itself lacks innovative design. The core contribution reduces to: (1) densifying sparse features via zero-padding (Eq. 7), (2) applying standard 3D convolutions for compression (Eq. 8), and (3) training a diffusion model on the resulting latents. This is a straightforward engineering solution rather than a conceptual breakthrough.",
+"Limited novelty: the unification mechanism is essentially a dense voxel compression pipeline, and does not offer a clear theoretical or empirical breakthrough. The contribution is more an engineering variant of TRELLIS than a fundamentally new paradigm.",
+"The most significant weakness of UNILat3D lies in its lack of fundamental innovation, as it largely builds upon the existing TRELLIS framework without a substantial conceptual leap.",
+"This high degree of architectural overlap positions UNILat3D less as a novel paradigm and more as a significant modification or an extension of the TRELLIS architecture.",
+"While this is a valid technical contribution, it can be perceived as an engineering refinement of the representation rather than a groundbreaking new idea.",
+"Incremental Contribution: The primary proposed innovation is the \"UniLat\" representation, which is created through a \"Sparse Feature Densification\" and \"Densified Feature Compression\" process."
+]
+},
+{
+"id": 169,
+"signals": [
+"They do also train on text+image by combining a continuous diffusion with discrete diffusion, which is the main idea of the paper.",
+"Without compelling experimental results, the novelty of the paper lacks justification, as numerous good performers are already available.",
+"Joint multimodal generation of text and images has been explored in many prior published works.",
+"the adopted approach in CrossFlow closely mimics Diffuse-Everything [2] in its mathematical formulation.",
+"The central novelty is limited. In essence, the method factorizes the probability path and trains two flows (continuous + discrete) that are linearly combined per Generator Matching; this seems principled but straightforward composition of known pieces rather than a new algorithmic proposal."
+]
+},
+{
+"id": 171,
+"signals": [
+"The paper involves weak combined evaluation of known, existing robustness vulnerabilities for a single classification problem.",
+"The \"unification\" consists primarily of running existing attack styles sequentially on the same dataset.",
+"Blind paraphrasing to elicit misclassification is neither new nor interesting, and static template-based prompt injections are weakest in class, compared to SoTA automated implementations like GCG, AutoDan, TAP etc.",
+"Limited novelty beyond aggregation. The work primarily bundles known robustness axes (adversarial paraphrase, prompt injection, cross-lingual transfer) into a single protocol; no new attack class, defense, or evaluation metric appears fundamentally novel. The \"unified\" aspect reads more like scope consolidation than a methodological advance.",
+"The core contribution, the PRISM framework, appears to be a conceptual grouping of existing evaluation areas rather than a novel technical framework.",
+"My major concerns are on the limited methodological novelty and technical depth as follows.",
+"It essentially reproduces techniques from multiple prior works and combines them into a framework for evaluating LLM robustness. The overall framework heavily relies on existing research and task-specific prompt engineering, both of which limit its novelty and generalizability (as changing the task requires redesigning the prompt)."
+]
+},
+{
+"id": 174,
+"signals": [
+"The contributions appear largely incremental. The proposed Spatial-Wavelet Modulation Adapter (SWMA) is a modest extension of the Spatial-Frequency Modulation Adapter (SFMA) from Adapt-ICMH (Li et al., 2024), differing primarily in the substitution of FFT with DWT in the frequency branch.",
+"The paper mainly builds on Adapt-ICMH[1] by replacing the prior SFMA module with the proposed SWMA, which yields performance gains but constitutes an incremental rather than a substantively novel contribution.",
+"This work appears to be an incremental improvement over the Adapt-ICMH ramework.",
+"The paper's primary limitation is its lack of architectural novelty, with the proposed solutions appearing more as an engineering refinement of a pre-existing method  (i.e., Adapt-ICMH) than the introduction of a new paradigm.",
+"The CMA module is  a standard channel attention mechanism, and its application to the entropy model, while effective, is a straightforward engineering choice.",
+"Similarly, the SWMA module's replacement of FFT with a wavelet transform leverages a common alternative in signal processing and does not represent a significant conceptual advance in adapter design"
+]
+},
+{
+"id": 175,
+"signals": [
+"The component taxonomy presented in the paper is reasonable, but the methodology itself is not novel.",
+"The focus is narrowly on NLI for fact verification, ignoring broader reasoning tasks (e.g., math or multi-hop QA), which limits novelty - many insights (e.g., guided prompting helps) echo prior CoT literature.",
+"the paper's contribution lies only in formalizing metrics around these existing steps.",
+"The work lacks theoretical or methodological depth, feels incremental and does not meaningfully advance how we evaluate reasoning quality."
+]
+},
+{
+"id": 178,
+"signals": [
+"The UCG structure appears to be a complex, integrated engineering solution rather than a fully verified scientific contribution.",
+"considering that works like UniMLVG and GAIA-2 already exist, labeling the proposed method as the \"first unified model\" appears overly exaggerated.",
+"the proposed unified controllable generation does not differ significantly from existing methods; no new issues have been detected or solved.",
+"The authors claim this is the \"first unified model,\" but the articulation of its novelty is somewhat vague. The paper fails to sufficiently and clearly differentiate its core technical contributions from existing works.",
+"Line 42 states \"heterogeneous control injection\" is an obstacle but OmniDrive still injects the controls in different ways. It also follows the control input manners of those related works mentioned in the paper."
+]
+},
+{
+"id": 179,
+"signals": [
+"**Limited novelty and contribution:** The experimental results suggest that the method's advantages are largely attributable to the Clause Prediction Alignment (CPA) mechanism. Such alignment via string/semantic similarity is a widely used engineering technique in prior NLP work and is not introduced by this paper.",
+"The proposed method is primarily engineering-oriented, relying on structured output formatting and post-processing rather than introducing substantial methodological or theoretical innovations. While the semantics-structured generation idea is well-executed, it builds heavily on existing T5 architectures and multi-task setups, offering limited novelty beyond task-specific adaptation.",
+"Limited novelty: applying a generative framework to a non-generative task is not very innovative."
+]
+},
+{
+"id": 181,
+"signals": [
+"the wordings like \"first to systematically ...\" is overclaimed - in the baseline TimeCMA (mentioned in L109), it has already studied such approach.",
+"The techinical contribution of this paper is quite limited.",
+"Components for time series process ( ReINV, Patch, text tokenization etc.) are widely used in current time series analysis pipelines. Thus, the technical novelty of this paper is limited.",
+"Limited novelty for \"LLM-Based TSF\": The core novelty is a straightforward quantize-to-text + frozen LLM embedding + MoE fusion. This is not a fundamentally new LLM-TSF paradigm.",
+"The presented \"Raw Data Input\" and \"Time Series as Numerical Value\" have already been proposed in existing studies [1-3].",
+"The dual-modality architecture and time-series text embedding cache for reducing computational costs have already been proposed in [3]."
+]
+},
+{
+"id": 184,
+"signals": [
+"There are a number of works that have also studied and shown this, and it's not clear what is new here",
+"this seems like an architecture that is only marginally different from before and is not actually a top performing model on any noticeable datasets",
+"There is not sufficient novelty presented in the paper.",
+"The model architecture is not new; it is based on the point edge transformer, which was published previously.",
+"The main conclusions that rotational equivariance can be learned and that energy conservation needs to be included (this can be made more efficient with non-conservative pre-training) has been reported by a number of others (Orb-v3: atomistic simulation at scale, The dark side of the forces: assessing non-conservative force models for atomistic machine learning, The Importance of Being Scalable:Improving the Speed and Accuracy of Neural Network Interatomic Potentials Across Chemical Domains, and Learning Smooth and Expressive Interatomic Potentials for Physical Property Prediction).",
+"There are a number of existing works that already show strong performance with non-equivariant architectures [1,2,3,4]. It is already known that these non-rotationally equivariant models can perform quite well.",
+"While the performance on materials is competitive, non-equivariant architectures have already been shown to perform extremely well on these benchmarks [1,2,3].",
+"This paper is a solid engineering and benchmarking effort but provides limited conceptual novelty.",
+"The discussion on conservative vs. non-conservative forces and equivariant vs. non-equivariant architectures has already been extensively studied in recent works.",
+"The idea of combining direct-force pretraining with conservative fine-tuning was already proposed and empirically validated in eSCN rameworks. Therefore, the conceptual novelty of this paper is limited.",
+"The proposed PET modifications (RMSNorm, SwiGLU, increased node features) are incremental architectural tweaks rather than fundamentally new ideas. The core PET design and inference-time averaging have been previously explored."
+]
+},
+{
+"id": 185,
+"signals": [
+"The paper lacks theoretical analysis and appears to consists of a very complicated method obtained by combining numerous existing ideas. For this reason, I question the novelty of the paper.",
+"I'm not convinced that there are any significant new ideas, although certainly the authors have done a good job engineering a solid method.",
+"The novelty of the proposed method is limited, as it mainly combines existing techniques (sampling-based training and adaptive activation functions) without significant new contributions."
+]
+},
+{
+"id": 188,
+"signals": [
+"It looks like a CNN with bells and whistles so it would be good to ablate the architecture to pinpoint exactly what makes it work.",
+"The use of finite difference convolutional kernels as a substitute for fixed stencils is not a novel concept, as similar research has already been conducted in models like PDENet and PeRCNN.",
+"The central building block of the architecture is described as a \"differential stencil layer, a gating mask, and a linear fuse step\", which in practice results in a rather standard gated-convolutional block.",
+"The \"novel error-propagation bound\" is a standard tool for bounding the composition error of numerical methods (discrete version of a Grönwall's inequality)."
+]
+},
+{
+"id": 190,
+"signals": [
+"the ingredients — CLIP feature frozen, text prompts/descriptions, KL alignment to visual prototypes, class-balance constraints, and transductive LP — are all known [1, 2]. What is new is mainly *where* the authors apply it (C-GCD) and that they choose to *reuse* anchors across stages. This is on the thin side unless the empirical section is watertight (which, per (A)–(B), it is not yet).",
+"The presented framework mostly reuses existing components, such as frozen CLIP embeddings and semantic projections, without introducing a fundamentally new formulation or learning objective.",
+"The core mechanism (semantic anchors optimized with visual features) is conceptually similar to existing proxy-based or anchor-based representation learning methods, for example, Proxy Anchor-based Unsupervised Learning for Continuous Generalized Category Discovery, Kim et al., ICCV 2023. The primary modification is the inclusion of CLIP-derived text features, which is a rather straightforward extension rather than a novel learning principle.",
+"The main components, including prompt or anchor learning for VLMs and label propagation, are already well studied.",
+"It remains unclear what is fundamentally new in the optimization beyond existing prompt-tuning and distribution-balancing techniques.",
+"it is not evident whether the proposed approach actually learns or adapts from new data in the continual setting, limiting its adaptability and novelty compared to existing works.",
+"The current results could simply reflect CLIP's inherent zero-shot classification ability rather than the proposed method's innovation.",
+"Overall, the work shows limited innovation beyond using CLIP within the C-GCD framework.",
+"it lacks convincing evidence of novel contribution."
+]
+},
+{
+"id": 191,
+"signals": [
+"While the method is well-structured and performs strongly, the overall novelty appears limited.",
+"Most components — two-view consistency, patch-level masking, and EMA updates — are established techniques in prior work.",
+"the method may be better characterized as a careful recombination of existing ideas rather than a fundamentally new contribution.",
+"**Insufficient novelty over RMT**: 2-view baseline is \"conceptually related\" to RMT yet no direct comparison. The 9.6 percentage point gain from 2-view alone (70% of total) suggests most improvement comes from RMT-like component, not novel contributions.",
+"A more novel approach needs to be developed. The paper does not provide new insights or findings from the proposed methodology.",
+"While the paper motivates the need for test-time adaptation, the proposed solution offers limited novelty and does not contribute new understanding."
+]
+},
+{
+"id": 194,
+"signals": [
+"Limited methodological novelty.",
+"The paper presents SANI as a new unlearning method, but it lacks theoretical depth or clear innovation.",
+"The main idea of resetting part of the model and then fine-tuning it while avoiding certain tokens is similar to existing erasure and repair approaches.",
+"The technical novelty is limited.",
+"The method is essentially a straightforward application of selective last-layer reinitialization combined with masked LM training that excludes sensitive tokens. Both ideas are known, and the paper relies heavily on existing work (e.g., erase-and-repair strategies)."
+]
+},
+{
+"id": 195,
+"signals": [
+"Since a simple safety finetuning can also have the same gains in reducing the inference cost and increasing the safety, the motivation behind the architectural design is not clear.",
+"If there is no clear reason, it seems just applying different distance metric in distillation (also covered by previous work [1]) instead of introducing the new method for safety tuning.",
+"Limited novelty. TV-based loss and prompt distillation are modest extensions over prior PEFT safety methods (GuardFormer, SafeLoRA, Safety-Prefix, etc.)."
+]
+},
+{
+"id": 198,
+"signals": [
+"**Incremental Technical Novelty**: The core technical ideas are adaptations of existing work. Constraining perturbations to the background is a known technique for imperceptibility. The attention loss is explicitly \"inspired by\" the logarithmic boundary loss from Chen et al. (2020). The multimodal perturbation synthesis is \"inspired by\" Yin et al. (2023). While combining existing ideas can be a valid contribution, the paper does not adequately differentiate its technical contributions from these prior works, making the novelty appear limited.",
+"The idea to break the attention map is not new to VLM attacks.",
+"when we set aside the manipulation on attention map, the innovative part about MedGazeShift seems little.",
+"Limited novelty. Components (MedSAM masking, multimodal optimization, attention loss) are repurposed from prior work (VLAttack, CWA, etc.).",
+"Mostly an application/benchmark paper, not a fundamentally new attack algorithm."
+]
+},
+{
+"id": 200,
+"signals": [
+"The proposed fairness metrics are very basic.",
+"Therefore, it is difficult to see if this notion presents any novelty compared to existing work.",
+"The paper's novelty and contributions over the literature are unclear.",
+"There are fundamental problems with the \"individualness\" of the proposed measures and their novelties.",
+"Counterfactual Stability Rate: How is this different from existing counterfactual fairness measures?",
+"Intra-cohort decision consistency: How is this different from existing individual fairness measures?"
+]
+},
+{
+"id": 202,
+"signals": [
+"The technical novelty of NoiseBridge is questionable (also mentioned by Reviewer kUDN in the public comments). The core approach appears to be heavily based on OSCP [1] with only incremental changes.",
+"While this is a useful improvement, it is relatively minor in terms of conceptual novelty.",
+"This insufficient attribution can mislead readers into overestimating the originality of NoiseBridge and raises ethical concerns. Currently it gives the impression that the paper is repackaging someone else's contributions with only superficial changes.",
+"This work exhibits substantial overlap with the previously published OSCP paper [1].",
+"Limited methodological novelty.",
+"ASE essentially applies a layer-wise Canny edge detector with Gaussian blur pyramids — a relatively minor modification compared with prior work [1].",
+"The overall pipeline closely resembles the OSCP architecture, suggesting that DBLP's improvements may stem more from leveraging consistency models' one-step denoising rather than introducing a genuinely novel methodology.",
+"The core methodology is nearly identical to OSCP's GAND approach:",
+"DBLP's coefficient $k_t$ derivation (Eq. 10) is merely a mathematical reparameterization with no conceptual difference.",
+"it never explicitly states that \"Noise Bridge Distillation\" is essentially the same idea as OSCP's GAND",
+"Mathematical reparameterization of OSCP's forward process (no conceptual advance)",
+"These incremental modifications do not constitute sufficient novelty for a major venue.",
+"The novelty of this work is limited, as the direct modeling of the transition between adversarial noise and the image distribution has been previously explored by ADBM."
+]
+},
+{
+"id": 204,
+"signals": [
+"The technological innovation of the current version is limited",
+"The main contribution of the entire manuscript is the exploratory experiments conducted on image classification tasks using different image compression codecs. There are some new discoveries in the article, but no new solutions are proposed.",
+"The paper lacks substantial innovation. A similar systematic study was conducted by Dziugaite et al.[1], which already explored this area in depth. This paper merely replaces JPEG with HiFiC/ELIC without offering any significant new contributions.",
+"The paper lacks substantial innovation. A similar systematic study was conducted by Dziugaite et al.[1], which already explored this area in depth. This paper merely replaces JPEG with HiFiC/ELIC without offering any significant new contributions."
+]
+},
+{
+"id": 206,
+"signals": [
+"While the authors present the input perturbation sensitivity hypothesis as a main contribution, this idea is not new to the community, especially in the area of detecting dataset contamination.",
+"I think the idea itself is not novel or new. Similar ideas have existed for a while (See [1] and [2] where similar ideas are used).",
+"The idea of using input perturbations, while not novel, is good.",
+"The idea of using input perturbations to identify localized memorization and contamination in LLMs is not really novel."
+]
+},
+{
+"id": 208,
+"signals": [
+"The authors have merged two known techniques - hyperparameter optimization and IBP - and have measured some results.",
+"This paper applies hyperparameter optimization to deterministic certified training. However, it contributes little technically to either hyperparameter optimization or deterministic certified training itself.",
+"My main issue with the paper is a lack of methodological contribution. Bayesian optimization is an out-of-the-box hyperparameter optimization method. The authors apply it to optimize hyperparameters in certified training, but that itself is not a methodological contribution in my opinion",
+"The main limitation might be the novelty. AutoML, especially methods to autonomously tune hyperparameters with methods such as Bayesian optimization, is a textbook algorithm. There is no specific challenge in applying these methods to certified training, as have done by this work."
+]
+},
+{
+"id": 210,
+"signals": [
+"The feature-space attack concept closely mirrors classical Intermediate-Level Attack (ILA) or feature-disruption methods, with the main quantum-specific contribution being the definition of the \"feature\" as a probability vector. Similarly, the use of NES with time-dependent priors follows the formulation by Ilyas et al.; while its application to QNN inputs is reasonable and useful, the underlying technique itself is not new.",
+"The approach mostly adapts known black-box derivative-free optimization techniques (NES) and classical feature-level losses to QNNs, rather than introducing fundamentally quantum mechanisms. The contribution is incremental over previous works such as QuanTest (Shi et al., 2025) and qFGSM (Lu et al., 2019).",
+"The overall contribution appears minor, since the work applies an existing black-box attack framework (NES) with a handcrafted auxiliary loss to quantum settings."
+]
+},
+{
+"id": 211,
+"signals": [
+"The novelty is relatively thin when placed in the context of prior work that already identified SFT as a fix for DPO instability.",
+"Given this, MixDPO is effectively a hyperparameter-guided switch for this known fix, which is a minor novelty.",
+"The paper's two primary contributions are both of questionable novelty:",
+"easy-to-difficult curriculum benefitting alignment is not a new insight.",
+"Using SFT on difficult pairs rather than discarding them is also not entirely new.",
+"Given that both core components (curriculum learning and SFT on noisy/difficult data) have been previously explored, the paper's main contribution is the specific combination of these two ideas. Even though the reported empirical results are strong, the insights feel more like an effective heuristic or an engineering-style combination of known techniques rather than a fundamental new insight for preference alignment.",
+"**Limited novelty**: The sorted curriculum learning strategy and SFT loss are both straightforward and have been explored in prior works. The difference here is mainly the application to ambiguous preference data."
+]
+},
+{
+"id": 214,
+"signals": [
+"This paper essentially combines reasoning and QA datasets to train a search agent that prioritieze answer correctness followed by the number of searches, with no novel technique / settings introduced.",
+"This paper has a very limited contribution",
+"**Limited Technical Novelty**. The paper fails to discuss or compare with established methods that address similar adaptive retrieval problems.",
+"The overall novelty of the work is limited. The method appears to follow a similar framework to recent research agents, without introducing substantial conceptual or algorithmic innovations."
+]
+},
+{
+"id": 215,
+"signals": [
+"The core finding that models are brittle to irrelevant or noisy context—has been partially demonstrated in prior works such as GSM-Plus and MathCheck.",
+"While the authors claim to propose a novel perturbation method, similar approaches have been explored in the literature.",
+"This finding alone lack novelty and contribution, since it was already explored in the literature.",
+"Similar \"distractor sentence\" or \"context perturbation\" methodologies already exist (Shi et al. 2023; Mirzadeh et al. 2024; Huang et al. 2025). The work does not propose a fundamentally new paradigm, only a modest variation.",
+"The novelty is a huge issue: The idea of inserting irrelevant context is very similar to GSM-IC. Additionally, the idea of removing the core question instruction is exactly the same as GSM-symbolic and GSM-Plus. The idea of increasing perturbation intensity is similar to E-GSM (which is not discussed in this paper)."
+]
+},
+{
+"id": 217,
+"signals": [
+"The paper has limited novelty. Despite the new attack surface (user-uploaded images), the core method largely extends standard white-box adversarial optimization (PGD) by adding simple randomization to model layout variations. The conceptual advance over classical adversarial attacks appears incremental.",
+"The novelty is limited. The conceptual foundation of perturbation-based attacks on web agents is already established by work such as \"Dissecting Adversarial Robustness of Multimodal LM Agents\" (Wu et al., 2024), which also examines screenshot-based perturbations and quantifies adversarial information flow through agent components, and the authors don't cite the work. AGENTCON's adjustment to real-world layouts (varying neighbor content and positional shifts) seems like a practical refinement rather than a substantive conceptual advance.",
+"Overall contribution beyond adapting standard white-box perturbations to a slightly more constrained environment is minor.",
+"The core idea of uploading perturbed images to manipulate web agents is not new. Similar attack settings have already been explored in \"Dissecting Adversarial Robustness of Multimodal LM Agents\" (ICLR 2025), where the authors studied a highly similar threat model."
+]
+},
+{
+"id": 219,
+"signals": [
+"The novelty of the threat model is limited. In fact, this is a white-box threat model, and there are many similar attacking methods already, such as CCE and UnlearnAttack.",
+"The core finding—that concept erasure fails if the attacker remaps the concept to a new token—is somewhat intuitive, since erasure methods inherently depend on defender knowledge of the concept's representation.",
+"The core idea feels relatively straightforward and somewhat expected, which limits the conceptual novelty of the contribution.",
+"the paper reads more like an engineering-oriented report demonstrating a known vulnerability rather than offering deeper theoretical insight.",
+"Novelty mainly in the problem definition.",
+"The attack implementations adapt known techniques. DISA's loss composition is practical but not a significant leap in algorithmic design.",
+"Backdoor attacks for text-to-image diffusion models are not new, e.g., 1,2, and backdoor attacks can be leveraged for misuses such as generating copyrighted content has also been discussed before, e.g., 3.",
+"Likewise, the brittleness/superficiality of unlearning has been widely discussed already, both in diffusion models and in broader generative modeling."
+]
+},
+{
+"id": 222,
+"signals": [
+"many results seem to have already been shown in different papers, as the authors already cited.",
+"The paper uses simple linear regression and simple models including LSTM and FingerFlex for the comparison, which is too simple and trivial. There's not too much sense for that.",
+"it does not contribute much to the existing literature",
+"there is little methodological advance or connection to prior work, it is a purely empirical setup",
+"The core findings are not novel:",
+"The paper essentially replicates prior findings on new data without advancing theoretical understanding or proposing novel methods."
+]
+},
+{
+"id": 224,
+"signals": [
+"**Limited methodological novelty and/or insight**: The paper largely combines existing pieces (known pretext tasks, uncertainty weighting). The only potentially novel piece is the CAM, which is unverified. As the paper stands, its only clear contribution is showing that multi-task pretraining is useful, which has now been shown in multiple publications.",
+"The paper does not offer sufficient new insight to warrant acceptance.",
+"Limited novelty in individual components of MTSSRL-MD (e.g., three SRRL tasks, CAM) The main contribution appears to be the engineering combination of existing techniques rather than fundamental algorithmic innovations.",
+"Each component of the proposed framework has clear prior art, and the main contribution lies in the integration of existing ideas rather than introducing substantial algorithmic novelty.",
+"The core mechanisms introduced in this work—namely, the channel alignment module, shared multi-channel encoder, and multi-task self-supervised loss—have been extensively explored in prior studies [2–4]. As a result, the paper's technical novelty is limited."
+]
+},
+{
+"id": 225,
+"signals": [
+"The method feels like engineering stacking; current evidence does not substantiate the two core claims of practical value and generalizability.",
+"There does not appear to be technical novelty to the proposed approach to support the significance of the claimed contributions.",
+"Novelty is mostly integrative. The core causal learner (DrBO) and the alignment pieces are known; the main contribution is the combination for EEG–fMRI EC.",
+"each component tends to directly apply existing methods, resulting in limited algorithmic innovation"
+]
+},
+{
+"id": 227,
+"signals": [
+"no research contribution is made",
+"it does not present any novel technical contributions"
+]
+},
+{
+"id": 229,
+"signals": [
+"This is purely an application paper that uses standard methods and a single dataset that can be found in the public domain.",
+"there is no methodological innovation",
+"The paper does not introduce any new method, adaptation, or theoretical insight into conformal prediction. It merely applies existing off-the-shelf CP to a small Kaggle dataset with standard classifiers (SVM, LR, RF, NB, KNN)."
+]
+},
+{
+"id": 232,
+"signals": [
+"The contribution is relatively incremental — resampling existing edges is conceptually simple.",
+"it doesn't offer any conceptually novel approaches or techniques",
+"The AEGIS-simple and AEGIS-degree methods are quite common in the literature ([3] as an example). Why did the authors then need to rename those?"
+]
+},
+{
+"id": 233,
+"signals": [
+"The core relation-aware graph transformer is close to a standard implementation of a Heterogeneous Graph Transformer, reduce the novelty.",
+"the research motivation of this paper appears to be incremental — aiming to jointly consider both structural and semantic heterogeneity. However, the paper mainly redefines the types and updating mechanisms of edges within a heterogeneous network, without departing from the conventional heterogeneous-graph-based framework for multimodal emotion recognition. Therefore, we believe the novelty of this work is limited.",
+"The main innovation lies in the design of the heterogeneous graph and the relation-aware attention mechanism. The former simply integrates multiple modality nodes into a unified graph, while the latter modifies the standard GAT input from homogeneous to heterogeneous. These adjustments cannot be considered major innovations."
+]
+},
+{
+"id": 235,
+"signals": [
+"I do not agree that the idea to apply methods for time series learning/analysis to address temporal graph learning tasks like link prediction is a novelty of this work",
+"The novelty of this paper is limited.",
+"In essence, the main contributions are modifying the relative encoding in DyGFormer to a binary version and replacing self-attention with cross-attention, which are relatively minor changes.",
+"this design appears conceptually close to the neighbor co-occurrence encoding used in DyGFormer, which also represents node-pair histories but through interaction counts rather than binary indicators."
+]
+},
+{
+"id": 238,
+"signals": [
+"The contribution is limited; the work mainly involves applying an existing model architecture to a standard problem without substantial methodological innovation.",
+"The novelty of application in the context of N-1 problem is rather overstated.",
+"Limited architectural novelty.",
+"The core novelty of the proposed DeepOPF-GAF architecture is marginal. Simply combining GCN and GAT layers (which are structurally similar) in a stacked approach does not introduce significant theoretical insight for the OPF domain."
+]
+},
+{
+"id": 239,
+"signals": [
+"The motivation to form compact and discriminative class clusters to reserve feature space for new classes has already been addressed by many previous works in FSCIL [1,2,3,4].",
+"The only difference appears to be in the loss function design, but the reviewer finds that the difference is minor and the proposed loss functions seem to be hand-crafted and less insightful.",
+"The core ideas presented are largely combinations or incremental modifications of well-established techniques in the (FS)CIL domain. The method is built on a foundation of standard prototype learning [1] and uses prototype alignment via knowledge distillation, which is a common technique for mitigating catastrophic forgetting in continual learning [2, 3, 4]. Similarly, the \"class-adaptive\" knowledge distillation (CAPA) is a distance-based weighting scheme for a standard KD loss.",
+"Incremental novelty. The main ideas—prototype-based classification, clustering regularization, and class-aware distillation—are largely adapted from existing FSCIL and GNN literature. The\"class-adaptive\" design appears incremental rather than conceptually transformative."
+]
+},
+{
+"id": 242,
+"signals": [
+"The novelty is not enough as only applying graph attention neural networks to document graph tasks.",
+"I am not convinced that the methodological contribution or the empirical work offer sufficient novelty to warrant publication at the ICLR conference.",
+"The proposed framework applies self-attention to model correlations between sentences within a document, which is a well-established approach."
+]
+},
+{
+"id": 243,
+"signals": [
+"The methodology design lacks novelty and customization to graph data. The proposed components are largely direct adoptions of existing techniques without innovation or graph-specific adaptations.",
+"The Chebyshev Feature Extractor is essentially ChebNet without modifications; CAFG basically follows the SimCLR pipeline; and MoE-AD is a simple adoption of vanilla MoE architecture.",
+"The paper's main contribution amounts to a relatively rigid combination of existing techniques without deep integration",
+"Chebyshev filtering has been extensively studied for graph signal processing (Zhou 2010; Shuman et al. 2018; Defferrard et al. 2016's ChebNet). The application here is straightforward without novel theoretical insights specific to anomaly detection.",
+"Contrastive learning via SimCLR/InfoNCE is standard practice (Chen et al. 2020). The \"contrastive anomaly feature generator\" (Section 3.2) simply applies existing contrastive loss to anomaly features without addressing why this specific combination is necessary.",
+"The novelty is limited. The right shift of spectral space is already utilized in several previous works in the graph anomaly detection field, which means the observation can not be a contribution. Besides, the design of the framework is a combination of exiting work, instead of a carefully designed one for the observation, further degrading the novelty of the work."
+]
+},
+{
+"id": 248,
+"signals": [
+"This paper is an off-the-shelf application of AI to intrusion detection and, thus, it is more suitable for security conferences like IEEE CNS rather than ICLR. The AI contribution is very limited.",
+"**Limited novelty**: The work does not appear to introduce a fundamentally new interpretability or explainability concept. Instead, it combines known components into a pipeline: integrated gradients for attribution, decision trees as surrogate models, and LLM-generated textual explanations based on existing explanations, an idea previously explored, as acknowledged by the authors.",
+"The IDS backbone is a standard Transformer architecture; the novelty primarily lies in the integration and evaluation pipeline rather than a fundamentally new detection model."
+]
+},
+{
+"id": 249,
+"signals": [
+"But at this point it is not clear to me what new knowledge it is adding to our current understanding.",
+"\"novel decoding head that explicitly enforces bijectivity\" sounds rather incremental",
+"Lack of novelty.",
+"There isn't much insight that is new.",
+"The main innovation of this paper is the bijective decoding head, but it does not improve model performance. The claimed interpretability benefit also seems limited: even without a bijective head, the cipher map can still be easily visualized."
+]
+},
+{
+"id": 251,
+"signals": [
+"The proposed Dim-R2 metric is an intuitive extension of the R2 score from classical statistical theory",
+"It is highly unlikely that no other similar solutions for conventional (Mean) R2 have been proposed.",
+"Novelty is narrower than claimed."
+]
+},
+{
+"id": 254,
+"signals": [
+"The contribution is incremental and closely related to existing density/distance-based confidence methods (Trust Score, Mahalanobis confidence, energy scores).",
+"The idea for density modelling for getting an overall confidence/uncertainty is absolutely not new and goes back decades."
+]
+},
+{
+"id": 256,
+"signals": [
+"Without these baselines, it remains unclear whether EIS introduces genuinely new insights or simply re-expresses known embedding properties. This weak comparative validation limits the external credibility and novelty of the proposed metric.",
+"Most ingredients already appear in prior work: sparsity as interpretability, topic/category coherence or silhouette-style cluster quality, and compositing simple metrics. What's \"new\" here is mostly *the specific normalization choices and the geometric mean*, not the underlying principles which are not justified theoretically or empirically."
+]
+},
+{
+"id": 257,
+"signals": [
+"Convergence of cosine similarity in high dimensions is well-known (concentration of measure phenomenon).",
+"I do not believe this work is sufficiently novel as to be a full contribution on its own.",
+"Although the description of high-dimensional similarity behaviors is well-written, it is not novel.",
+"the analysis of high-dimensional distributions (which takes up several pages of space in the paper) is working through already-known effects.",
+"I do not believe that it is sufficiently novel or has a sufficient contribution to warrant acceptance.",
+"The curse of dimensionality is well known for all types of metrics. Several results are already known in the literature (lack of novelty)."
+]
+},
+{
+"id": 260,
+"signals": [
+"While the paper proposes a generic framework integrating sparse autoencoders with weight-space interventions, the individual technical components are largely adaptations of existing methods.",
+"Using SAEs to identify concepts and highlight relevant image regions has been established, such as [1]. Similarly, suppressing model components to adapt model behavior has been explored in works like [2]. Therefore, the technical novelty of this work seems limited.",
+"the procedure proposed in Eq. 1 seems to be similar to what SAEs regularly do."
+]
+},
+{
+"id": 262,
+"signals": [
+"the hypothesis that the attention is (one of) the main cause of the OOD generalization failure is not new",
+"It introduces a benchmark, which is an aggregation of previously proposed tasks (Deletang et al., 2023; Liu et al., 2023).",
+"Overall the contribution of this paper appears quite limited in scope.",
+"nor does it seem to provide any fundamentally new insight towards finding that answer -- even though that seemed to be main targeted goal."
+]
+},
+{
+"id": 265,
+"signals": [
+"The approach appears to recombine existing techniques (rule-based priors, conditional diffusion, and cross-attention) without introducing a distinct new mechanism or learning objective. This raises questions about the novelty of the contribution, as it resembles a simple combination of known methods rather than a groundbreaking advancement.",
+"I do not quite see the novelty from this. This is a standard conditional diffusion step and it has been done in DiffusionDrive too.",
+"What I can see from this paper is the proposed method essentially builds on DiffusionDrive's diffusion trajectory planner, and it adds a rule-based prior rebalancing to accommodate low frequency traffic patterns, which achieves a slightly better performance."
+]
+},
+{
+"id": 266,
+"signals": [
+"The residual expansion theorem seems trivial and restricted.",
+"The connection between the residual scaling $\\lambda$ and network trainability has been discussed extensively in prior work (e.g., [1,2,3,4]), including the difference between $1/\\text{depth}$ and $1/\\sqrt{\\text{depth}}$ scalings. It is also known that without appropriate residual scaling the activation norms diverge as depth increases. Given this context, it is unclear what *new* insights this work contributes to our understanding of trainability.",
+"The residual expansion theorem is technically sound, but relies on standard tools (e.g., Taylor expansion in $\\lambda$, unrolling the recursion). In its current form, the result is mathematically correct but does not yet deliver strong conceptual intuition beyond existing literature.",
+"The hierarchical decomposition of a ResNet into subnetworks defined by which residual blocks are active (e.g., n subnetworks with a single active block, n choose 2 with two active blocks, etc.) is well-known and has been articulated in prior work, most notably by Veit et al. (2016).",
+"The observation that such subnetworks contribute terms of order λ, λ², and so on, follows directly from binomial expansion and does not require the technical machinery presented in this paper.",
+"While the authors offer a formal statement (the Residual Expansion Theorem), the insights it provides are largely intuitive and do not significantly advance understanding beyond prior conceptual or first-order analyses.",
+"The treatment of the scaling factor λ lacks both novelty and rigor.",
+"the entire discussion of the paper as well as Theorem 3.1 is basically just an anecdotal explanation of the binomial expansion of $(1+x)^n$ and of the fact that the scaling of $x \\propto n^{-1}$ that makes the limit non-trivial.",
+"Only the geometric complexity experiments seem to be fully novel but insufficiently discussed."
+]
+},
+{
+"id": 269,
+"signals": [
+"the idea of client-level or local learning rates has been explored in related Federated Learning literature (e.g., FedSPS [1]), though not in direct comparison to centralized methods.",
+"The idea of using local smoothness and adaptive step-sizes based on these local smoothness parameters for each client is not new, for example see the reference [*] which studies a similar idea with several local SGD step-sizes (i.e., the federated learning setup) and also includes a method for approximating the local smoothness.",
+"The idea of using different stepsizes is not novel."
+]
+},
+{
+"id": 270,
+"signals": [
+"The LLM-ERM technique itself seems quite simple, and honestly, not a particularly significant contribution unless I am missing something really crucial.",
+"Even if this is all correct, the main point of the paper is kind of obvious: if any college CS student was tasked with finding a program mapping each $x_i$ to $y_i$ the first thing they would do is ask chatGPT.",
+"The main issue of the paper the lack of novelty and core fundamental contribution.",
+"I don't think there is any novelty in just applying LLM for such simple traditional tasks."
+]
+},
+{
+"id": 273,
+"signals": [
+"The current presentation lack true methodological novelty, most of the theoretical developments are restatements of known results",
+"The \"generalized\" KLE theorem (Thm. 2.1) is essentially the standard Hilbert-space KLE without the separability assumption, a minor technical relaxation known in the stochastic analysis literature (e.g., Schwab & Todor 2006).",
+"The link to classification through eigen-decomposition of the covariance operator is well-known (PCA, kernel PCA, functional data analysis). FINDER's interpretation as \"stochastic features\" adds no genuinely new insight.",
+"It is unclear to me the significance of the contribution by defining such a pipeline. It seems usual PCA but generalized to Hilbert space (which is also not novel in kernel clustering).",
+"the mathematical setup looks heavier than the actual algorithmic novelty",
+"The paper seems to deal exclusively with published algorithms or minor variants thereof based on per-class covariance estimation."
+]
+},
+{
+"id": 275,
+"signals": [
+"there is little novelty or new insight here over the prior work",
+"the main drawback of the paper I think is its novelty / contribution",
+"the key results mostly feel like corollaries of prior work",
+"Lacks novelty: the main results are highly dependent on the results from Chiang (2024) and Chen et al. (2024), Most technical lemmas (3.3, 3.4, 3.5, 4.1) are directly taken from existing works and is directly used in the MHN construct.",
+"The second contribution (negative result) is presented as a separate contribution from the first one, but is a consequence of the first result and existing known result of the literature.",
+"all the individual proofs follow standard arguments and are neither challenging nor yield truly novel or surprising insights"
+]
+},
+{
+"id": 276,
+"signals": [
+"The authors claim \"We provide the first theoretical analysis of the self-attention mechanism within the Rademacher complexity framework\" (lines 041-043); however, other works have been done in this direction.",
+"Furthermore, the authors' claim of the first work characterizing the Rademacher complexity is incorrect, see [4] below."
+]
+},
+{
+"id": 279,
+"signals": [
+"The frameworks seems as a combination of some known ideas, such as RandAugment, noise injection, and curriculum learning, which shows limited novelty.",
+"Lack of novelty: The methodology presented here strongly resembles the curriculum learning strategy from [1], which is not even cited in the paper despite its significant similarity (see the next weakness).",
+"There is little technical contribution in this paper.",
+"\"selection policy\" uses RandAugment as is",
+"\"combination policy\" combines RandAugment and Gaussian/Salt-and-Pepper noise injection, and \"scheduling policy\" is a standard curriculum learning setup based on pre-defined early stopping criteria.",
+"Limited novelty: Robustness via data regularization has a long history, and its effectiveness is widely known."
+]
+},
+{
+"id": 281,
+"signals": [
+"The novelty of the proposed method is questionable. A learning scheme is a standard stacking method with k-fold cross-validation. Authors should refer to previous literature in Section 3, e.g., \"Using Stacking Approaches for Machine Learning Models\" by Bohdan Pavlyshenko. A surrogate loss is adopted from (Gao & Zhou, 2015). So what is the novelty of the method?",
+"Limited Novelty.",
+"Replacing the AUC indicator with a convex surrogate and training weights via cross-validation is well-known in AUC optimization (Gao & Zhou 2015; LeDell et al. 2016). The contribution largely builds on these ideas within a stacking setup, adding theoretical justification but limited methodological novelty.",
+"The paper has limited novelty. The idea of replacing the indicator function by smoother ones should be very standard."
+]
+},
+{
+"id": 282,
+"signals": [
+"Method simplicity vs. claimed novelty. The metric boils down to subtracting mean activations before applying Wanda's rule, which is conceptually trivial once the mean-bias link is identified.",
+"The method is largely incremental over Wanda, switching from \\(\\lVert X\\rVert_2\\) to a de-meaned statistic and adding a layer-dependent gate."
+]
+},
+{
+"id": 285,
+"signals": [
+"Hybrid symbolic–neural approaches (e.g., Lean+LLM, AlphaProof, Autoformalization pipelines; see https://arxiv.org/abs/2310.17807, https://ieeexplore.ieee.org/document/10356332) have already explored the same broader paradigm with planning, code generation, formal proof verification, not just heuristic checking.",
+"The authors present O-Forge as \"revolutionary,\" yet it is essentially prompting an LLM for suggestions and sending them to a formal tool - Mathematica.",
+"The novelty claim is unclear to me. It seems like an engineering project - implementing a (good) idea by Prof. Tao.",
+"The generate (via LLM) -> verify (via CAS) approach was done in multiple projects (though not specifically in your use case) - so the core approach is also not novel on its own.",
+"LLM + CAS could be viewed as part of Tool-use LLM research. The proposed idea is not novel."
+]
+},
+{
+"id": 288,
+"signals": [
+"The idea of training projection only has already been studied in previous works, e.g., [Yu et al.].",
+"The COU mechanism does not actually remove an existing model capability; instead, it injects and then cancels out a synthetic perturbation at the projection head, making the claimed 'objective-level unlearning' logically unsupported.",
+"The setting of freezing the feature extractor, pushing samples beyond prototype ranges, and performing label-free unlearning has prior art.",
+"This makes the contribution of this paper comparatively minor."
+]
+},
+{
+"id": 289,
+"signals": [
+"The so-called fragmentation-induced covariate shift (contribution 1) restates standard partition-induced non-IID effects; as presented, it adds no testable implications or new analysis.",
+"Fisher-based regularization/preconditioning (EWC, natural gradient/K-FAC, Laplace)  and FL variants already exist (see https://arxiv.org/pdf/2403.12329), claiming \"first\" use in FL is inaccurate without careful positioning and head-to-head comparisons.",
+"Section 2.5 is textbook local expansion of $D_{KL}(p_\\theta || p_{\\theta+\\delta}) \\approx \\frac{1}{2}\\delta^\\top I(\\theta)\\delta$; The paper does not derive new guarantees or insights from this identity.",
+"The paper's novelty is weak. Its core idea, just using Fisher information to approximate KL divergence or to regularize learning, is already well-established in the literature.",
+"FIRE seems to repackage these existing ideas with only minor adjustments."
+]
+},
+{
+"id": 291,
+"signals": [
+"the paper does not present meaningful novelty",
+"The core idea of the method, summarize then cluster/index, follows established enterprise RAG practice.",
+"The technical contribution of this work is limited, as the main contribution seems to be the introduction of the issue summaries for improving indexing effectiveness."
+]
+},
+{
+"id": 293,
+"signals": [
+"The idea of test-time adaptation for tabular data is not new.",
+"the proposed components—uncertainty estimation, label distribution correction, and entropy minimization—have all been explored in existing tabular TTA frameworks (e.g., AdapTable, FTAT, AdaTab). In particular, using entropy minimization for covariate shift and label-shift calibration for distribution correction is standard practice in many previous works, and thus provides no technical novelty here.",
+"The paper also claims novelty in handling the co-existence of covariate and label shifts, but this is a well-known issue already discussed multiple times in the vision TTA literature. The contribution in this respect is incremental at best.",
+"Most of the statements made in the paper align with AdapTable(https://arxiv.org/abs/2407.10784). I cannot see the difference in its statements made in 2.2 Problem Analysis, showing the exact same findings once more.",
+"Utilization of uncertainty is a well-founded method(mixture of it as well). Are the authors claim solely rise from the application of these methods to the tabular domain?",
+"Novelty claims around \"co-existence of label & covariate shift + class imbalance\" are not new.",
+"This paper lacks novelty.",
+"This paper only makes some minor adjustments in specific details, while the overall methodological framework remains similar to prior studies.",
+"The description is also similar to earlier works  (line 186-188 is similar to section 3.1 in [1], line 195-201 is similar to section 3.3 in [2] ), indicating limited novelty.",
+"The paper shows a high degree of similarity to previously published work, with portions of the text being identical, which lacks references.",
+"this paper has a high similarity to previously published work, which lacks novelty, not meet the standard of ICLR."
+]
+},
+{
+"id": 295,
+"signals": [
+"The technical novelty is incremental. The proposed MMUDA framework mainly combines existing techniques—MMD-based domain alignment, contrastive learning, and VAE regularization—in a straightforward manner. The methodological contribution lacks substantial theoretical innovation or principled integration of these components.",
+"Moreover, the authors claim to be the first to propose a multi-source unsupervised domain adaptation or generalization framework for sleep staging; however, this claim is not accurate [4,5].",
+"The method lacks clear technical novelty. For instance, the so-called \"new context-aware encoder\" is essentially a dual-branch convolutional structure combined with channel attention—a design pattern that has been widely adopted in prior work and does not constitute a meaningful architectural contribution.",
+"Limited novelty: The proposed approach largely integrates existing ideas—MMD, contrastive learning, and VAE—which are already widely applied in sleep staging and domain adaptation research. The contribution is more in engineering integration than in conceptual innovation."
+]
+},
+{
+"id": 297,
+"signals": [
+"The novelty claims are not convincingly supported. The theoretical analysis mostly relies on classical KRR tools, applied to the specific weak-to-strong framing. The paper does not derive new theorems, identify unexpected phenomena, or extend existing kernel theory in a significant way. Consequently, the contribution feels mostly incremental.",
+"The analysis is technically correct but offers little novelty beyond established kernel theory and the empirical demonstrations do not convincingly validate or extend the proposed insights.",
+"the novelty of the theoretical results appears incremental",
+"the key message of this paper on mode selection in a kernel setting does not seem to be fundamentally different from the well-known message about the importance of regularization in W2S",
+"I don't see any significant mathematical novelty or new important well-articulated practical takeaway messages in this work.",
+"it presents very limited technical contribution or novelty"
+]
+},
+{
+"id": 300,
+"signals": [
+"The technical novelty is limited. The model primarily combines existing elements (ConvLSTM, attention, adversarial subspace learning, and DEC) rather than introducing fundamentally new mechanisms.",
+"Limited Innovation: Although the A-DATSC model achieves some performance improvements compared to existing methods in experiments, its core architecture primarily consists of the integration and fine-tuning of multiple existing modules, essentially stacking network structures. It lacks new methodological designs or theoretical breakthroughs, so its innovation is relatively limited.",
+"Ambiguous novelty beyond a lego-like composition of prior techniques.",
+"Energy-based adversarial training for deep subspace clustering has precedence.",
+"The Student-t assignment with target-distribution sharpening is directly in the DEC lineage. The added temperature/balance is incremental and could be framed as a known stabilization strategy."
+]
+},
+{
+"id": 301,
+"signals": [
+"Limited methodological novelty: The model architecture largely combines existing components (skip-gram embeddings, sinusoidal time encoding, BiLSTM with attention) rather than introducing new algorithms or learning objectives.",
+"Unclearn novelty, especially because sinusoidal time embeddings are pretty common."
+]
+},
+{
+"id": 304,
+"signals": [
+"The overall idea lacks novelty.",
+"Extracting canonical EEG frequency bands and applying CNN-based classification is a well-established approach that has been widely explored for nearly 10 years.",
+"Similarly, the use of SimCLR for self-supervised pre-training is a classical framework that has been popular for several years.",
+"Therefore, the methodological contribution of this paper appears limited.",
+"**Significant lack of novelty**: The paper's core components are standard practice and it fails to position itself within the existing literature. Analyzing the five standard EEG frequency bands is a fundamental preprocessing step in a vast majority of EEG-based studies, not a novel contribution specific to dementia. The application of SimCLR-style contrastive learning with data augmentations to EEG signals has been explored previously (e.g., [1,2,3]), but the authors do not cite or compare against any of this work.",
+"While the adaptive multi-band SimCLR design is well-motivated, it represents an incremental adaptation of existing self-supervised learning methods rather than a fundamental methodological advance."
+]
+},
+{
+"id": 306,
+"signals": [
+"The approach essentially applies CLIP-style contrastive learning with a similarity-preserving regularization term. It represents an incremental contribution rather than a methodological improvement.",
+"Additionally, the authors acknowledge that DinoV3 introduces a closely related \"Gram anchoring loss,'' which raises questions about the novelty of the contribution.",
+"Lack of novelty: My main concern is a lack of novelty. The paper depicts a decent work, but is based on well-known techniques. The application is an interesting one, but overall, the contribution is not sufficient to meet the very high standards of ICLR in my opinion.",
+"I believe the paper has very limited technical novelty given there are several works already aligning satellite image representations with wildlife observations and descriptions.",
+"In terms of the method itself, the paper uses existing architectures and losses."
+]
+},
+{
+"id": 308,
+"signals": [
+"Two of the four newly added tasks are not novel (speaker diarization and instruction following). The former is discussed in DynamicSUPERB, and the latter in SpeechIFeval and VoiceBench.",
+"The paper lacks sufficient novelty. The main novelty is the two newly proposed tasks, while other aspects are more like engineering optimization instead of scientific innovation."
+]
+},
+{
+"id": 310,
+"signals": [
+"The proposed method is quite naive. I do not think using a BERT encoder to extract feature can be considered novelty.",
+"The algorithm presented by the authors actually boils down to a greedy algorithm. It is difficult to see any novelty in such an algorithm.",
+"The authors should address how their method exactly implements mutability and why it should be treated as novel.",
+"The method essentially merges BERT embeddings with nearest-neighbor search; is there any technical improvement?"
+]
+},
+{
+"id": 312,
+"signals": [
+"the paper should clarify what is fundamentally new in DCO beyond this existing paradigm.",
+"**Limited originality**: The overall originality of the paper is moderate. Both the problem of relying on a fixed prompting strategy and the proposed planner–executor framework have been explored in previous works [1–4]. The paper does not clearly articulate its distinctive contributions or advantages over these similar approaches.",
+"The novelty of the proposed approach is limited, as planning in various forms have been widely adopted in agent design."
+]
+}
+]
