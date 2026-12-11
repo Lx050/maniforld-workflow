@@ -9,7 +9,7 @@
 
 按顺序：
 
-1. 先读 `mural-paper/mechanism/HABITS.md`（我的习惯，最高优先级），再读 `mural-paper/README.md`。
+1. 先读 `mural-paper/mechanism/HABITS.md`（我的习惯，最高优先级），再读 `mural-paper/mechanism/SKELETON.md`（骨架理论：每一步在保证哪个元素为真），再读 `mural-paper/README.md`。
 2. **不要直接开工。** 用 `mural-paper/mechanism/templates/kickoff.md` 和我讨论我到底想要什么，再把问题重新表述一遍交我确认（S−1）。
 3. 我确认后，新建 `mural-paper/runs/NN_<名字>/`，复制 `templates/EXPERIMENT.md`，按 `mechanism/01_stages.md` 的阶段和 `02_gates.md` 的关卡推进；每一个来回按 `mechanism/04_round_protocol.md` 走。
 
