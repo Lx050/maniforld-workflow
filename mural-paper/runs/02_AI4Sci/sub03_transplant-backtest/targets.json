@@ -1,0 +1,82 @@
+[
+  {
+    "arxiv": "2607.06560",
+    "date": "2026-07-07",
+    "title": "Vision as Unified Multimodal Generation",
+    "url": "https://arxiv.org/abs/2607.06560",
+    "judgment": "The full range of classic computer-vision perception tasks (detection, OCR, segmentation, depth, camera pose) can be done by a single pretrained unified multimodal generation model trained on instruction-response pairs, matching task-specialized systems.",
+    "area_prompt": "Computer vision perception covers detection, OCR, segmentation, depth estimation and camera pose estimation, each traditionally handled by its own architecture, output head and loss. The open problem was whether this fragmented zoo of specialist systems could be collapsed into one model without losing accuracy relative to the task-specific state of the art."
+  },
+  {
+    "arxiv": "2608.27406",
+    "date": "2026-08-27",
+    "title": "CLAP: Cross-Embodiment Video World Models are Zero-Shot Physical Simulators",
+    "url": "https://arxiv.org/abs/2608.27406",
+    "judgment": "Physical simulation for robot manipulation (predicting the consequences of actions, zero-shot on real robots) can be done by an action-conditioned video generation model trained across human and robot videos.",
+    "area_prompt": "Robot learning relies on physical simulators to predict how actions change the world, for policy evaluation and training, but hand-built simulators are costly to set up and suffer a sim-to-real gap, while learned dynamics models are usually tied to a single robot embodiment and its action space. The open problem was obtaining a simulator that generalizes across embodiments and works zero-shot in the real world."
+  },
+  {
+    "arxiv": "2609.26261",
+    "date": "2026-08-13",
+    "title": "Coding Agents are Strong Prompt Optimizers",
+    "url": "https://arxiv.org/abs/2609.26261",
+    "judgment": "Prompt optimization for LLM agents can be done better and ~22x cheaper by a coding agent that writes analysis code over a static corpus of agent trajectories and distills failure patterns into rules, instead of validation-gated prompt search.",
+    "area_prompt": "Automatic prompt optimization improves an LLM agent's system prompt by iteratively proposing edits and keeping those that raise a validation score, as in methods like GEPA and related search-based optimizers. These methods need environment access and held-out validation data and are expensive, and the open problem was whether prompt quality could be improved without this costly evaluate-and-search loop."
+  },
+  {
+    "arxiv": "2610.02459",
+    "date": "2026-10-01",
+    "title": "OpenRUA: Robot-Use Agents Are Zero-Shot Visuomotor Policies",
+    "url": "https://arxiv.org/abs/2610.02459",
+    "judgment": "Robot visuomotor control on manipulation benchmarks (CaP-Bench, LIBERO-PRO) can be done zero-shot by an off-the-shelf coding agent given terminal access to ROS 2, treating perception as file I/O and manipulation as writing code.",
+    "area_prompt": "Visuomotor policies map camera observations to robot actions for manipulation tasks, and the dominant route is training vision-language-action models on large demonstration datasets or hand-crafting skill primitives. These approaches generalize poorly to perturbed or novel task variants (e.g., LIBERO-PRO), and the open problem was achieving robust manipulation without task-specific training data or bespoke primitives."
+  },
+  {
+    "arxiv": "2610.04786",
+    "date": "2026-10-03",
+    "title": "KALEIDO: Input-Space Adaptation of a Vision Model for Time-Series Forecasting Through Gated Fold Geometries",
+    "url": "https://arxiv.org/abs/2610.04786",
+    "judgment": "Time-series forecasting can be done by an ImageNet-pretrained masked autoencoder that inpaints series rendered as images in multiple period-folded geometries, with only LayerNorm tuned, beating the zero-shot baseline on LTSF and GIFT-Eval.",
+    "area_prompt": "Long-term and general time-series forecasting (benchmarks such as LTSF and GIFT-Eval) is addressed by specialized forecasters or by time-series foundation models pretrained on large forecasting corpora. Such corpora are limited and heterogeneous, and the open problem was obtaining strong, parameter-efficient forecasting with little or no task-specific training."
+  },
+  {
+    "arxiv": "2610.19048",
+    "date": "2026-10-13",
+    "title": "Pre-Trained Language Models as Zero-Shot Tools for Social Science Research",
+    "url": "https://arxiv.org/abs/2610.19048",
+    "judgment": "Social-science measurement tasks such as record linkage and ethnicity inference from names can be done zero-shot by pretrained language models, beating name-supplemented BISG (83.8% vs 78.0%) and working across scripts and formats.",
+    "area_prompt": "Social scientists routinely link records across datasets and infer group membership (e.g., race or ethnicity) from names, using string-matching linkage tools and Bayesian surname-geocoding methods such as BISG. These tools require training data or census name lists, break down across scripts, formats and non-U.S. contexts, and introduce bias into downstream estimates."
+  },
+  {
+    "arxiv": "2611.05538",
+    "date": "2026-11-05",
+    "title": "Recasting Vision-Language Models as EEG Foundation Models for Clinical Neurodiagnostics",
+    "url": "https://arxiv.org/abs/2611.05538",
+    "judgment": "Clinical EEG neurodiagnosis can be done by general-purpose vision-language models reading EEG recordings rendered as images, competitive with EEG-specific foundation models and better in few-shot adaptation and scaling.",
+    "area_prompt": "Clinical neurodiagnostics from EEG (e.g., abnormality, seizure and sleep-related classification) increasingly relies on EEG foundation models pretrained at scale on EEG-specific corpora. EEG data is scarce, heterogeneous across montages and sites, and these specialist models adapt poorly in few-shot settings and show limited gains from scaling."
+  },
+  {
+    "arxiv": "2609.32876",
+    "date": "2026-09-26",
+    "title": "Multimodal LLMs Outperform Pathology Foundation Models in Cross-Domain Histological Similarity",
+    "url": "https://arxiv.org/abs/2609.32876",
+    "judgment": "Judging histological similarity across slides and institutions can be done better by general-purpose multimodal LLMs than by specialized pathology foundation models.",
+    "area_prompt": "Computational pathology uses pathology foundation models, encoders pretrained on large histology tile collections, to embed tissue for retrieval, similarity search and downstream diagnosis. A persistent open problem is that these embeddings are dominated by site and staining effects, so tiles from the same institution but different diseases look more similar than tiles of the same disease from different institutions, undermining cross-site retrieval and harmonization."
+  },
+  {
+    "arxiv": "2611.34813",
+    "date": "2026-11-26",
+    "title": "Solve Vision with Code: Coding Agents Are Stronger Visual Reasoners Than Video Models",
+    "url": "https://arxiv.org/abs/2611.34813",
+    "judgment": "Visual reasoning tasks posed as 'continue this first frame according to a prompt' can be solved far more reliably by coding agents that write programs rendering the answer video than by video generation models.",
+    "area_prompt": "Visual reasoning benchmarks pose tasks from a first frame and an instruction (mazes, object manipulation puzzles, geometric transformations) and score the produced answer video with rule-based evaluators. The best available systems score far from perfect on such benchmarks (e.g., VBVR-Pro-Bench), and the open problem was how to make visual reasoning reliable rather than merely plausible-looking."
+  },
+  {
+    "arxiv": "2612.07874",
+    "date": "2026-12-04",
+    "title": "General-purpose language models predict variant effects across molecular systems",
+    "url": "https://arxiv.org/abs/2612.07874",
+    "judgment": "Predicting the effects of mutations across molecular systems can be done zero-/few-shot by general-purpose language models, matching or beating specialized biological models.",
+    "area_prompt": "Variant effect prediction estimates how mutations change the function or fitness of proteins and other molecules, a core task for protein engineering and clinical genetics. The field relies on specialized models trained on biological sequences, structures or deep mutational scanning data, which generalize unevenly across molecular systems and assays."
+  }
+]

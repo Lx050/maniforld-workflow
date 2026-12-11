@@ -1,0 +1,12 @@
+[
+{"arxiv": "2607.06560", "leak": false, "why": "Asks for collapsing specialists into one model but does not name or hint at unified multimodal generation models or instruction-response training."},
+{"arxiv": "2608.27406", "leak": false, "why": "Describes simulators and embodiment-specific dynamics models without mentioning video, video generation, or human video data."},
+{"arxiv": "2609.26261", "leak": false, "why": "Only states the goal of avoiding the evaluate-and-search loop; no mention of coding agents, analysis code, or offline trajectory corpora."},
+{"arxiv": "2610.02459", "leak": false, "why": "Mentions VLAs and skill primitives as the status quo but says nothing about coding agents, code writing, ROS, or terminal interfaces."},
+{"arxiv": "2610.04786", "leak": false, "why": "No mention of images, vision models, masked autoencoders, or rendering series as images; 'parameter-efficient' does not point to Y."},
+{"arxiv": "2610.19048", "leak": false, "why": "Describes string matching and BISG limitations without naming language models or text-based pretrained models."},
+{"arxiv": "2611.05538", "leak": false, "why": "Discusses EEG-specific foundation models only; no mention of vision-language models or rendering EEG as images."},
+{"arxiv": "2609.32876", "leak": false, "why": "Describes site/stain bias in pathology encoders without naming general-purpose multimodal LLMs."},
+{"arxiv": "2611.34813", "leak": true, "why": "Framing tasks as mazes/geometric puzzles scored by rule-based evaluators and asking for 'reliable rather than merely plausible-looking' outputs steers directly toward deterministic programmatic rendering over generative video models."},
+{"arxiv": "2612.07874", "leak": false, "why": "Mentions specialized biological sequence/structure models only, with no hint at general-purpose language models."}
+]
