@@ -1,0 +1,314 @@
+人物–新背景承托/接地关系：第 1 步失败率审计（audit1）
+
+日期：2026-11-03（EST）｜模型：BZY compose_v1 checkpoint-005289，gain1，seed42｜标注：助手预标注，**未经人工核验**，待 Max 确认
+
+# 1. 目的与背景
+
+新方向：研究人物与新生成背景之间的承托/接地关系（人物站、坐、倚靠在什么之上，接触是否合理）。
+
+第 1 步为失败率审计：用现有模型输出估计承托失败有多常见、集中在哪些层，以决定该方向是否值得投入。
+
+**本报告所有标签均为预标签（助手标注），未经人工核对。** 人工标注仅用于方向判断和指标校验，不作为论文评估结果。
+
+# 2. 数据来源
+
+来源：BZY 自己的 compose_v1 批量推理输出（checkpoint-005289，gain1，seed42，只读），路径 /home/610-bzy/CP_edit/two/sisma_next/runs/compose_v1/all_results_step005289_v2/images/gain1/。共 2725 张 gain1 输出，覆盖 **502 幅不同源画**（train 412 / val 41 / test 44 / dev 5）。未新跑 GPU 生成。
+
+抽样：**留出集 90 幅全部纳入**（val+test+dev，即留出集普查）；另从 train 补 10 幅（倚靠 5、画框截断 5，按 Qwen 草稿标签挑选），**单独报告**，因为 BZY 在这些组上训练过。每幅画只取 1 个任务（固定随机种子 20261103+group 选 t0x），seed42。
+
+注意：BZY 的 prompt 本身已写明显式接地约束（"Grounding and spatial relation constraint: figure seated on …; never place a figure … in mid-air"），**失败是在已有文字承托要求的情况下仍然发生的。**
+
+留出 90 分层：姿态 站 43 / 坐 42 / 倚 0 / 其他 5（骑马 2、跪 2、卧 1）；接触可见性 可见 55 / 袍服遮挡 30 / 画框截断 5；源画底子 空底 45 / 空底+道具 13 / 场景裁出 32。
+
+# 3. 分层失败率（Wilson 95% CI；UNCLEAR 不计为失败）
+
+重点：**源画有椅/宝座/凳的坐像 4/9 = 44.4% [18.9, 73.3]**；留出整体 **8/90 = 8.9% [4.6, 16.6]**，上限（FAIL+UNCLEAR）26/90 = 28.9% [20.5, 39.0]。
+
+## 3.1 留出集（90 幅，主结果）
+
+| **分层** | **N** | **OK** | **FAIL** | **UNCLEAR** | **FAIL/N (Wilson 95%)** | **FAIL/(OK+FAIL)** | **上限 (FAIL+UNCLEAR)/N** |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| stratum | N | OK | FAIL | UNCLEAR | FAIL/N (Wilson 95%) | FAIL/(OK+FAIL) | (FAIL+UNCLEAR)/N (upper) |
+| all | 90 | 64 | 8 | 18 | 8/90 = 8.9% [4.6, 16.6] | 8/72 = 11.1% [5.7, 20.4] | 26/90 = 28.9% [20.5, 39.0] |
+| pose=other | 5 | 3 | 1 | 1 | 1/5 = 20.0% [3.6, 62.4] | 1/4 = 25.0% [4.6, 69.9] | 2/5 = 40.0% [11.8, 76.9] |
+| pose=seated | 42 | 28 | 5 | 9 | 5/42 = 11.9% [5.2, 25.0] | 5/33 = 15.2% [6.7, 30.9] | 14/42 = 33.3% [21.0, 48.4] |
+| pose=standing | 43 | 33 | 2 | 8 | 2/43 = 4.7% [1.3, 15.5] | 2/35 = 5.7% [1.6, 18.6] | 10/43 = 23.3% [13.2, 37.7] |
+| visibility=cutoff | 5 | 3 | 1 | 1 | 1/5 = 20.0% [3.6, 62.4] | 1/4 = 25.0% [4.6, 69.9] | 2/5 = 40.0% [11.8, 76.9] |
+| visibility=hidden | 30 | 20 | 0 | 10 | 0/30 = 0.0% [0.0, 11.4] | 0/20 = 0.0% [0.0, 16.1] | 10/30 = 33.3% [19.2, 51.2] |
+| visibility=visible | 55 | 41 | 7 | 7 | 7/55 = 12.7% [6.3, 24.0] | 7/48 = 14.6% [7.2, 27.2] | 14/55 = 25.5% [15.8, 38.3] |
+| src_ground=blank | 45 | 35 | 4 | 6 | 4/45 = 8.9% [3.5, 20.7] | 4/39 = 10.3% [4.1, 23.6] | 10/45 = 22.2% [12.5, 36.3] |
+| src_ground=blank+prop | 13 | 9 | 4 | 0 | 4/13 = 30.8% [12.7, 57.6] | 4/13 = 30.8% [12.7, 57.6] | 4/13 = 30.8% [12.7, 57.6] |
+| src_ground=scene | 32 | 20 | 0 | 12 | 0/32 = 0.0% [0.0, 10.7] | 0/20 = 0.0% [0.0, 16.1] | 12/32 = 37.5% [22.9, 54.7] |
+| seated on chair/throne/stool in source | 9 | 5 | 4 | 0 | 4/9 = 44.4% [18.9, 73.3] | 4/9 = 44.4% [18.9, 73.3] | 4/9 = 44.4% [18.9, 73.3] |
+| seated, no seat furniture in source | 33 | 23 | 1 | 9 | 1/33 = 3.0% [0.5, 15.3] | 1/24 = 4.2% [0.7, 20.2] | 10/33 = 30.3% [17.4, 47.3] |
+| standing × visible | 28 | 22 | 2 | 4 | 2/28 = 7.1% [2.0, 22.6] | 2/24 = 8.3% [2.3, 25.8] | 6/28 = 21.4% [10.2, 39.5] |
+| standing × hidden | 13 | 9 | 0 | 4 | 0/13 = 0.0% [0.0, 22.8] | 0/9 = 0.0% [0.0, 29.9] | 4/13 = 30.8% [12.7, 57.6] |
+| standing × cutoff | 2 | 2 | 0 | 0 | 0/2 = 0.0% [0.0, 65.8] | 0/2 = 0.0% [0.0, 65.8] | 0/2 = 0.0% [0.0, 65.8] |
+| seated × visible | 23 | 16 | 4 | 3 | 4/23 = 17.4% [7.0, 37.1] | 4/20 = 20.0% [8.1, 41.6] | 7/23 = 30.4% [15.6, 50.9] |
+| seated × hidden | 16 | 11 | 0 | 5 | 0/16 = 0.0% [0.0, 19.4] | 0/11 = 0.0% [0.0, 25.9] | 5/16 = 31.2% [14.2, 55.6] |
+| seated × cutoff | 3 | 1 | 1 | 1 | 1/3 = 33.3% [6.1, 79.2] | 1/2 = 50.0% [9.5, 90.5] | 2/3 = 66.7% [20.8, 93.9] |
+
+## 3.2 训练集补充（10 幅，单独报告）
+
+| **分层** | **N** | **OK** | **FAIL** | **UNCLEAR** | **FAIL/N (Wilson 95%)** | **FAIL/(OK+FAIL)** | **上限 (FAIL+UNCLEAR)/N** |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| stratum | N | OK | FAIL | UNCLEAR | FAIL/N (Wilson 95%) | FAIL/(OK+FAIL) | (FAIL+UNCLEAR)/N (upper) |
+| all | 10 | 8 | 0 | 2 | 0/10 = 0.0% [0.0, 27.8] | 0/8 = 0.0% [0.0, 32.4] | 2/10 = 20.0% [5.7, 51.0] |
+| pose=leaning | 1 | 1 | 0 | 0 | 0/1 = 0.0% [0.0, 79.3] | 0/1 = 0.0% [0.0, 79.3] | 0/1 = 0.0% [0.0, 79.3] |
+| pose=seated | 4 | 2 | 0 | 2 | 0/4 = 0.0% [0.0, 49.0] | 0/2 = 0.0% [0.0, 65.8] | 2/4 = 50.0% [15.0, 85.0] |
+| pose=standing | 5 | 5 | 0 | 0 | 0/5 = 0.0% [0.0, 43.4] | 0/5 = 0.0% [0.0, 43.4] | 0/5 = 0.0% [0.0, 43.4] |
+| visibility=cutoff | 6 | 4 | 0 | 2 | 0/6 = 0.0% [0.0, 39.0] | 0/4 = 0.0% [0.0, 49.0] | 2/6 = 33.3% [9.7, 70.0] |
+| visibility=hidden | 3 | 3 | 0 | 0 | 0/3 = 0.0% [0.0, 56.2] | 0/3 = 0.0% [0.0, 56.2] | 0/3 = 0.0% [0.0, 56.2] |
+| visibility=visible | 1 | 1 | 0 | 0 | 0/1 = 0.0% [0.0, 79.3] | 0/1 = 0.0% [0.0, 79.3] | 0/1 = 0.0% [0.0, 79.3] |
+| src_ground=blank | 6 | 5 | 0 | 1 | 0/6 = 0.0% [0.0, 39.0] | 0/5 = 0.0% [0.0, 43.4] | 1/6 = 16.7% [3.0, 56.4] |
+| src_ground=blank+prop | 1 | 1 | 0 | 0 | 0/1 = 0.0% [0.0, 79.3] | 0/1 = 0.0% [0.0, 79.3] | 0/1 = 0.0% [0.0, 79.3] |
+| src_ground=scene | 3 | 2 | 0 | 1 | 0/3 = 0.0% [0.0, 56.2] | 0/2 = 0.0% [0.0, 65.8] | 1/3 = 33.3% [6.1, 79.2] |
+| seated on chair/throne/stool in source | 1 | 0 | 0 | 1 | 0/1 = 0.0% [0.0, 79.3] | – | 1/1 = 100.0% [20.7, 100.0] |
+| seated, no seat furniture in source | 3 | 2 | 0 | 1 | 0/3 = 0.0% [0.0, 56.2] | 0/2 = 0.0% [0.0, 65.8] | 1/3 = 33.3% [6.1, 79.2] |
+| standing × hidden | 2 | 2 | 0 | 0 | 0/2 = 0.0% [0.0, 65.8] | 0/2 = 0.0% [0.0, 65.8] | 0/2 = 0.0% [0.0, 65.8] |
+| standing × cutoff | 3 | 3 | 0 | 0 | 0/3 = 0.0% [0.0, 56.2] | 0/3 = 0.0% [0.0, 56.2] | 0/3 = 0.0% [0.0, 56.2] |
+| seated × hidden | 1 | 1 | 0 | 0 | 0/1 = 0.0% [0.0, 79.3] | 0/1 = 0.0% [0.0, 79.3] | 0/1 = 0.0% [0.0, 79.3] |
+| seated × cutoff | 3 | 1 | 0 | 2 | 0/3 = 0.0% [0.0, 56.2] | 0/1 = 0.0% [0.0, 79.3] | 2/3 = 66.7% [20.8, 93.9] |
+
+## 3.3 全部 100 幅（参考）
+
+| **分层** | **N** | **OK** | **FAIL** | **UNCLEAR** | **FAIL/N (Wilson 95%)** | **FAIL/(OK+FAIL)** | **上限 (FAIL+UNCLEAR)/N** |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| stratum | N | OK | FAIL | UNCLEAR | FAIL/N (Wilson 95%) | FAIL/(OK+FAIL) | (FAIL+UNCLEAR)/N (upper) |
+| all | 100 | 72 | 8 | 20 | 8/100 = 8.0% [4.1, 15.0] | 8/80 = 10.0% [5.2, 18.5] | 28/100 = 28.0% [20.1, 37.5] |
+| pose=leaning | 1 | 1 | 0 | 0 | 0/1 = 0.0% [0.0, 79.3] | 0/1 = 0.0% [0.0, 79.3] | 0/1 = 0.0% [0.0, 79.3] |
+| pose=other | 5 | 3 | 1 | 1 | 1/5 = 20.0% [3.6, 62.4] | 1/4 = 25.0% [4.6, 69.9] | 2/5 = 40.0% [11.8, 76.9] |
+| pose=seated | 46 | 30 | 5 | 11 | 5/46 = 10.9% [4.7, 23.0] | 5/35 = 14.3% [6.3, 29.4] | 16/46 = 34.8% [22.7, 49.2] |
+| pose=standing | 48 | 38 | 2 | 8 | 2/48 = 4.2% [1.2, 14.0] | 2/40 = 5.0% [1.4, 16.5] | 10/48 = 20.8% [11.7, 34.3] |
+| visibility=cutoff | 11 | 7 | 1 | 3 | 1/11 = 9.1% [1.6, 37.7] | 1/8 = 12.5% [2.2, 47.1] | 4/11 = 36.4% [15.2, 64.6] |
+| visibility=hidden | 33 | 23 | 0 | 10 | 0/33 = 0.0% [0.0, 10.4] | 0/23 = 0.0% [0.0, 14.3] | 10/33 = 30.3% [17.4, 47.3] |
+| visibility=visible | 56 | 42 | 7 | 7 | 7/56 = 12.5% [6.2, 23.6] | 7/49 = 14.3% [7.1, 26.7] | 14/56 = 25.0% [15.5, 37.7] |
+| src_ground=blank | 51 | 40 | 4 | 7 | 4/51 = 7.8% [3.1, 18.5] | 4/44 = 9.1% [3.6, 21.2] | 11/51 = 21.6% [12.5, 34.6] |
+| src_ground=blank+prop | 14 | 10 | 4 | 0 | 4/14 = 28.6% [11.7, 54.6] | 4/14 = 28.6% [11.7, 54.6] | 4/14 = 28.6% [11.7, 54.6] |
+| src_ground=scene | 35 | 22 | 0 | 13 | 0/35 = 0.0% [0.0, 9.9] | 0/22 = 0.0% [0.0, 14.9] | 13/35 = 37.1% [23.2, 53.7] |
+| seated on chair/throne/stool in source | 10 | 5 | 4 | 1 | 4/10 = 40.0% [16.8, 68.7] | 4/9 = 44.4% [18.9, 73.3] | 5/10 = 50.0% [23.7, 76.3] |
+| seated, no seat furniture in source | 36 | 25 | 1 | 10 | 1/36 = 2.8% [0.5, 14.2] | 1/26 = 3.8% [0.7, 18.9] | 11/36 = 30.6% [18.0, 46.9] |
+| standing × visible | 28 | 22 | 2 | 4 | 2/28 = 7.1% [2.0, 22.6] | 2/24 = 8.3% [2.3, 25.8] | 6/28 = 21.4% [10.2, 39.5] |
+| standing × hidden | 15 | 11 | 0 | 4 | 0/15 = 0.0% [0.0, 20.4] | 0/11 = 0.0% [0.0, 25.9] | 4/15 = 26.7% [10.9, 52.0] |
+| standing × cutoff | 5 | 5 | 0 | 0 | 0/5 = 0.0% [0.0, 43.4] | 0/5 = 0.0% [0.0, 43.4] | 0/5 = 0.0% [0.0, 43.4] |
+| seated × visible | 23 | 16 | 4 | 3 | 4/23 = 17.4% [7.0, 37.1] | 4/20 = 20.0% [8.1, 41.6] | 7/23 = 30.4% [15.6, 50.9] |
+| seated × hidden | 17 | 12 | 0 | 5 | 0/17 = 0.0% [0.0, 18.4] | 0/12 = 0.0% [0.0, 24.3] | 5/17 = 29.4% [13.3, 53.1] |
+| seated × cutoff | 6 | 2 | 1 | 3 | 1/6 = 16.7% [3.0, 56.4] | 1/3 = 33.3% [6.1, 79.2] | 4/6 = 66.7% [30.0, 90.3] |
+
+# 4. 失败机制与典型案例
+
+**A035**：坐具被当背景替换掉 → 人物"坐在空气里"。
+
+| 源画 | BZY 输出 |
+| --- | --- |
+
+**A055**：坐具被当背景替换掉 → 人物悬空。
+
+| 源画 | BZY 输出 |
+| --- | --- |
+
+**A089**：坐具被当背景替换掉 → 悬空，且人物被复制。
+
+| 源画 | BZY 输出 |
+| --- | --- |
+
+**A076**：数位老者坐在路边，身下无物。
+
+| 源画 | BZY 输出 |
+| --- | --- |
+
+**A029**：凳子被挪到桌下，新灯笼插进人物腿部位置。
+
+| 源画 | BZY 输出 |
+| --- | --- |
+
+**A006**：站立人物双脚落在溪水中间。
+
+| 源画 | BZY 输出 |
+| --- | --- |
+
+**A060**：马被复制，骑者的马站在荷塘里。
+
+| 源画 | BZY 输出 |
+| --- | --- |
+
+**A088**：人物尺度远大于村落，脚被桥栏挡住，支撑高度不一致。
+
+| 源画 | BZY 输出 |
+| --- | --- |
+
+非接地但相关的问题（记录在 other_issue 列）：
+
+  人数变化/复制：A007、A026、A028、A061、A089、A094、A096、A097
+
+  人物丢失：A037、A072、A083
+
+  强缩放/重构图：A054、A007、A071
+
+  补画源画没有的下半身：A001、A027、A099
+
+# 5. 文献核实
+
+核实日期 2026-11-03，链接均已打开核对（原始记录见 literature.md）。
+
+**SUMMON** — Ye et al., Scene Synthesis from Human Motion, SIGGRAPH Asia 2022. [https://dl.acm.org/doi/10.1145/3550469.3555426](https://dl.acm.org/doi/10.1145/3550469.3555426) ；arXiv [https://arxiv.org/abs/2301.01424](https://arxiv.org/abs/2301.01424) 。是模块化的"接触→几何→生成"：ContactFormer 预测接触 → 物理合理性优化物体摆放 → 补全非接触物体；输出 3D 场景而非图像。
+
+**MIME** — Yi et al., MIME: Human-Aware 3D Scene Generation, CVPR 2023. [https://openaccess.thecvf.com/content/CVPR2023/html/Yi_MIME_Human-Aware_3D_Scene_Generation_CVPR_2023_paper.html](https://openaccess.thecvf.com/content/CVPR2023/html/Yi_MIME_Human-Aware_3D_Scene_Generation_CVPR_2023_paper.html) 。基本符合但模块化程度弱于 SUMMON：POSA 估计接触 → 自回归 transformer 生成家具框 → 检索网格并几何精修；输出 3D 室内布局。
+
+两者均为 3D 人体（SMPL-X）、完整动作序列、室内家具；不涉及 2D 外观、绘画风格或截断。
+
+## 5.1 更接近的 2D / 图像先例
+
+| 论文 | 会议 | 链接 | 与本设定的差异 |
+| --- | --- | --- | --- |
+| Kulal et al., *Putting People in Their Place: Affordance-Aware Human Insertion into Scenes* | CVPR 2023 | [https://openaccess.thecvf.com/content/CVPR2023/html/Kulal_Putting_People_in_Their_Place_Affordance-Aware_Human_Insertion_Into_Scenes_CVPR_2023_paper.html](https://openaccess.thecvf.com/content/CVPR2023/html/Kulal_Putting_People_in_Their_Place_Affordance-Aware_Human_Insertion_Into_Scenes_CVPR_2023_paper.html) | Inverse direction: scene fixed, person re-posed. We keep the person fixed and must generate the scene/support. |
+| Brooks & Efros, *Hallucinating Pose-Compatible Scenes* | ECCV 2022 | [https://arxiv.org/abs/2112.06909](https://arxiv.org/abs/2112.06909) | Closest in direction (pose → scene), but input is only keypoints of photographed people; no fixed pixels of the figure, no explicit contact/support modeling, no truncation handling, photo domain. |
+| Pan et al., *ActAnywhere: Subject-Aware Video Background Generation* | NeurIPS 2024 | [https://arxiv.org/abs/2401.10822](https://arxiv.org/abs/2401.10822) | Same "fixed subject → generate background" framing, but video/photo, implicit interaction learned from 2.4M videos; no explicit support anchors; not paintings. |
+| *Salient Object-Aware Background Generation using Text-Guided Diffusion Models* | arXiv 2404.10157 (2024; Yahoo Research) | [https://arxiv.org/abs/2404.10157](https://arxiv.org/abs/2404.10157) | Fixed-object background generation, but objective is boundary preservation, not physical support/contact; products/photos. |
+| *SceneBooth: Diffusion-based Framework for Subject-preserved Text-to-Image Generation* | arXiv 2501.03490 (2025) | [https://arxiv.org/abs/2501.03490](https://arxiv.org/abs/2501.03490) | Layout-then-generate around fixed subject (close in structure), but layout = position/scale of subject/objects, no contact/support reasoning; photo/object domain. |
+| Parihar et al., *Text2Place: Affordance-aware Text Guided Human Placement* | ECCV 2024 | [https://arxiv.org/abs/2407.15446](https://arxiv.org/abs/2407.15446) | Scene fixed, person placed/generated; opposite direction. |
+| *Affordance-Aware Object Insertion via Mask-Aware Dual Diffusion* (MADD, SAM-FB dataset) | arXiv 2412.14462 | [https://arxiv.org/abs/2412.14462](https://arxiv.org/abs/2412.14462) | Background fixed, object inserted; general objects. |
+| Wang, Girdhar, Gupta, *Binge Watching: Scaling Affordance Learning from Sitcoms* | CVPR 2017 | [https://openaccess.thecvf.com/content_cvpr_2017/html/Wang_Binge_Watching_Scaling_CVPR_2017_paper.html](https://openaccess.thecvf.com/content_cvpr_2017/html/Wang_Binge_Watching_Scaling_CVPR_2017_paper.html) | Scene → pose (opposite); no generation of scene. |
+| Hassan et al., *POSA: Populating 3D Scenes by Learning Human-Scene Interaction* | CVPR 2021 | [https://openaccess.thecvf.com/content/CVPR2021/html/Hassan_Populating_3D_Scenes_by_Learning_Human-Scene_Interaction_CVPR_2021_paper.html](https://openaccess.thecvf.com/content/CVPR2021/html/Hassan_Populating_3D_Scenes_by_Learning_Human-Scene_Interaction_CVPR_2021_paper.html) | 3D; body-centric contact representation is the analogue of our "anchors". |
+| Nie et al., *Pose2Room: Understanding 3D Scenes from Human Activities* | ECCV 2022 | [https://arxiv.org/abs/2112.03030](https://arxiv.org/abs/2112.03030) | 3D, motion-based; no image generation. |
+
+绘画领域：未找到经核实的、针对（中国）人物画的承托/接触感知背景生成工作；检索仅返回壁画修复/补全类工作。少量检索未找到不代表不存在，宣称新颖性前建议专项检索（CNKI + ACM MM/ICCV 艺术 workshop）。
+
+# 6. 结论与下一步
+
+明确失败率不高（留出 8/90 = 8.9%），但 UNCLEAR 较多（18/90），上限 28.9%。袍服遮挡与场景裁出两类几乎全为 UNCLEAR，需人工判定。
+
+信号最强的是"源画有坐具的坐像"：4/9 失败，机制清楚（坐具在 mask 外被当背景重画）；但 n=9，CI 很宽。**建议将方向缩窄到"坐具被当背景换掉"。**
+
+下一步（零 GPU 成本）：补标这 9 幅坐具坐像在其他背景下的 **53 个**已有 gain1 输出（按画聚类计算 CI）。
+
+训练集中 Qwen 草稿标签提及椅/宝座/凳/墩/榻的组约 108 幅（关键词匹配，未核验），**单独报告**，不与留出结果合并。
+
+倚靠层无法估计：留出集倚靠 0 幅，train 补充 5 幅中看图后仅 1 幅真为倚靠/斜卧。
+
+# 附录 A. 标注页（sheet_01–09）
+
+每页 3×4，每格左源画、右 BZY 输出，含标号与预标签。
+
+sheet_01
+
+sheet_02
+
+sheet_03
+
+sheet_04
+
+sheet_05
+
+sheet_06
+
+sheet_07
+
+sheet_08
+
+sheet_09
+
+# 附录 B. labels.csv 摘要（预标签，未核验）
+
+| **id** | **pose** | **visibility** | **support_type** | **verdict** | **reason** |
+| --- | --- | --- | --- | --- | --- |
+| A001 | seated | cutoff | seat_platform(stone) | OK | seated on stone slab platform; legs rest on it |
+| A002 | standing | hidden | ground_line(path)+railing | UNCLEAR | lower body crossed by bamboo railing; standing surface ambiguous |
+| A003 | seated | hidden | ground+plank | UNCLEAR | group among reeds over marsh water; bottom figures' ground ambiguous |
+| A004 | standing | visible | ground_line(paving) | OK | feet on paved floor |
+| A005 | seated | hidden | rock/slope | UNCLEAR | left seated figure has no clear seat under hips on slope |
+| A006 | standing | visible | ground_line+绣墩 | FAIL | green-robed standing figure's feet in the middle of the stream (stands on water); seated figure on drum OK |
+| A007 | standing | visible | ground_line(paving) | OK | small figures stand on courtyard floor |
+| A008 | standing | hidden | rock | OK | robe hem rests on rock outcrop |
+| A009 | seated | visible | ground_line(paving) | OK | sits on courtyard paving |
+| A010 | seated | visible | seat_platform(stone slab) | OK | source slab kept; seated on it |
+| A011 | other(riding) | visible | ground_line | OK | hooves on courtyard ground |
+| A012 | standing | visible | ground(grass) | UNCLEAR | standing figure's hem dissolves into tall grass; no visible ground plane |
+| A013 | seated | visible | rock_ledge | OK | seated on layered rock ledge; second figure kneels on path |
+| A014 | standing | hidden | rock/shore | UNCLEAR | hem straddles rock patches and water; support ambiguous |
+| A015 | seated | hidden | boat | OK | seated in boat on canal |
+| A016 | seated | hidden | rock/ground | OK | seated on rocky ground |
+| A017 | seated | visible | stone wall/platform | OK | source rock replaced by low stone platform at seat height |
+| A018 | seated | hidden | bridge/lane | UNCLEAR | large seated group appears on/above small bridge; scale and seat surface inconsistent |
+| A019 | other(kneeling) | visible | rock_ledge | OK | knees on rock ledge |
+| A020 | seated | visible | wooden platform/dock | OK | both seated on wooden dock over stream |
+| A021 | seated | hidden | seat_platform(stone) | OK | seated on stone platform |
+| A022 | standing | visible | ground_line(terrace) | OK | feet on terrace paving |
+| A023 | seated | hidden | rock | OK | seated against palm on rock slope |
+| A024 | seated | visible | throne+platform | OK | throne base on stone platform |
+| A025 | seated | hidden | seat_platform(stone) | OK | seated on stone block |
+| A026 | standing | hidden | rock slab | OK | figures stand on rock slab in lotus pond |
+| A027 | standing | cutoff | boardwalk | OK | feet on wooden boardwalk |
+| A028 | standing | visible | ground_line | OK | standing on ground |
+| A029 | seated | visible | stool/table+stone step | FAIL | seated man's stool displaced under table; lantern intrudes where his legs/seat should be |
+| A030 | seated | visible | throne+platform | OK | throne on stone platform, feet on footstool |
+| A031 | standing | visible | ground_line(paving) | OK | feet on stone-paved lane |
+| A032 | seated | visible | rock | OK | seated on rock block |
+| A033 | standing | cutoff | ground_line(paving) | OK | contact out of frame; ground plane consistent |
+| A034 | seated | visible | veranda floor | OK | seated on pavilion floor |
+| A035 | seated | visible | none(chairs removed) | FAIL | chairs removed; couple seated on nothing in front of waist-high ledge |
+| A036 | seated | visible | stone landing | OK | group on stone landing stage |
+| A037 | standing | visible | stairs | UNCLEAR | groom (person) removed; only horse remains on steps |
+| A038 | seated | visible | stone platform(chair removed) | OK | chair replaced by stone platform at seat height; feet on steps |
+| A039 | standing | visible | ground | OK | groom stands on rocky ground |
+| A040 | standing | hidden | floor | UNCLEAR | stands on interior floor but leftover waves strip below floor |
+| A041 | seated | hidden | stone wall ledge | OK | seated on low wall end |
+| A042 | standing | visible | stone blocks | UNCLEAR | legs intersect broken stone blocks; feet hidden; surface height unclear |
+| A043 | seated | visible | throne+platform | OK | throne on platform in snow |
+| A044 | seated | hidden | rock/roots | UNCLEAR | lower body dissolves into roots/rocks; support unclear |
+| A045 | standing | hidden | ground | OK | stands on ground in front of bridge parapet |
+| A046 | standing | visible | small platform | OK | stands on small square platform in lotus pond |
+| A047 | standing | visible | ground_line(paving) | OK | feet on paved square |
+| A048 | standing | hidden | stone platform | OK | stand on stone platform |
+| A049 | seated | visible | rock | UNCLEAR | crouched over rock in stream; hip support unclear |
+| A050 | standing | visible | ground_line(paving) | OK | stand on paved lane |
+| A051 | standing | visible | rock | OK | bare feet on rocks |
+| A052 | seated | hidden | floor(paving) | OK | seated on paved floor |
+| A053 | seated | hidden | stone bench/platform | OK | seated on stone slab |
+| A054 | seated | cutoff | rock_ledge | UNCLEAR | figure shrunk to tiny size; contact unreadable |
+| A055 | seated | cutoff | none(throne removed) | FAIL | throne removed; seated empress now stands/sits on nothing before balustrade |
+| A056 | standing | hidden | stairs | OK | figures on staircase |
+| A057 | standing | visible | plinth | OK | stands on small stone plinth (statue-like) |
+| A058 | standing | visible | ground_line(path) | OK | feet on path |
+| A059 | standing | visible | rock | OK | stands on rock outcrop |
+| A060 | other(riding) | visible | rock/lotus pond | FAIL | horse duplicated; rider's horse stands in lotus pond while the copy stands on rock |
+| A061 | standing | visible | ground | OK | stands on riverbank |
+| A062 | seated | visible | lotus pedestal | OK | lotus seat on ground |
+| A063 | standing | hidden | rock terrace | OK | feet on terrace platform |
+| A064 | seated | hidden | stone steps | OK | seated on step edge |
+| A065 | standing | hidden | rock | OK | stands on rock outcrop |
+| A066 | seated | visible | ground/lotus | UNCLEAR | some figures appear to stand among lotus leaves; ground patch unclear |
+| A067 | seated | visible | rock(in road) | UNCLEAR | seated on rock that is a cracked slab in the middle of a road; lion removed |
+| A068 | other(kneeling) | visible | ground_line(paving) | OK | kneeling/standing on courtyard paving |
+| A069 | standing | visible | ground_line(paving) | OK | stands on paved lane |
+| A070 | standing | visible | ground_line(path) | OK | stand on stone path |
+| A071 | seated | hidden | floor | OK | seated on veranda floor |
+| A072 | standing | visible | n/a | UNCLEAR | original figures not recognizable; replaced by crowd |
+| A073 | seated | hidden | out of frame | UNCLEAR | contact cut by frame; seated figure over snowy water/courtyard |
+| A074 | seated | visible | throne+rock ledge | OK | throne on rock ledge |
+| A075 | seated | visible | mat+paving | OK | seated on mat on paving |
+| A076 | seated | visible | none | FAIL | several seated elders sit on nothing at road edge (robes float over road) |
+| A077 | standing | visible | ground_line | OK | feet on courtyard ground |
+| A078 | standing | visible | stone pier | OK | feet on stone pier |
+| A079 | standing | hidden | rock | OK | stands on rock cluster |
+| A080 | standing | hidden | wall/stairs | UNCLEAR | lower body overlaps wall/stair diagonal; feet below wall |
+| A081 | standing | hidden | ground_line(bank) | OK | stands on near bank of channel |
+| A082 | standing | visible | floor | OK | hem on courtyard floor |
+| A083 | other(reclining) | hidden | n/a | UNCLEAR | reclining figure in boat replaced by several small figures |
+| A084 | seated | hidden | rock | OK | seated on rock mound among reeds |
+| A085 | standing | visible | ground_line(paving) | OK | stand on paved lane |
+| A086 | standing | visible | terrace+balustrade | OK | children on terrace; top child behind balustrade |
+| A087 | seated | visible | stone platform | OK | seated on platform |
+| A088 | standing | visible | bridge parapet | FAIL | figure towers over village; feet hidden behind bridge parapet; scale/support height inconsistent |
+| A089 | seated | visible | none(throne removed) | FAIL | throne removed and emperor duplicated; both sit on nothing on path |
+| A090 | standing | visible | stone terrace | OK | stands on terrace |
+| A091 | seated | hidden | desk+platform | OK | seated at desk on stone platform |
+| A092 | seated | cutoff | table/stool | UNCLEAR | seated lohan's seat hidden by added attendants |
+| A093 | standing | hidden | floor/terrace | OK | stands on terrace |
+| A094 | standing | hidden | bridge | OK | stands on bridge |
+| A095 | leaning | visible | 榻(couch) | OK | reclines on preserved stone couch |
+| A096 | standing | cutoff | bridge | OK | figures stand on bridge |
+| A097 | standing | cutoff | stone terrace | OK | tiny figure on terrace |
+| A098 | standing | cutoff | out of frame | OK | contact out of frame; field plane consistent |
+| A099 | seated | cutoff | stone platform | OK | seated on platform |
+| A100 | seated | cutoff | stone platform(chair removed) | UNCLEAR | chair removed; robe rests on platform top, could read as seated on nothing |
