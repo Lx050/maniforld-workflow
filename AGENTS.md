@@ -18,6 +18,7 @@
 ## 我给你 .ms14 文件、让你改 Multisim 电路或做电子实验时
 
 先读 `multisim-ms14/WORKFLOW.md`，用里面 `scripts/` 的工具做，按第 1 节的流程走，交付前按第 6 节验证。
+没有 `.ms14`、要从零生成时，按第 10 节用 `scripts/gen_lib.py`。
 
 ## 每次会话开始
 
