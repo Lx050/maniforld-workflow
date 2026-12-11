@@ -1,0 +1,22 @@
+[
+{"id": 40, "novel": 1, "reason": "Explaining the SFT-vs-RL stability gap through logits convexity, and building a KL-to-target policy objective from that, is a new analysis and method."},
+{"id": 66, "novel": 1, "reason": "Building NPE variational families from latent basis-function expansions sits between simple Gaussian families and black-box flows, and that is a new parameterization."},
+{"id": 73, "novel": 1, "reason": "Free-form keypoint descriptions with a localizer used as the GRPO reward, plus a new dataset and an evaluation done by localization, is a new framework."},
+{"id": 84, "novel": 0, "reason": "It stitches a VAE, a graph transformer and Bayesian fusion onto CAPE, where structure-aware graph-based approaches already exist."},
+{"id": 91, "novel": 1, "reason": "Treating single-image human reconstruction as bridge diffusion in a unified Gaussian latent, with depth as a partial observation, is a new formulation."},
+{"id": 113, "novel": 0, "reason": "Learnable and adaptive aggregation weights for Byzantine-robust FL, solved by alternating minimization, are well explored."},
+{"id": 118, "novel": 1, "reason": "A text-to-SQL benchmark that is interactive, covers full CRUD, and has a user simulator and an agentic setting is a new resource."},
+{"id": 129, "novel": 1, "reason": "A generated benchmark for conversational data analysis with under-specified goals, plus an evaluation harness, is a new resource."},
+{"id": 153, "novel": 0, "reason": "Keeping consecutive latents close is a temporal-coherence or slowness regularizer, and that is long established."},
+{"id": 157, "novel": 1, "reason": "Using a genetic algorithm to learn per-model, Pareto-optimal feature-caching schedules for diffusion transformers is a new approach to cache scheduling."},
+{"id": 174, "novel": 0, "reason": "Adding adapters to both the transform and entropy models is an incremental extension of adapter-based ICMH fine-tuning."},
+{"id": 191, "novel": 0, "reason": "It combines masked-image consistency, an EMA teacher-student and layer-wise EMA rates, all common CTTA ingredients."},
+{"id": 200, "novel": 0, "reason": "The proposed metrics restate known ideas: counterfactual fairness, consistency, and attribution-based independence."},
+{"id": 202, "novel": 0, "reason": "It is diffusion purification accelerated by consistency or bridge distillation with edge conditioning, which strings together existing motifs."},
+{"id": 213, "novel": 1, "reason": "Reformulating adversarial training for diffusion models as an equivariance constraint tied to score matching is a principled new idea."},
+{"id": 220, "novel": 1, "reason": "Critical confabulation, which means deliberately using bounded hallucinations to fill archival gaps and testing it with a narrative cloze task, is a new concept and task."},
+{"id": 230, "novel": 0, "reason": "Adding randomness and temporal traces to k-WTA in SNNs is a modest variant of existing k-WTA continual-learning methods."},
+{"id": 253, "novel": 1, "reason": "Discovering trial treatment effects without supervision by applying recursive stratified testing to SAE features of foundation-model representations is new."},
+{"id": 269, "novel": 1, "reason": "Showing that decentralized optimization can need fewer iterations than centralized optimization, even with equal per-iteration time, is a new, counterintuitive result."},
+{"id": 275, "novel": 0, "reason": "The TC0 bound for modern Hopfield networks directly carries over existing circuit-complexity results for transformers to a closely related architecture."}
+]

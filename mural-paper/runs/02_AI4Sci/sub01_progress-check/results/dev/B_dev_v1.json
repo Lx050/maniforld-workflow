@@ -1,0 +1,22 @@
+[
+{"id": 40, "novel": 0, "nearest": "MPO/V-MPO, AWR, REPS: policy improvement as KL projection onto a target distribution (supervised-style RL)", "increment": "logit-convexity framing of the SFT/RL stability gap", "residue": "none"},
+{"id": 66, "novel": 0, "nearest": "exponential-family variational families with learned sufficient statistics/basis (kernel/infinite exponential families); NPE with Gaussian/MDN/flows", "increment": "none", "residue": "none"},
+{"id": 73, "novel": 0, "nearest": "speaker-listener-reinforcer referring expressions (Mao 2016, Yu 2017); Molmo/PixMo pointing; keypoint-text CAPE (CapeFormer/CLAMP)", "increment": "keypoint-level free-form descriptions trained with localizer-as-reward", "residue": "none"},
+{"id": 84, "novel": 0, "nearest": "Pose Anything / GraphCape (graph CAPE) + Neural Relational Inference (VAE-inferred adjacency)", "increment": "none", "residue": "none"},
+{"id": 91, "novel": 0, "nearest": "diffusion bridges (I2SB, DDBM) + sparse structured 3D latents (TRELLIS) + single-image human recon (SiTH, HumanSplat)", "increment": "none", "residue": "none"},
+{"id": 113, "novel": 0, "nearest": "reweighted robust aggregation (FLTrust, iteratively reweighted / learned-weight robust FL, alternating weight-model optimization)", "increment": "none", "residue": "none"},
+{"id": 118, "novel": 0, "nearest": "CoSQL/SParC, tau-bench (user simulator + stateful DB), Spider 2.0/BIRD, MINT", "increment": "CRUD-wide interactive text-to-SQL with simulator", "residue": "none"},
+{"id": 129, "novel": 0, "nearest": "Tapilot-Crossing (multi-agent-generated interactive data analysis benchmark), InfiAgent-DABench, DSBench", "increment": "none", "residue": "none"},
+{"id": 153, "novel": 0, "nearest": "slow feature analysis / temporal coherence and time-contrastive regularization of latents", "increment": "none", "residue": "none"},
+{"id": 157, "novel": 0, "nearest": "AutoDiffusion (evolutionary search over diffusion schedules), Learning-to-Cache, FORA/DeepCache/TeaCache", "increment": "none", "residue": "none"},
+{"id": 174, "novel": 0, "nearest": "adapter-based ICMH (Adapt-ICMH, frequency-aware adapters), entropy-model fine-tuning in learned codecs", "increment": "none", "residue": "none"},
+{"id": 191, "novel": 0, "nearest": "CoTTA (EMA teacher, augmentation), Continual-MAE (masked modeling for CTTA), layer-wise EMA/partial updates", "increment": "module-type-specific dual-rate EMA", "residue": "none"},
+{"id": 200, "novel": 0, "nearest": "Dwork individual fairness, Zemel consistency score, counterfactual fairness (Kusner), attribution-based fairness audits", "increment": "none", "residue": "none"},
+{"id": 202, "novel": 0, "nearest": "DiffPure, one-step consistency-model purification, ADBM (adversarial diffusion bridge)", "increment": "none", "residue": "none"},
+{"id": 213, "novel": 0, "nearest": "DDPM-IP input perturbation training, randomized smoothing, adversarial training of score models / robust diffusion", "increment": "equivariance-form AT objective for score matching", "residue": "none"},
+{"id": 220, "novel": 0, "nearest": "narrative cloze (Chambers & Jurafsky), story infilling, critical fabulation (Hartman)", "increment": "reframing hallucination as archival gap-filling", "residue": "none"},
+{"id": 230, "novel": 0, "nearest": "k-WTA and stochastic k-WTA, trace-based competition in SNNs, k-WTA for continual learning", "increment": "none", "residue": "none"},
+{"id": 253, "novel": 0, "nearest": "SAE-based hypothesis generation (HypotheSAEs), hierarchical/conditional multiple testing, PC-style conditioning", "increment": "recursive stratification of SAE features for trial effects", "residue": "none"},
+{"id": 269, "novel": 0, "nearest": "Lian et al. 2017 (D-PSGD matching/beating centralized), local SGD / incremental vs full-gradient methods, preconditioning effects of distribution", "increment": "none", "residue": "none"},
+{"id": 275, "novel": 0, "nearest": "Transformers in uniform TC0 (Merrill & Sabharwal, Chiang) + MHN update = attention (Ramsauer)", "increment": "none", "residue": "none"}
+]
