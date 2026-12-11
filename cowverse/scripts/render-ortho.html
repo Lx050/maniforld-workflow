@@ -1,0 +1,31 @@
+<!doctype html><html><body style="margin:0;background:#1d2330">
+<script type="importmap">{"imports":{"three":"./three/build/three.module.js","three/addons/":"./three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+const file = new URLSearchParams(location.search).get("m");
+const W = 1500, H = 500;
+const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+r.setSize(W, H); r.setScissorTest(true); document.body.appendChild(r.domElement);
+r.outputColorSpace = THREE.SRGBColorSpace;
+const scene = new THREE.Scene(); scene.background = new THREE.Color("#1d2330");
+scene.environment = new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(), 0.04).texture;
+const L = new GLTFLoader(); L.setMeshoptDecoder(MeshoptDecoder);
+const g = await L.loadAsync("pub/" + file); scene.add(g.scene);
+// 0.1m grid lines on three planes
+const mk = (rot) => { const gh = new THREE.GridHelper(4, 40, 0xff6040, 0x55c4ff); gh.material.opacity = 0.35; gh.material.transparent = true; gh.material.depthTest = false; gh.renderOrder = 9; rot(gh); scene.add(gh); return gh; };
+const gx = mk((g) => { g.rotation.z = Math.PI / 2; g.position.y = 0; }); // YZ plane (side)
+const gz = mk((g) => { g.rotation.x = Math.PI / 2; }); // XY plane (front)
+const gy = mk(() => {}); // XZ (top)
+const views = [ ["side", [5, 1, 0], gx], ["front", [0, 1, 5], gz], ["top", [0, 6, 0.0001], gy] ];
+views.forEach(([n, p, grid], i) => {
+  [gx, gy, gz].forEach((gg) => (gg.visible = gg === grid));
+  const cam = new THREE.OrthographicCamera(-1.5, 1.5, 1.5, -1.5, 0.01, 50);
+  cam.position.set(...p); cam.lookAt(0, n === "top" ? 0 : 1, 0); if (n !== "top") cam.position.y = 1; cam.lookAt(p[0] ? 0 : 0, 1, 0);
+  if (n === "top") { cam.position.set(0, 6, 0); cam.up.set(0, 0, -1); cam.lookAt(0, 0, 0); }
+  r.setViewport(i * 500, 0, 500, H); r.setScissor(i * 500, 0, 500, H); r.render(scene, cam);
+});
+document.title = "done";
+</script></body></html>

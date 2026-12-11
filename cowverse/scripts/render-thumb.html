@@ -1,0 +1,23 @@
+<!doctype html><html><body style="margin:0;background:transparent">
+<script type="importmap">{"imports":{"three":"./three/build/three.module.js","three/addons/":"./three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+const file = new URLSearchParams(location.search).get("m");
+const r = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+r.setSize(512, 512); r.setClearColor(0, 0); document.body.appendChild(r.domElement);
+r.outputColorSpace = THREE.SRGBColorSpace; r.toneMapping = THREE.ACESFilmicToneMapping;
+const scene = new THREE.Scene();
+scene.environment = new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(), 0.04).texture;
+const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(3, 5, 4); scene.add(sun);
+const L = new GLTFLoader(); L.setMeshoptDecoder(MeshoptDecoder);
+const g = await L.loadAsync("pub/" + file); scene.add(g.scene);
+const box = new THREE.Box3().setFromObject(g.scene); const c = box.getCenter(new THREE.Vector3()); const s = box.getSize(new THREE.Vector3());
+const R = Math.max(s.x, s.y, s.z) * 0.62;
+const cam = new THREE.PerspectiveCamera(30, 1, 0.01, 100);
+const az = 0.75; cam.position.set(Math.sin(az) * R * 3.4, c.y + R * 0.55, Math.cos(az) * R * 3.4).add(new THREE.Vector3(c.x, 0, c.z)); cam.lookAt(c);
+r.render(scene, cam);
+document.title = "done";
+</script></body></html>

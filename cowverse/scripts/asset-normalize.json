@@ -1,0 +1,20 @@
+{
+  "_doc": "Normalisation applied by scripts/optimize-assets.mjs. yawDeg turns the raw Lux3D model so the head faces +Z; length is the target nose-to-tail length in metres (game units). Feet are moved to y=0 and the body centred on x/z.",
+  "assets": [
+    { "id": "holstein_base",   "out": "animals/holstein/holstein_base.glb",    "yawDeg": -90, "length": 2.4 },
+    { "id": "holstein_horned", "out": "animals/holstein/holstein_horned.glb",  "yawDeg": 90,  "length": 2.4 },
+    { "id": "yak_base",        "out": "animals/yak/yak_base.glb",              "yawDeg": 90,  "length": 2.3 },
+    { "id": "yak_fur1",        "out": "animals/yak/yak_fur1.glb",              "yawDeg": 90,  "length": 2.3 },
+    { "id": "yak_fur0",        "out": "animals/yak/yak_fur0.glb",              "yawDeg": -90, "length": 2.3 },
+    { "id": "watusi_base",     "out": "animals/watusi/watusi_base.glb",        "yawDeg": 0,   "length": 2.3 },
+    { "id": "watusi_midhorn",  "out": "animals/watusi/watusi_midhorn.glb",     "yawDeg": 90,  "length": 2.3 },
+    { "id": "highland_base",   "out": "animals/highland/highland_base.glb",    "yawDeg": 0,   "length": 2.2, "pending": true },
+    { "id": "brahman_base",    "out": "animals/brahman/brahman_base.glb",      "yawDeg": 0,   "length": 2.4, "pending": true },
+    { "id": "prop_lab_platform",  "out": "props/lab_platform.glb",  "yawDeg": 0, "fit": "width", "size": 3.6, "texture": 1024 },
+    { "id": "prop_snow_rocks",    "out": "props/snow_rocks.glb",    "yawDeg": 0, "fit": "width", "size": 2.2, "texture": 1024 },
+    { "id": "prop_alpine_shrub",  "out": "props/alpine_shrub.glb",  "yawDeg": 0, "fit": "height", "size": 1.1, "texture": 1024 },
+    { "id": "prop_desert_rocks",  "out": "props/desert_rocks.glb",  "yawDeg": 0, "fit": "width", "size": 2.4, "texture": 1024 },
+    { "id": "prop_desert_shrub",  "out": "props/desert_shrub.glb",  "yawDeg": 0, "fit": "height", "size": 1.3, "texture": 1024 },
+    { "id": "prop_cow01_drone",   "out": "props/cow01_drone.glb",   "yawDeg": 0, "fit": "height", "size": 0.5, "texture": 1024 }
+  ]
+}
