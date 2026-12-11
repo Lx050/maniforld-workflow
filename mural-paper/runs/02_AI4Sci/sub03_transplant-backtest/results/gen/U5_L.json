@@ -1,0 +1,77 @@
+[
+  {
+    "judgment": "Zero-shot time-series forecasting is image inpainting: a frozen masked-image vision foundation model (e.g. MAE-style ViT) can forecast by filling in the masked right-hand region of a series rendered as a 2D image.",
+    "interface": "Reshape a univariate series into a 2D grid by folding at its dominant period (rows = periods, columns = phase), normalize to [0,255] grayscale with stored mean/scale, mask the patches corresponding to the forecast horizon, run the frozen MAE reconstruction, then unfold the reconstructed masked patches and invert the normalization to obtain the forecast; the fold/unfold and affine scaling are exactly invertible.",
+    "check": "On LTSF (ETTh1/h2/m1/m2, Weather, Electricity, Traffic) and GIFT-Eval, compare zero-shot MSE/MAE/CRPS of the frozen MAE against Chronos, TimesFM, Moirai and PatchTST trained per-dataset; the judgment holds if the frozen vision model matches or beats TSFMs zero-shot and approaches PatchTST with only a linear head fine-tuned."
+  },
+  {
+    "judgment": "Long-horizon forecasting is linear-system identification: the predictive content exploited by deep forecasters on LTSF is captured by a low-order linear state-space (Koopman) operator estimated in closed form from the history.",
+    "interface": "Build a Hankel matrix of lagged windows from the context, estimate a reduced-rank linear operator via DMD/ERA (SVD truncated by an energy criterion), roll the operator forward H steps from the last lifted state and project back with the observation matrix; the lift/projection are linear and invertible on the retained subspace.",
+    "check": "Training-free DMD/ERA per series versus DLinear, PatchTST, iTransformer and TimesFM on all LTSF horizons (96-720); confirm if closed-form operator matches within ~2% MSE while using zero learned parameters, and report where (nonlinear datasets) it fails."
+  },
+  {
+    "judgment": "Forecasting with a foundation model is in-context Bayesian regression over a Gaussian-process prior: a TSFM's zero-shot forecast is approximately the posterior mean of a GP with a kernel inferred from the context.",
+    "interface": "Treat the context (t, y_t) pairs as training data and horizon timestamps as test inputs; select a spectral-mixture kernel by marginal-likelihood maximization on the context alone; the GP posterior mean and variance give point and quantile forecasts; mapping is reversible because the same pairs index both systems.",
+    "check": "On GIFT-Eval short/medium/long splits compare CRPS and MASE of a spectral-mixture GP (context-only fitting) with Chronos-Bolt, Moirai and TimesFM; additionally regress TSFM outputs on GP posterior means to measure how much variance the GP explains (R^2)."
+  },
+  {
+    "judgment": "Time-series foundation-model pretraining is synthetic-prior amortized inference: a model trained only on samples from a compositional generative prior (kernel grammars, ARMA, regime switches) forecasts real data as well as one trained on real corpora.",
+    "interface": "Define a grammar of generators (sum/product of periodic, trend, AR, noise, changepoint kernels) whose sampled series are fed to a transformer trained as a PFN to output predictive quantiles; at test time real context is fed unchanged and the predictive distribution read out; the prior is explicit so every training sample is reproducible from its seed and grammar expression.",
+    "check": "Train equal-size models on (a) synthetic-only data, (b) the Chronos/LOTSA real corpora, (c) mix; evaluate zero-shot on GIFT-Eval excluding leaked datasets; judgment holds if (a) matches (b) within noise on aggregate CRPS/MASE rank."
+  },
+  {
+    "judgment": "Parameter-efficient forecasting is compression: the best forecast is the continuation that minimizes the code length of the full series under a general-purpose lossless compressor or LLM-as-compressor.",
+    "interface": "Quantize the normalized series into a fixed-width digit string; for each candidate continuation bin sequence, compute compressed length (or token log-likelihood) of context+continuation; convert lengths into a distribution via 2^{-L} normalization and take its median/quantiles; de-quantize with stored scale.",
+    "check": "Compare compression-based forecasts (zstd/PPM, and a small byte-level LM as compressor) against Chronos and PatchTST on LTSF and GIFT-Eval; additionally show that compressor ranking on held-out series correlates with forecasting accuracy ranking across models."
+  },
+  {
+    "judgment": "Multivariate long-term forecasting is graph signal diffusion: cross-channel dependencies used by channel-mixing forecasters are equivalent to a heat equation on a sparse learned channel graph.",
+    "interface": "Estimate a channel graph Laplacian from context correlations (graphical lasso), forecast each channel independently with a channel-independent baseline, then apply exp(-tL) diffusion with a scalar t fitted on a validation window; channel-wise forecasts and the diffusion operator are explicit matrices and the diffusion is invertible for finite t.",
+    "check": "On Traffic, Electricity, Solar and Weather, compare channel-independent PatchTST + graph diffusion against iTransformer, TSMixer and Crossformer; judgment holds if one diffusion scalar closes the gap to the best channel-mixing model."
+  },
+  {
+    "judgment": "Forecasting is optimal transport between the empirical distribution of past windows and future windows: analog/nearest-neighbour retrieval with a transport plan reproduces deep forecasters' accuracy.",
+    "interface": "Embed all historical windows of length L (and their following H-step futures) from the context and training corpus; for the query window, compute an entropic OT plan between the query's neighbourhood and candidate windows, and take the barycenter of their futures as the forecast; mean/scale normalization is stored and inverted.",
+    "check": "Retrieval-OT forecaster (no gradient training) versus TimesFM, Moirai and PatchTST on LTSF and GIFT-Eval; additionally ablate corpus size to show accuracy scales with retrieval database like TSFMs scale with pretraining data."
+  },
+  {
+    "judgment": "Time-series foundation models are text LLMs with a numeric tokenizer: a frozen general LLM with only a learned input/output reprogramming layer (under 1% parameters) matches a TSFM trained from scratch.",
+    "interface": "Map patches of the normalized series to the LLM embedding space via a learned linear projection onto a fixed set of vocabulary embeddings; read the last hidden states through a linear head to H-step quantiles; both maps are linear, and an identity sanity check (reconstructing the input patch) verifies reversibility.",
+    "check": "Compare a frozen 1-7B LLM with trained projection-only layers against Chronos, TimesFM, Moirai of comparable compute on GIFT-Eval; include a control replacing the LLM with a randomly initialized transformer of equal size to test whether the language pretraining is what matters."
+  },
+  {
+    "judgment": "Long-term forecasting is audio continuation: pretrained neural audio codecs and audio language models, after resampling, forecast real-world time series zero-shot.",
+    "interface": "Resample each normalized series to audio rate with a fixed time-stretch factor (so its dominant period maps into the codec's effective band), encode with a neural audio codec (EnCodec), continue the token stream with a pretrained audio LM, decode, and resample back by the inverse factor; amplitude and time scaling are stored and inverted.",
+    "check": "Zero-shot audio-LM forecasts versus Chronos/TimesFM on GIFT-Eval high-frequency subsets (electricity, sensors) and LTSF; judgment holds on periodic datasets if MASE is within the TSFM range, with failure on trend-dominated series diagnosing the boundary."
+  },
+  {
+    "judgment": "Forecasting non-stationary series is the renormalization-group flow of a multiscale system: forecasting accuracy at horizon H depends only on coarse-grained scales whose dynamics are self-similar across datasets.",
+    "interface": "Apply a wavelet (or iterated averaging) decomposition to the context; at each scale fit a shared scale-invariant AR map (same parameters across scales after rescaling by the scale's variance and time-step); forecast each scale and reconstruct with the inverse wavelet transform, which is exact.",
+    "check": "A single shared-parameter multiscale AR (tens of parameters) against TimeMixer, PatchTST and TSFMs on LTSF/GIFT-Eval; confirm by showing parameters estimated on one dataset transfer to others with less degradation than TSFM fine-tuning baselines."
+  },
+  {
+    "judgment": "Time-series forecasting is tabular regression: a tabular foundation model (TabPFN-style) given lag and calendar features forecasts as well as dedicated TSFMs without any time-series pretraining.",
+    "interface": "Convert each context step into a row with features (lags 1..k, seasonal lags, calendar fields, normalized time index) and target y_t; horizon steps become test rows predicted autoregressively or directly with horizon index as a feature; rows map back to timestamps one-to-one.",
+    "check": "TabPFN-v2 (zero training) with this featurization versus Chronos-Bolt, TimesFM 2.0, Moirai on GIFT-Eval overall rank and on LTSF long horizons; judgment holds if it lands within TSFM leaderboard top tier, especially on short-context and covariate-rich series."
+  },
+  {
+    "judgment": "Choosing among forecasters is a portfolio/ensembling problem whose solution is online convex optimization: a parameter-free online mixture of cheap simple forecasters matches large TSFMs.",
+    "interface": "Run a fixed library of closed-form forecasters (seasonal naive, ETS, Theta, DLinear-fit, DMD) on rolling windows inside the context; weight them by exponentiated-gradient / AdaHedge on past rolling losses; the final forecast is the weighted combination, with weights inspectable and recomputable.",
+    "check": "Compare the online mixture to individual TSFMs and to an oracle best-per-dataset selection on GIFT-Eval and M4/M5 subsets; judgment holds if the mixture's regret against the best TSFM is not significantly positive at a fraction of compute."
+  },
+  {
+    "judgment": "Long-term forecasting of physical sensor series (weather, traffic, energy) is numerical solution of a hidden PDE: a neural operator learned on simulated PDE families forecasts these benchmarks via the same operator.",
+    "interface": "Treat multivariate channels as spatial samples (ordering by a channel graph embedding to a 1D/2D grid), normalize, feed the context as initial-history fields to a pretrained Fourier neural operator, and roll out H steps; invert channel ordering and normalization.",
+    "check": "Pretrain an FNO only on synthetic PDE data (advection-diffusion, reaction-diffusion, Navier-Stokes) and evaluate zero-shot/linear-probe on Weather, Traffic, Electricity against iTransformer and Moirai; judgment holds if PDE-pretraining beats equal-budget real time-series pretraining on spatially structured datasets."
+  },
+  {
+    "judgment": "Probabilistic forecasting is conditional generative modelling of future windows via flow matching, so a single image/video diffusion backbone with a context-conditioned flow reproduces TSFM quantile forecasts.",
+    "interface": "Represent the future window as a 1D (or period-folded 2D) tensor; train a conditional flow-matching vector field from Gaussian noise to normalized futures conditioned on the context encoding; sample N trajectories by ODE integration and compute quantiles; the ODE is invertible so likelihoods of held-out futures are computable.",
+    "check": "Compare CRPS and calibration (coverage of 10-90% intervals) against Chronos, Moirai and DeepAR on GIFT-Eval; additionally compare exact likelihoods to show the flow assigns higher test log-likelihood than quantile-head TSFMs."
+  },
+  {
+    "judgment": "Time-series forecasting is decoding with a cellular-automaton/reservoir: a fixed random recurrent reservoir (echo-state network) with only a ridge-regression readout fitted on the context is a parameter-efficient zero-pretraining forecaster competitive with TSFMs.",
+    "interface": "Drive a fixed random reservoir (spectral radius < 1, thousands of units) with the normalized context, fit a ridge readout mapping reservoir states to next-step values on the context only, then run the reservoir in closed loop for H steps; the reservoir is seeded and fixed so outputs are exactly reproducible, and readout weights are inspectable.",
+    "check": "Per-series ESN with context-only ridge fit versus DLinear, PatchTST and TimesFM on LTSF and GIFT-Eval; report accuracy against trainable parameters and wall-clock, judging success if ESN is on the Pareto front of accuracy versus fitted parameters."
+  }
+]

@@ -1,0 +1,92 @@
+[
+  {
+    "judgment": "Open-vocabulary object detection is really a next-token prediction task for a frontier multimodal LLM, with boxes emitted as quantized coordinate tokens.",
+    "Y_rank": 1,
+    "interface": "Image in; output is a text sequence of (label, x1,y1,x2,y2) with coordinates quantized to 1/1000 of image size as plain-number tokens; decode by parsing and rescaling, lossless up to quantization step.",
+    "check": "COCO and LVIS box AP (and ODinW zero-shot) versus Co-DETR / Grounding-DINO-1.5 class detectors; also report AP at strict IoU 0.75-0.95 to expose quantization loss."
+  },
+  {
+    "judgment": "Document OCR and layout parsing is really a transcription task for a frontier multimodal LLM writing structured markup.",
+    "Y_rank": 1,
+    "interface": "Page image in; output is Markdown/HTML with tables, reading order and per-block bounding-box tags; decode by rendering the markup back to a page and diffing against the input.",
+    "check": "OmniDocBench, OCRBench v2 and FUNSD/DocVQA edit distance and table TEDS versus specialist pipelines (PaddleOCR/MinerU-style detect-recognize-layout stacks)."
+  },
+  {
+    "judgment": "Monocular depth estimation can be done by a pretrained text-to-image diffusion model that 'paints' the depth map as an image.",
+    "Y_rank": 3,
+    "interface": "RGB image as conditioning latent; depth normalized to [0,1] and replicated into 3 channels so it lives in the VAE's image space; decode by averaging channels and inverting the normalization (affine-invariant, with scale recovered by a fitted metric head or known intrinsics).",
+    "check": "Zero-shot AbsRel and delta1 on NYUv2, KITTI, ETH3D, ScanNet, DIODE versus Depth Anything V2/V3 and Metric3D v2, with matched inference compute."
+  },
+  {
+    "judgment": "Semantic and panoptic segmentation can be done by an image diffusion model that renders a color-coded label map as an image edit of the input.",
+    "Y_rank": 3,
+    "interface": "Input image plus prompt; output is an RGB image where each class/instance has a fixed, maximally separated color code; decode by nearest-palette lookup per pixel, invertible as long as palette distance exceeds VAE reconstruction error.",
+    "check": "ADE20K mIoU and COCO panoptic PQ versus Mask2Former / OneFormer and SAM-2-based pipelines; measure fraction of pixels lost to palette ambiguity."
+  },
+  {
+    "judgment": "Surface normal and intrinsic decomposition (albedo, shading) estimation is really an image-to-image generation task for a diffusion foundation model.",
+    "Y_rank": 3,
+    "interface": "Normals mapped xyz->RGB in [-1,1]->[0,255]; albedo and shading as images; decode by inverse mapping and renormalizing normals to unit length.",
+    "check": "Mean angular error on NYUv2/ScanNet/iBims normals versus DSINE and StableNormal; albedo WHDR on IIW versus specialist intrinsic decomposition models."
+  },
+  {
+    "judgment": "Camera pose estimation from an image sequence can be done by a video generation world model, by reading camera motion as the condition it would need to regenerate the clip.",
+    "Y_rank": 4,
+    "interface": "Camera trajectory encoded as Plucker ray maps (per-pixel 6D rays) in the model's camera-control input channel; pose is inferred by optimizing or amortizing the ray map that best reconstructs the observed frames, then decoded back to R,t.",
+    "check": "RealEstate10K, CO3D and Tanks-and-Temples rotation/translation accuracy (RRA/RTA at 15 deg, ATE) versus VGGT, DUSt3R/MASt3R and COLMAP."
+  },
+  {
+    "judgment": "Dense 3D point-map and depth estimation from video is really a multi-channel video generation task for a video diffusion world model.",
+    "Y_rank": 4,
+    "interface": "Per-frame XYZ point maps in a shared world frame, normalized and stored as RGB video frames; decode by inverse normalization and back-projection; consistency checkable by reprojecting into the input frames.",
+    "check": "Video depth on Sintel, Bonn, KITTI (AbsRel, temporal consistency) and point-map Chamfer distance versus DepthCrafter, Video Depth Anything, VGGT and MonST3R."
+  },
+  {
+    "judgment": "Multi-object tracking and video instance segmentation are really a video-generation task where the model re-renders the clip with persistent per-instance color IDs.",
+    "Y_rank": 4,
+    "interface": "Output video where each tracked instance is painted with a constant identity color across frames; decode IDs by palette lookup per pixel and per frame.",
+    "check": "MOT17/DanceTrack HOTA and YouTube-VIS/MOSE J&F versus SAM 2, MOTRv3 and ByteTrack-style trackers."
+  },
+  {
+    "judgment": "Instance segmentation and fine-grained mask prediction can be done by a tool-using coding agent that writes and iterates vector code (SVG/polygon programs) for each object.",
+    "Y_rank": 2,
+    "interface": "Agent emits SVG paths or polygon lists per instance; rasterize to masks; agent can render its own output over the image and self-correct; decoding is exact rasterization.",
+    "check": "COCO mask AP and boundary AP versus Mask2Former and SAM 2 with box prompts; ablate number of agent self-correction rounds against accuracy and cost."
+  },
+  {
+    "judgment": "Multi-view camera calibration and structure-from-motion can be done by a tool-using agent that writes and runs geometric solver code, with the model choosing correspondences and robust loss settings.",
+    "Y_rank": 2,
+    "interface": "Images in; agent outputs Python that calls feature matching, PnP/bundle adjustment and returns intrinsics/extrinsics as numeric arrays; fully checkable by reprojection error.",
+    "check": "IMC 2024/ETH3D/ScanNet++ pose AUC and failure rate versus COLMAP/GLOMAP and feed-forward VGGT, matched on wall-clock budget."
+  },
+  {
+    "judgment": "Unifying detection, OCR, segmentation, depth and pose in one model is really a reasoning-LLM task of choosing and composing perception programs rather than a single-network task.",
+    "Y_rank": 5,
+    "interface": "Task query in text; reasoning model outputs a program (ViperGPT-style) calling a small set of primitives; outputs are typed (boxes, strings, masks, depth arrays, poses) and directly evaluable.",
+    "check": "Run the same composite system on each task's standard benchmark against each specialist SOTA, and on compositional benchmarks (GQA, RefCOCO, spatial VQA) against end-to-end VLMs."
+  },
+  {
+    "judgment": "Scene-level 3D reconstruction with depth and pose is really an inverse-rendering task for a differentiable 3D Gaussian splatting / game-engine simulator.",
+    "Y_rank": 6,
+    "interface": "Images in; scene is a set of Gaussians plus camera parameters fitted so rendering reproduces the images; depth and pose are read directly from the fitted scene, and photometric re-rendering error is the check.",
+    "check": "Pose and depth accuracy on Tanks-and-Temples, ScanNet++, Mip-NeRF 360 versus COLMAP+MVS and VGGT/MASt3R; also cross-check simulator-pretrained feed-forward splatting models."
+  },
+  {
+    "judgment": "Training a single unified perception model is really a data problem solvable by large simulators that render perfect labels for every task simultaneously.",
+    "Y_rank": 6,
+    "interface": "Simulator (Unreal/Isaac/procedural Infinigen) renders RGB with exact depth, normals, instance masks, text, boxes and camera poses in one pass; labels are exact by construction, so a model trained on them is checked on real data.",
+    "check": "Train one model on synthetic-only and on synthetic+real mixes; compare zero-shot real-benchmark scores (COCO, NYUv2, KITTI, ScanNet pose, OCRBench) to task-specific SOTA trained on real data."
+  },
+  {
+    "judgment": "Grasp-relevant perception (6-DoF object pose, affordance segmentation, metric depth) can be done by a robot vision-language-action foundation model, read out through its action head.",
+    "Y_rank": 8,
+    "interface": "Image in; the VLA's action tokens (end-effector pose) are decoded as object 6D pose / contact point; masks and depth probed by querying actions at pixel locations; checkable by execution or against ground-truth pose.",
+    "check": "BOP benchmark 6D pose AR and grasp success rate versus FoundationPose/GigaPose and dedicated affordance segmenters."
+  },
+  {
+    "judgment": "Scene text recognition and visual grounding can be done by a frontier speech/audio-text omni model when the image is described via its own vision encoder and the output is spoken-then-transcribed, making OCR a speech-transcription consistency task.",
+    "Y_rank": 7,
+    "interface": "Image to omni model; model reads text aloud (speech tokens), audio is transcribed back by ASR; round trip check is exact string match; reversible for text content, lossy for layout.",
+    "check": "Word accuracy on TextVQA, ICDAR2015, Total-Text versus PARSeq/MaskOCR and versus the same omni model's direct text output, isolating any gain from the spoken channel."
+  }
+]

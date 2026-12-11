@@ -1,0 +1,77 @@
+[
+  {
+    "judgment": "A simulator that works across embodiments is an image-to-video generation model whose action input is a rendered picture of the robot's planned motion, not a joint-space vector.",
+    "interface": "Each robot's action chunk goes through forward kinematics plus its URDF mesh to make a rendered overlay video (or a 2D keypoint/silhouette trace) in the camera frame. This goes to a pretrained video diffusion model as a pixel-aligned control channel, together with the first real frame. The output is predicted future RGB frames. The mapping can be checked by running pose estimation on the generated robot to recover joint trajectories and comparing them with the commanded ones.",
+    "check": "Train on robots A-D and test zero-shot on a held-out arm in a real lab. Compare against a per-embodiment action-conditioned world model fine-tuned on that arm. Metrics: frame PSNR/LPIPS against real rollouts, error between the recovered and commanded trajectories, and Spearman correlation between policy success rates in the model and in the real world."
+  },
+  {
+    "judgment": "Generalizing dynamics to a new embodiment is in-context system identification: a sequence model infers the robot's action semantics from a short interaction prefix, the way an LLM picks up a task from few-shot examples.",
+    "interface": "Context = K tokenized (observation, raw action, next observation) triples from the unseen robot, with action dimensions padded or masked and no embodiment label. Query = a new (observation, action). Output = the predicted next observation. Shuffling or ablating the prefix should destroy the predictions, which shows the inference really comes from context.",
+    "check": "Plot held-out-robot prediction error against prefix length K. Compare against a model gradient fine-tuned on the same K transitions and against a model given an explicit embodiment ID. The claim holds if in-context error matches fine-tuning at small K."
+  },
+  {
+    "judgment": "A shared action space for all robots is 3D motion of the end-effector or contact points, so the simulator is a scene-flow predictor conditioned on the flow of the points the robot touches.",
+    "interface": "Every embodiment's action is converted to the SE(3) trajectory of its gripper or contact frame, or a sparse set of 3D point tracks on the hand. The model predicts dense 3D flow for all scene points, then renders it back to images. Inverse kinematics maps predicted contact flow back to joint commands for any robot.",
+    "check": "Evaluate on multi-robot real datasets with object pose tracking. Compare object-pose error and policy-ranking fidelity against joint-space action-conditioned world models, including on a robot whose kinematics were never seen in training."
+  },
+  {
+    "judgment": "Human videos are robot interaction data, because a human hand is just one more embodiment whose action is its 3D hand pose trajectory.",
+    "interface": "Estimate 3D hand pose (e.g. MANO parameters) from egocentric human video and treat it as the action channel. Robot data is encoded the same way, as gripper pose plus opening rendered as a hand-like keypoint set. One video world model is trained on both. The mapping can be checked by retargeting predicted hand motion to the robot gripper.",
+    "check": "Ablation: robot-only training versus robot plus large-scale human video at equal compute. Measure real-world prediction quality and policy-evaluation correlation on new objects and scenes that appear only in the human data."
+  },
+  {
+    "judgment": "Using a simulator for policy evaluation is off-policy evaluation: the simulator only has to preserve the ranking of policies, not pixel accuracy.",
+    "interface": "Each candidate policy is rolled out in the learned model. A success classifier scores the terminal frames, and the output is an estimated success rate per policy. This is a ranking estimator, so it can be checked directly against real rankings.",
+    "check": "For N policies (checkpoints and baselines) with real success rates, compare the world-model ranking (Spearman/Kendall, regret of the selected policy) against classical OPE estimators such as FQE and importance sampling on the same logged data. Also show that pixel metrics correlate weakly with ranking fidelity."
+  },
+  {
+    "judgment": "Detecting task success and reward inside a generated rollout is visual question answering, so the simulator's reward head can be an off-the-shelf vision-language model.",
+    "interface": "The generated frames plus a templated question ('Is the cup on the plate? yes/no') go into a VLM. The answer logit is used as a reward or success label. It can be checked by asking the same question about real frames.",
+    "check": "Measure agreement of VLM labels with human labels on generated and real rollouts. Compare against a task-specific success classifier trained on in-domain labels, and the downstream policy-ranking correlation with each."
+  },
+  {
+    "judgment": "Closing the sim-to-real gap is inverse rendering: reconstruct the real scene as Gaussian splats bound to rigid or particle physics, then simulate inside that reconstruction.",
+    "interface": "A multi-view phone scan becomes 3D Gaussians segmented into objects. Each object is attached to a rigid body or MPM particles in a physics engine, and the robot is inserted from its URDF. Physical parameters (mass, friction) are fit by differentiating rendered rollouts against a few real interaction videos. Rendering the simulator state reproduces the camera images, so the result can be checked visually.",
+    "check": "Compare against a learned video world model and a hand-built simulator: real-to-sim correlation of policy success rates, object trajectory error, and setup time per new scene."
+  },
+  {
+    "judgment": "A robot embodiment is a kinematic graph, so cross-embodiment dynamics is message passing on the URDF graph joined to an object graph.",
+    "interface": "URDF links and joints become nodes and edges, with joint type, limits and mass as features. Actions are target joint values on joint nodes, and object points are additional nodes linked by proximity edges. A graph network predicts next-step node states. Adding or removing links tests morphology transfer.",
+    "check": "Test zero-shot on unseen morphologies (different DoF, a new gripper). Compare against a fixed-width state-action MLP/transformer world model and a model fine-tuned per robot. Report rollout error and real-world tracking."
+  },
+  {
+    "judgment": "Simulating deformables and granular materials under robot contact is particle-based learned physics, i.e. a graph network simulator, with the robot as moving boundary particles.",
+    "interface": "The scene is sampled into particles from RGB-D. The robot's surface becomes kinematic particles driven by the commanded motion, whatever the embodiment. A GNS predicts particle displacements, which are rendered back with splatting. Comparing particle positions against tracked 3D points checks the prediction.",
+    "check": "Run real cloth, rope and dough manipulation with two different robots. Compare against an image-space video world model and MPM with system identification. Metrics: Chamfer distance to tracked point clouds and planning success when the model is used inside MPC."
+  },
+  {
+    "judgment": "Long-horizon consistency of a video world model is a mapping/SLAM problem: frames should be generated by retrieving from an explicit spatial memory rather than from a sliding context window.",
+    "interface": "Maintain a 3D point or feature map keyed by camera pose and update it with each generated frame. For the next step, render the map into the target view as a conditioning image, and the generator fills in only the disocclusions and the dynamics. Consistency can be checked by revisiting a pose and comparing frames.",
+    "check": "On long-horizon rollouts with camera motion and occlusion (an object leaves view and returns), compare against the same model with a context-window-only memory. Metrics: revisit consistency (LPIPS at the same pose) and object permanence accuracy."
+  },
+  {
+    "judgment": "For planning and evaluation, a simulator only has to be value-equivalent (as in MuZero): predicting latent states that preserve reward and success is enough, without generating pixels.",
+    "interface": "Encode observations with a frozen visual encoder (JEPA-style latents). An action-conditioned latent predictor across embodiments rolls forward, and the heads output reward, success and a value. Policies are evaluated purely in latent space, and an optional decoder lets the latent rollouts be checked visually.",
+    "check": "At matched compute, compare policy-ranking correlation and planning success against a pixel-generating video world model. Also compare inference cost per rollout."
+  },
+  {
+    "judgment": "Cross-embodiment action conditioning is language conditioning: low-level actions can be verbalized as motion descriptions and fed to a text-to-video model.",
+    "interface": "Each action chunk is converted deterministically into a templated description in the end-effector frame ('move gripper 4 cm left, 2 cm down, close gripper'). A text-and-image-to-video model generates the outcome. Parsing the generated motion back into the template gives a reversible check.",
+    "check": "Compare against numeric action embeddings on held-out embodiments and real scenes, measuring how precisely actions are followed (the end-effector error of the generated video) and policy-evaluation correlation. Also test transfer to robots whose numeric action spaces were never seen."
+  },
+  {
+    "judgment": "Action-conditioned dynamics across robots is a Koopman operator: a shared linear evolution in a lifted latent space, where only the encoder and the action input matrix depend on the embodiment.",
+    "interface": "z_t = phi(o_t), z_{t+1} = A z_t + B_e u_t. A and the scene encoder are shared, while B_e (a small adapter) is fit for each robot from a few transitions. The decoder reconstructs observations, so linear rollouts can be checked against data.",
+    "check": "Adapt to a new robot by fitting only B_e from 50 to 500 transitions. Compare against full fine-tuning of a nonlinear transformer world model on prediction error and data efficiency, and test whether a model-predictive controller using A and B works on hardware."
+  },
+  {
+    "judgment": "Physical plausibility in a generative simulator is guided sampling: physics constraints act as a differentiable energy that steers diffusion sampling, the way classifier guidance does.",
+    "interface": "During denoising, estimated 3D tracks and object masks from the intermediate sample are scored by penalties for interpenetration, object-mass conservation and smooth trajectories. The gradient of this energy is added to the score. Setting the guidance scale to zero recovers the unguided model, so the effect can be isolated.",
+    "check": "Compare guided and unguided sampling, and a model fine-tuned on physics-filtered data. Measure the rate of physics violations (objects teleporting or merging) in real-scene rollouts and the resulting policy-evaluation correlation."
+  },
+  {
+    "judgment": "Building a world model for a new embodiment is model merging: per-robot dynamics adapters can be combined arithmetically, like task vectors in LLMs, to synthesize a simulator for an unseen robot.",
+    "interface": "Train a shared base world model with a LoRA adapter for each robot. Represent each robot by kinematic descriptors (DoF, reach, gripper type), and for a new robot interpolate adapters with weights from descriptor similarity. Each adapter can still be evaluated on its own robot, so the merge can be audited.",
+    "check": "Compare the merged-adapter world model on a held-out robot, with zero data, against the base model alone and against a LoRA fine-tuned on the target robot's data. Report prediction error and real policy-ranking correlation."
+  }
+]

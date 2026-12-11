@@ -1,0 +1,92 @@
+[
+  {
+    "judgment": "Removing site and stain effects from a pathology tile while keeping its tissue content is really an instruction-guided image editing task for large diffusion image-editing models (\"re-render this tile in reference-site staining, change nothing structural\").",
+    "Y_rank": 3,
+    "interface": "Input tile -> source image; target site given as a reference-style image plus text prompt; output is an edited RGB tile that is re-embedded by the frozen pathology FM. Reversibility is checked by cycle-editing back to the source site and measuring pixel/nuclear-mask agreement with the original.",
+    "check": "On a multi-site cohort (e.g. TCGA plus an external hospital), compare cross-site retrieval mAP@k and the site-prediction accuracy of a linear probe for edited tiles against Macenko/Vahadane normalisation, StainGAN/CycleGAN, and stain-augmented FM fine-tuning. Also check nuclear segmentation IoU before and after editing to catch hallucinated morphology."
+  },
+  {
+    "judgment": "Separating disease signal from site signal in pathology embeddings can be done by a general vision foundation model (DINOv2/v3-class) applied to grayscale/hematoxylin-only renderings, used as a stain-blind reference space that the pathology embedding is regressed onto.",
+    "Y_rank": 4,
+    "interface": "Colour deconvolution renders each tile as a hematoxylin-channel (or grayscale) image, which is the natural-image input of the general ViT. Its embedding acts as a morphology-only target. The pathology FM embedding is projected onto the subspace predictable from it, and the residual is treated as site/stain. The deconvolution is invertible given the stain matrix, so tiles can be reconstructed.",
+    "check": "Compare retrieval of same-diagnosis tiles across sites (mAP, the ratio of same-site to same-disease neighbours) for the projected embeddings against raw UNI/Virchow/CONCH embeddings, ComBat-harmonised embeddings, and adversarial domain-invariant fine-tuning, on a held-out site."
+  },
+  {
+    "judgment": "Deciding whether two tiles from different hospitals show the same disease is really a visual question-answering task for frontier multimodal LLMs given the image pair.",
+    "Y_rank": 1,
+    "interface": "Two tiles are placed side by side in one image (or sent as two images) with the prompt 'Same diagnosis? Answer yes/no with the morphological features you used'. The output is a binary label plus a feature rationale, which can be decoded and scored against the ground truth. Logprobs give a similarity score.",
+    "check": "Build pairwise retrieval benchmarks balanced so that same-site/different-disease pairs are as frequent as different-site/same-disease pairs. Compare AUROC against cosine similarity of pathology FM embeddings, with and without stain normalisation, and against a pathology VLM such as CONCH or PLIP."
+  },
+  {
+    "judgment": "Producing site-invariant tile representations can be done by frontier multimodal LLMs that write a structured morphological description of each tile, with retrieval done on the text through a large text-embedding model.",
+    "Y_rank": 1,
+    "interface": "Tile image -> VLM -> a structured report in a fixed schema (architecture, nuclear grade, mitoses, stroma, inflammation, necrosis). The report is embedded with a general text embedder (rank 5) for vector search. The schema fields can be decoded and checked against pathologist annotations, and the text contains no stain colour by construction.",
+    "check": "Compare cross-site top-k retrieval accuracy and the silhouette of disease labels versus site labels for text-route embeddings against the pathology FM's image embeddings and a CONCH text-image joint space. Run an ablation that injects explicit colour words to confirm that site leakage enters only through them."
+  },
+  {
+    "judgment": "Finding which embedding dimensions and image factors encode site rather than disease is really an automated-research task for tool-using coding agents running hypothesis-test loops on the embedding table.",
+    "Y_rank": 2,
+    "interface": "The agent receives an embeddings array, site/disease/scanner metadata and a tile store. Its outputs are executable analysis code and a ranked list of nuisance factors (JPEG quality, scanner, stain intensity, tissue thickness, tile magnification) with effect sizes. Every claim is a rerunnable script, so it can be checked exactly.",
+    "check": "Compare the agent-discovered nuisance factors and the correction they suggest (e.g. regress out the factors, retrain the probe) against expert-designed harmonisation pipelines (ComBat, stain normalisation, Hidden-Variation removal) on held-out-site retrieval mAP. Also measure how many agent claims replicate on a second dataset."
+  },
+  {
+    "judgment": "Designing the harmonisation method itself, meaning the choice of augmentations, losses and normalisers that make an FM site-invariant, can be done by a tool-using coding agent that searches over training recipes against a cross-site retrieval metric.",
+    "Y_rank": 2,
+    "interface": "The search space is written as code (an augmentation pipeline, a fine-tuning loss, a projection head). The agent edits the code, launches short fine-tunes or linear-head trainings, reads the metric logs and iterates. The final recipe is a diffable script, so it is fully reversible and auditable.",
+    "check": "On a fixed compute budget, compare the best agent-found recipe against published site-robust approaches (stain augmentation à la RandStainNA, adversarial site heads, contrastive site-pair mining) on an untouched external site, reporting both retrieval mAP and downstream slide-level AUROC."
+  },
+  {
+    "judgment": "Generating counterfactual 'same tissue, other site' pairs for training invariance is really a conditional image generation task for large diffusion foundation models fine-tuned (LoRA) on site tokens.",
+    "Y_rank": 3,
+    "interface": "Text/token conditioning '<site_k>' plus an image-to-image pass with structure control (ControlNet on nuclear masks or edge maps) yields a tile of the same morphology under site k. The structure map is the invariant that lets each pair be decoded and verified.",
+    "check": "Fine-tune the pathology FM contrastively on generated cross-site positive pairs. Compare against training with only real multi-site data and with stain augmentation, measuring held-out site retrieval mAP and the accuracy of a linear site classifier on the resulting embeddings (lower is better)."
+  },
+  {
+    "judgment": "Tile-level site-invariant retrieval can be done by a general self-supervised vision foundation model (DINOv3-class) used zero-shot as a retriever, because its natural-image training distribution lacks the H&E site correlations that dominate in-domain pretraining.",
+    "Y_rank": 4,
+    "interface": "RGB tile in, embedding out, with no modification. Stain can optionally be mapped to grayscale. Results are compared in the same nearest-neighbour retrieval protocol.",
+    "check": "Run the same cross-site retrieval benchmark with the general FM, UNI2/Virchow2/H-optimus, and a combined embedding. Report same-disease-different-site recall@k and the site-confound ratio to test whether the general model trades raw accuracy for site invariance."
+  },
+  {
+    "judgment": "Separating site from disease in a set of tile embeddings is really a counterfactual-segmentation-free matching task for promptable segmentation foundation models (SAM-class): match on the cell- and gland-level object maps instead of on raw pixels.",
+    "Y_rank": 4,
+    "interface": "SAM-class model -> instance masks for nuclei, glands and stroma regions -> a graph or descriptor set of shapes and spatial arrangement, which is colour-free by construction. Masks can be overlaid on the tile to verify them, and retrieval runs on graph embeddings.",
+    "check": "Compare retrieval of same-disease tiles across sites using mask-graph descriptors, alone and concatenated with FM embeddings, against FM embeddings with stain normalisation and HoVer-Net-based cell-graph baselines. Report mAP on held-out sites and robustness to synthetic stain shifts."
+  },
+  {
+    "judgment": "Auditing a retrieval index for site shortcuts is really a large-scale retrieval-and-ranking task for text/multimodal embedding and vector-search infrastructure built for web search, using its query-diversification and de-duplication machinery.",
+    "Y_rank": 5,
+    "interface": "Tiles are indexed as vectors with site and scanner as facet metadata. Production features such as maximal-marginal-relevance re-ranking, facet-constrained search ('exclude same site') and learned re-rankers are applied directly. Queries and results are logged and fully reproducible.",
+    "check": "Compare facet-constrained/MMR retrieval followed by a learned re-ranker against plain nearest-neighbour search on harmonised FM embeddings, measuring diagnostic precision@k for queries from a site absent from the index and pathologist-rated relevance."
+  },
+  {
+    "judgment": "Disentangling the causal pipeline from biology through tissue processing, staining and scanning to pixels can be done by a video/world-model-class generative simulator, treating the slide preparation process as a controllable rendering process.",
+    "Y_rank": 6,
+    "interface": "A world-model-style generator is conditioned on latent tissue state plus action-like controls (fixation time, stain concentration, section thickness, scanner optics) and renders tiles. Inverting it (encoding a real tile into latent tissue state plus controls) yields a site-free tissue code. Reconstruction error checks reversibility.",
+    "check": "Compare retrieval using the inferred tissue code against FM embeddings plus ComBat and against stain-normalisation pipelines. Validate the controls on a dataset where the same tissue blocks were restained or rescanned at several sites, checking embedding agreement across rescans."
+  },
+  {
+    "judgment": "Deciding whether a harmonised embedding still preserves diagnosis is really a verification task for reasoning-RL models, which judge structured evidence (probe results, neighbour lists, feature reports) against explicit diagnostic criteria.",
+    "Y_rank": 7,
+    "interface": "For each query, the neighbour lists before and after harmonisation, together with the VLM feature reports, are serialised as text alongside WHO criteria. The reasoning model outputs a pass/fail verdict with a step-by-step justification that can be checked against labels.",
+    "check": "Compare the reasoning-model verdicts with pathologist adjudication of whether harmonisation removed diagnostically relevant signal, and against automatic metrics (linear-probe AUROC drop), measuring agreement (kappa) and detection of over-harmonisation failures on rare subtypes."
+  },
+  {
+    "judgment": "Matching tiles across institutions is really a cross-modal alignment task for frontier multimodal models trained on paired image-text: align the pathology FM embedding to the frontier model's site-agnostic semantic space via a learned adapter supervised by the frontier model's captions.",
+    "Y_rank": 1,
+    "interface": "The frontier VLM captions unlabelled tiles from all sites. A light adapter maps pathology FM embeddings into a text-embedding space with a contrastive loss against those captions. The adapter output can be decoded by nearest-caption retrieval, so the mapping is checkable.",
+    "check": "Compare retrieval and few-shot classification on held-out sites for adapter-projected embeddings against raw FM embeddings, against CONCH/PLIP (trained on real pathology captions), and against an adapter trained with randomly shuffled captions as a control."
+  },
+  {
+    "judgment": "Building a site-balanced, disease-labelled pretraining corpus for robust pathology FMs can be done by tool-using agents that crawl, license-check, de-identify and label public slide repositories end-to-end.",
+    "Y_rank": 2,
+    "interface": "The agent works with repository APIs (TCIA, GDC, IDC), metadata parsers and the VLM labeller as tools. Its output is a manifest (slide ID, site, scanner, stain, label, provenance), and every row is traceable to a source record, which makes it reversible and auditable.",
+    "check": "Pretrain or continue-pretrain the same FM architecture on an agent-curated site-balanced corpus versus a naive volume-matched corpus. Compare cross-site retrieval mAP, the site-probe accuracy of the embeddings, and downstream external-validation AUROC."
+  },
+  {
+    "judgment": "Estimating, for any new hospital, how much its tiles will drift in embedding space before deployment can be done by frontier multimodal LLMs reading a small sample of tiles plus their scanner/lab protocol documents and predicting the drift and the correction to apply.",
+    "Y_rank": 1,
+    "interface": "Input: a grid image of around 50 sample tiles plus lab SOP text. Output: a structured prediction of the stain vector, expected site-probe separability and the recommended normalisation, which can be decoded and checked against measured embedding drift after the full site data arrives.",
+    "check": "Across about 20 sites in a leave-one-site-out setup, compare predicted drift and the chosen correction against a data-driven baseline (MMD between embeddings of the sample and the reference) and against applying a fixed normaliser everywhere, measuring the error of the drift estimate and the resulting retrieval mAP."
+  }
+]
