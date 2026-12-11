@@ -9,18 +9,19 @@
 
 按顺序：
 
-1. 先读 `mural-paper/mechanism/HABITS.md`（我的习惯，最高优先级），再读 `mural-paper/mechanism/SKELETON.md`（骨架理论：每一步在保证哪个元素为真），再读 `mural-paper/README.md`。
-2. **不要直接开工。** 用 `mural-paper/mechanism/templates/kickoff.md` 和我讨论我到底想要什么，再把问题重新表述一遍交我确认（S−1）。
-3. 我确认后，新建 `mural-paper/runs/NN_<名字>/`，复制 `templates/EXPERIMENT.md`，按 `mechanism/01_stages.md` 的阶段和 `02_gates.md` 的关卡推进；每一个来回按 `mechanism/04_round_protocol.md` 走。
+1. 先读 `mural-paper/mechanism/HABITS.md`（我的习惯，最高优先级），再读 `mural-paper/mechanism/CORE.md`（五条骨）。其余机制都在 `mural-paper/mechanism/reference/`，需要时再查。
+2. **不要直接开工。** 先和我讨论我到底想要什么，把问题写成标准句交我确认。
+3. 我确认后，新建 `mural-paper/runs/NN_<名字>/`，按 `mechanism/templates/HANDBOOK.md` 建交接手册：有 Claude 文档就建在那里，每个阶段末导出到这个文件夹；没有就直接写进仓库。
+4. 任何新建的东西，先过必要性之问：没有它，系统还能不能运行，会不会明显运行不好。
 
 ## 每次会话开始
 
-先读当前实例 `EXPERIMENT.md` 的第 0 节（实验卡）和第 4 节最后几条，从“下一步”接着做，不要从头再来。
+先读当前实例交接手册的第 1 节（交接摘要）和第 11 节（过程记录）最后几条，从“下一步”接着做，不要从头再来。
 
 ## 工具不全时
 
-- **没有 Claude 文档**：实验文档就是仓库里的 `EXPERIMENT.md`，直接在仓库里更新。
-- **不能派子 Agent 做盲评**：告诉我，由我决定怎么替代，并在实验文档第 6 节登记偏离。
+- **没有 Claude 文档**：交接手册直接写在仓库里的 `runs/NN_<名字>/HANDBOOK.md`。
+- **不能派子 Agent 做盲评**：告诉我，由我决定怎么替代，并在交接手册第 11 节记一条。
 
 ## 仓库规矩
 
